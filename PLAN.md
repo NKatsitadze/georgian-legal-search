@@ -277,8 +277,10 @@ statement that **matsne.gov.ge is the authoritative source**, and the copyright 
 5. [x] Then the other 6 laws, fixing the parser until every check passes (done 2026-11-24: all 7 laws
    pass all automatic checks; 3,294 articles, 445 repealed, 61 pending blocks, 3,783 chunks). One reader
    handles both markup families. Findings in [docs/matsne-structure.md](docs/matsne-structure.md).
-   **Eye checks waiting for Nika** (10 articles each, on the review page): tax-code, civil-code,
-   admin-offences-code, consumer-rights, personal-data, entrepreneurs.
+   Eye checks passed (Nika, 2026-11-24, 10 articles each on the review page; files in
+   `quality/eye-check/`). One flag (Civil Code Art. 172, the separate "Removed parts" list) was a
+   misunderstanding: the data matches matsne. Consumer Rights, Entrepreneurs and Personal Data were
+   checked quickly (1–3 s per article); the quality report should say so.
 6. Write the datasheet and the quality report.
 - **Deliverable:** dataset v0 (local) with a quality report. **Done when** all checks pass for all 7 laws.
 

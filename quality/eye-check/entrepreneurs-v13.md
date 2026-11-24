@@ -26,11 +26,11 @@ here it's written ¹.
 Tick a box as `[x]` when the article is fine; otherwise write what's wrong under "Notes". At the end set
 the result line to `Result: PASS` (all fine) or `Result: FAIL` (anything wrong).
 
-Result: (not checked yet)
+Result: PASS
 
-Checked by:
+Checked by: Nika, 2026-11-24 (10/10 fine, on the review page; quick check, about 2 s per article)
 
-## [ ] Art. 34¹. სამეწარმეო საზოგადოების მიერ სასესხო ფასიანი ქაღალდების გამოშვება  (in_force)
+## [x] Art. 34¹. სამეწარმეო საზოგადოების მიერ სასესხო ფასიანი ქაღალდების გამოშვება  (in_force)
 
 - Look at: inserted article (superscript number): check it is a separate article, not merged with its neighbor
 - Ours has: 6 numbered parts, 0 lettered items
@@ -48,7 +48,7 @@ Checked by:
 
 Notes:
 
-## [ ] Art. 51. ზრუნვის მოვალეობა განსაკუთრებულ ვითარებაში  (in_force)
+## [x] Art. 51. ზრუნვის მოვალეობა განსაკუთრებულ ვითარებაში  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 0 numbered parts, 0 lettered items
@@ -61,7 +61,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 67. შერწყმის/გაყოფის გეგმა  (in_force)
+## [x] Art. 67. შერწყმის/გაყოფის გეგმა  (in_force)
 
 - Look at: had matsne "#" link marks: check no "#" or link text is left in the text
 - Ours has: 5 numbered parts, 13 lettered items
@@ -91,7 +91,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 81. სამეწარმეო საზოგადოების ლიკვიდაციის პროცესის დაწყება  (in_force)
+## [x] Art. 81. სამეწარმეო საზოგადოების ლიკვიდაციის პროცესის დაწყება  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 4 numbered parts, 0 lettered items
@@ -107,7 +107,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 101. სოლიდარული პასუხისმგებლობის საზოგადოების ხელმძღვანელობა  (in_force)
+## [x] Art. 101. სოლიდარული პასუხისმგებლობის საზოგადოების ხელმძღვანელობა  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 4 numbered parts, 0 lettered items
@@ -123,7 +123,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 132. ხმების აკუმულირების მეთოდის გამოყენება შეზღუდული პასუხისმგებლობის საზოგადოებაში  (in_force)
+## [x] Art. 132. ხმების აკუმულირების მეთოდის გამოყენება შეზღუდული პასუხისმგებლობის საზოგადოებაში  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 0 numbered parts, 0 lettered items
@@ -136,7 +136,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 134. შეზღუდული პასუხისმგებლობის საზოგადოების განთავსებული კაპიტალი  (in_force)
+## [x] Art. 134. შეზღუდული პასუხისმგებლობის საზოგადოების განთავსებული კაპიტალი  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 5 numbered parts, 0 lettered items
@@ -153,7 +153,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 186. საერთო კრების მოწვევის წესი  (in_force)
+## [x] Art. 186. საერთო კრების მოწვევის წესი  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 4 numbered parts, 0 lettered items
@@ -169,7 +169,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 209. სააქციო საზოგადოების სამეთვალყურეო საბჭოს კომპეტენცია  (in_force)
+## [x] Art. 209. სააქციო საზოგადოების სამეთვალყურეო საბჭოს კომპეტენცია  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 6 numbered parts, 5 lettered items
@@ -192,7 +192,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 254. გარდამავალი დებულებები  (in_force)
+## [x] Art. 254. გარდამავალი დებულებები  (in_force)
 
 - Look at: one of the longest articles: count the numbered parts and lettered items, check the last sentence
 - Ours has: 13 numbered parts, 7 lettered items

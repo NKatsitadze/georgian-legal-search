@@ -3,8 +3,8 @@
 Read [PLAN.md](PLAN.md) first: it holds the goal, every decision made so far and the phases. Phase 0 is done
 and the plan was reviewed (2026-11-24). Phase 1 is in
 progress: steps 1–5 done (see PLAN.md and [docs/matsne-structure.md](docs/matsne-structure.md)). All 7
-laws pass all automatic checks; the Labor Code is fully verified. Next: Nika's eye checks for the other 6
-laws (`quality/eye-check/`), then step 6 (datasheet and quality report). Build a law with
+laws pass all automatic checks and Nika's eye checks (`quality/eye-check/`). Next: step 6 (datasheet and
+quality report). Build a law with
 `uv run python -m legal_ai.build <law_id>`; embed with `uv run python -m legal_ai.embed <law_id>`.
 All matsne requests go through `src/legal_ai/matsne.py`; raw files are archived in `data/raw/`.
 

@@ -26,11 +26,11 @@ here it's written ¹.
 Tick a box as `[x]` when the article is fine; otherwise write what's wrong under "Notes". At the end set
 the result line to `Result: PASS` (all fine) or `Result: FAIL` (anything wrong).
 
-Result: (not checked yet)
+Result: PASS
 
-Checked by:
+Checked by: Nika, 2026-11-24 (10/10 fine, on the review page; quick check, about 3 s per article)
 
-## [ ] Art. 3. ტერმინთა განმარტება  (in_force)
+## [x] Art. 3. ტერმინთა განმარტება  (in_force)
 
 - Look at: one of the longest articles: count the numbered parts and lettered items, check the last sentence
 - Ours has: 0 numbered parts, 37 lettered items
@@ -80,7 +80,7 @@ Checked by:
 
 Notes:
 
-## [ ] Art. 4. მონაცემთა დამუშავების პრინციპები  (in_force)
+## [x] Art. 4. მონაცემთა დამუშავების პრინციპები  (in_force)
 
 - Look at: had matsne "#" link marks: check no "#" or link text is left in the text
 - Ours has: 7 numbered parts, 12 lettered items
@@ -111,7 +111,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 34. სპეციალური წარმომადგენელი  (in_force)
+## [x] Art. 34. სპეციალური წარმომადგენელი  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 7 numbered parts, 0 lettered items
@@ -130,7 +130,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 36. დამუშავებაზე უფლებამოსილი პირი  (in_force)
+## [x] Art. 36. დამუშავებაზე უფლებამოსილი პირი  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 10 numbered parts, 5 lettered items
@@ -157,7 +157,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 37. მონაცემთა სხვა სახელმწიფოსა და საერთაშორისო ორგანიზაციისთვის გადაცემა  (in_force)
+## [x] Art. 37. მონაცემთა სხვა სახელმწიფოსა და საერთაშორისო ორგანიზაციისთვის გადაცემა  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 6 numbered parts, 6 lettered items
@@ -181,7 +181,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 39. მონაცემების დაცვის სფეროში სახელმწიფო აუდიტის სამსახურის საქმიანობის პრინციპები  (in_force)
+## [x] Art. 39. მონაცემების დაცვის სფეროში სახელმწიფო აუდიტის სამსახურის საქმიანობის პრინციპები  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 3 numbered parts, 6 lettered items
@@ -202,7 +202,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 41. (ამოღებულია)  (repealed)
+## [x] Art. 41. (ამოღებულია)  (repealed)
 
 - Look at: repealed: matsne should show only the heading with "(ამოღებულია)", no text
 - Ours has: no text
@@ -215,7 +215,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 52. სახელმწიფო აუდიტის სამსახურის მიერ ღონისძიებების გამოყენება  (in_force)
+## [x] Art. 52. სახელმწიფო აუდიტის სამსახურის მიერ ღონისძიებების გამოყენება  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 6 numbered parts, 6 lettered items
@@ -239,7 +239,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 63. საქმის წარმოების შედეგად მიღებული გენერალური აუდიტორის გადაწყვეტილების გასაჩივრების უფლება  (in_force)
+## [x] Art. 63. საქმის წარმოების შედეგად მიღებული გენერალური აუდიტორის გადაწყვეტილების გასაჩივრების უფლება  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 2 numbered parts, 0 lettered items
@@ -253,7 +253,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 65. ადმინისტრაციული სახდელის დადების ვადები  (in_force)
+## [x] Art. 65. ადმინისტრაციული სახდელის დადების ვადები  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 3 numbered parts, 0 lettered items

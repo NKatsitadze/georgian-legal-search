@@ -26,11 +26,11 @@ here it's written ¹.
 Tick a box as `[x]` when the article is fine; otherwise write what's wrong under "Notes". At the end set
 the result line to `Result: PASS` (all fine) or `Result: FAIL` (anything wrong).
 
-Result: (not checked yet)
+Result: PASS
 
-Checked by:
+Checked by: Nika, 2026-11-24 (10/10 fine, on the review page; Art. 172 was flagged, then confirmed fine, see its notes)
 
-## [ ] Art. 18. პირადი არაქონებრივი უფლებები  (in_force)
+## [x] Art. 18. პირადი არაქონებრივი უფლებები  (in_force)
 
 - Look at: had matsne "#" link marks: check no "#" or link text is left in the text
 - Ours has: 6 numbered parts, 0 lettered items
@@ -48,7 +48,7 @@ Checked by:
 
 Notes:
 
-## [ ] Art. 18¹. პერსონალური მონაცემების მიღების უფლება  (in_force)
+## [x] Art. 18¹. პერსონალური მონაცემების მიღების უფლება  (in_force)
 
 - Look at: inserted article (superscript number): check it is a separate article, not merged with its neighbor
 - Ours has: 3 numbered parts, 0 lettered items
@@ -63,7 +63,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 30. (ამოღებულია)  (repealed)
+## [x] Art. 30. (ამოღებულია)  (repealed)
 
 - Look at: repealed: matsne should show only the heading with "(ამოღებულია)", no text
 - Ours has: no text
@@ -76,7 +76,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 172. უკანონო მფლობელობიდან ნივთის გამოთხოვა და ხელშეშლის აღკვეთის მოთხოვნა  (in_force)
+## [x] Art. 172. უკანონო მფლობელობიდან ნივთის გამოთხოვა და ხელშეშლის აღკვეთის მოთხოვნა  (in_force)
 
 - Look at: has removed parts: check the list matches matsne's "(ამოღებულია …)" lines
 - Ours has: 2 numbered parts, 0 lettered items
@@ -90,9 +90,9 @@ Notes:
 
 Removed parts: 3. (ამოღებულია - 11.12.2015, №4625).
 
-Notes:
+Notes: Nika: our dataset shows "Removed parts: 3. (ამოღებულია - 11.12.2015, №4625)." Resolved: matches matsne; removed parts are kept in a separate list by design. Nika confirmed it is fine.
 
-## [ ] Art. 198. ცნება. შინაარსი  (in_force)
+## [x] Art. 198. ცნება. შინაარსი  (in_force)
 
 - Look at: has text that takes effect later (yellow on matsne): check the date, and that the future text is under "Pending", not in the current text
 - Ours has: 3 numbered parts, 0 lettered items
@@ -112,7 +112,7 @@ Pending from 2027-01-01:
 
 Notes:
 
-## [ ] Art. 274. გირავნობის საგნის გასხვისება  (in_force)
+## [x] Art. 274. გირავნობის საგნის გასხვისება  (in_force)
 
 - Look at: has text that takes effect later (yellow on matsne): check the date, and that the future text is under "Pending", not in the current text
 - Ours has: 4 numbered parts, 0 lettered items
@@ -138,7 +138,7 @@ Pending from 2027-01-01:
 
 Notes:
 
-## [ ] Art. 286. ცნება  (in_force)
+## [x] Art. 286. ცნება  (in_force)
 
 - Look at: has text that takes effect later (yellow on matsne): check the date, and that the future text is under "Pending", not in the current text
 - Ours has: 8 numbered parts, 0 lettered items
@@ -163,7 +163,7 @@ Pending from 2027-01-01:
 
 Notes:
 
-## [ ] Art. 625. გამსესხებლის ვალდებულება და პროცენტი სესხისათვის  (in_force)
+## [x] Art. 625. გამსესხებლის ვალდებულება და პროცენტი სესხისათვის  (in_force)
 
 - Look at: one of the longest articles: count the numbered parts and lettered items, check the last sentence
 - Ours has: 10 numbered parts, 0 lettered items
@@ -185,7 +185,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 1232. ალიმენტის გადახდა ნებაყოფლობით  (in_force)
+## [x] Art. 1232. ალიმენტის გადახდა ნებაყოფლობით  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 2 numbered parts, 0 lettered items
@@ -199,7 +199,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 1397. საანდერძო დანაკისრი საერთო სასარგებლო მიზნით  (in_force)
+## [x] Art. 1397. საანდერძო დანაკისრი საერთო სასარგებლო მიზნით  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 4 numbered parts, 0 lettered items

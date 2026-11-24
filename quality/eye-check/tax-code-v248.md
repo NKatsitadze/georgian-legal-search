@@ -26,11 +26,11 @@ here it's written ¹.
 Tick a box as `[x]` when the article is fine; otherwise write what's wrong under "Notes". At the end set
 the result line to `Result: PASS` (all fine) or `Result: FAIL` (anything wrong).
 
-Result: (not checked yet)
+Result: PASS
 
-Checked by:
+Checked by: Nika, 2026-11-24 (10/10 fine, on the review page)
 
-## [ ] Art. 2. საქართველოს საგადასახადო კანონმდებლობა  (in_force)
+## [x] Art. 2. საქართველოს საგადასახადო კანონმდებლობა  (in_force)
 
 - Look at: has removed parts: check the list matches matsne's "(ამოღებულია …)" lines
 - Ours has: 6 numbered parts, 0 lettered items
@@ -50,7 +50,7 @@ Removed parts: 4. (ამოღებულია - 26.12.2013, №1886).
 
 Notes:
 
-## [ ] Art. 7¹. საგადახდო მომსახურების პროვაიდერთან გახსნილი საგადახდო ანგარიშის მიმართ მოთხოვნები  (in_force)
+## [x] Art. 7¹. საგადახდო მომსახურების პროვაიდერთან გახსნილი საგადახდო ანგარიშის მიმართ მოთხოვნები  (in_force)
 
 - Look at: inserted article (superscript number): check it is a separate article, not merged with its neighbor
 - Ours has: 3 numbered parts, 0 lettered items
@@ -65,7 +65,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 17. (ამოღებულია)  (repealed)
+## [x] Art. 17. (ამოღებულია)  (repealed)
 
 - Look at: repealed: matsne should show only the heading with "(ამოღებულია)", no text
 - Ours has: no text
@@ -78,7 +78,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 39. საგადასახადო საიდუმლოება  (in_force)
+## [x] Art. 39. საგადასახადო საიდუმლოება  (in_force)
 
 - Look at: has text that takes effect later (yellow on matsne): check the date, and that the future text is under "Pending", not in the current text
 - Ours has: 7 numbered parts, 48 lettered items
@@ -154,7 +154,7 @@ Pending from 2030-01-01:
 
 Notes:
 
-## [ ] Art. 70. ინფორმაციის მოთხოვნის უფლება  (in_force)
+## [x] Art. 70. ინფორმაციის მოთხოვნის უფლება  (in_force)
 
 - Look at: has text that takes effect later (yellow on matsne): check the date, and that the future text is under "Pending", not in the current text
 - Ours has: 11 numbered parts, 2 lettered items
@@ -189,7 +189,7 @@ Pending from 2027-01-01:
 
 Notes:
 
-## [ ] Art. 101. ხელფასის სახით მიღებული შემოსავლები  (in_force)
+## [x] Art. 101. ხელფასის სახით მიღებული შემოსავლები  (in_force)
 
 - Look at: the PDF cross-check only matched it loosely (a table, or superscript digits in a different order): compare the numbers carefully, e.g. 125² vs 125
 - Ours has: 9 numbered parts, 15 lettered items
@@ -234,7 +234,7 @@ Removed parts: ა) (ამოღებულია - 28.06,2019, №4906).
 
 Notes:
 
-## [ ] Art. 111. საამორტიზაციო ანარიცხები და გამოქვითვები ძირითად საშუალებათა მიხედვით  (in_force)
+## [x] Art. 111. საამორტიზაციო ანარიცხები და გამოქვითვები ძირითად საშუალებათა მიხედვით  (in_force)
 
 - Look at: the PDF cross-check only matched it loosely (a table, or superscript digits in a different order): compare the numbers carefully, e.g. 125² vs 125
 - Ours has: 13 numbered parts, 2 lettered items
@@ -278,7 +278,7 @@ Removed parts: 14. (ამოღებულია - 26.12.2013, №1886).
 
 Notes:
 
-## [ ] Art. 188. აქციზის განაკვეთები აქციზურ საქონელზე (გარდა ალკოჰოლიანი სასმელებისა)  (in_force)
+## [x] Art. 188. აქციზის განაკვეთები აქციზურ საქონელზე (გარდა ალკოჰოლიანი სასმელებისა)  (in_force)
 
 - Look at: the PDF cross-check only matched it loosely (a table, or superscript digits in a different order): compare the numbers carefully, e.g. 125² vs 125
 - Ours has: 15 numbered parts, 21 lettered items
@@ -446,7 +446,7 @@ Removed parts: 2. (ამოღებულია - 23.12.2017, №1935).; 3. (�
 
 Notes:
 
-## [ ] Art. 188¹. აქციზის განაკვეთები ალკოჰოლიან სასმელებზე  (in_force)
+## [x] Art. 188¹. აქციზის განაკვეთები ალკოჰოლიან სასმელებზე  (in_force)
 
 - Look at: contains a table: check rows and cells
 - Ours has: 5 numbered parts, 4 lettered items
@@ -483,7 +483,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 309. გარდამავალი დებულებანი  (in_force)
+## [x] Art. 309. გარდამავალი დებულებანი  (in_force)
 
 - Look at: one of the longest articles: count the numbered parts and lettered items, check the last sentence
 - Ours has: 128 numbered parts, 95 lettered items

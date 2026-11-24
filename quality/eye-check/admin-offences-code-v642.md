@@ -26,11 +26,11 @@ here it's written ¹.
 Tick a box as `[x]` when the article is fine; otherwise write what's wrong under "Notes". At the end set
 the result line to `Result: PASS` (all fine) or `Result: FAIL` (anything wrong).
 
-Result: (not checked yet)
+Result: PASS
 
-Checked by:
+Checked by: Nika, 2026-11-24 (10/10 fine, on the review page)
 
-## [ ] Art. 3. (ამოღებულია)  (repealed)
+## [x] Art. 3. (ამოღებულია)  (repealed)
 
 - Look at: repealed: matsne should show only the heading with "(ამოღებულია)", no text
 - Ours has: 0 numbered parts, 0 lettered items
@@ -43,7 +43,7 @@ Checked by:
 
 Notes:
 
-## [ ] Art. 24. ადმინისტრაციული სახდელების სახეობანი  (in_force)
+## [x] Art. 24. ადმინისტრაციული სახდელების სახეობანი  (in_force)
 
 - Look at: has removed parts: check the list matches matsne's "(ამოღებულია …)" lines
 - Ours has: 2 numbered parts, 12 lettered items
@@ -73,7 +73,7 @@ Removed parts: 2. (ამოღებულია - 26.06.2025, №875).
 
 Notes:
 
-## [ ] Art. 30¹. იარაღთან დაკავშირებული უფლებების შეზღუდვა  (in_force)
+## [x] Art. 30¹. იარაღთან დაკავშირებული უფლებების შეზღუდვა  (in_force)
 
 - Look at: inserted article (superscript number): check it is a separate article, not merged with its neighbor
 - Ours has: 4 numbered parts, 0 lettered items
@@ -89,7 +89,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 38. ადმინისტრაციული სახდელის დადების ვადები  (in_force)
+## [x] Art. 38. ადმინისტრაციული სახდელის დადების ვადები  (in_force)
 
 - Look at: has text that takes effect later (yellow on matsne): check the date, and that the future text is under "Pending", not in the current text
 - Ours has: 9 numbered parts, 0 lettered items
@@ -118,7 +118,7 @@ Pending from 2030-01-01:
 
 Notes:
 
-## [ ] Art. 44². უკანონო სამედიცინო/საექიმო საქმიანობა  (in_force)
+## [x] Art. 44². უკანონო სამედიცინო/საექიმო საქმიანობა  (in_force)
 
 - Look at: has text that takes effect later (yellow on matsne): check the date, and that the future text is under "Pending", not in the current text
 - Ours has: 4 numbered parts, 0 lettered items
@@ -151,7 +151,7 @@ Pending from 2027-07-01:
 
 Notes:
 
-## [ ] Art. 60. წყალსარგებლობის წესების დარღვევა  (in_force)
+## [x] Art. 60. წყალსარგებლობის წესების დარღვევა  (in_force)
 
 - Look at: has text that takes effect later (yellow on matsne): check the date, and that the future text is under "Pending", not in the current text
 - Ours has: 3 numbered parts, 0 lettered items
@@ -185,7 +185,7 @@ Pending from 2027-09-01:
 
 Notes:
 
-## [ ] Art. 125. სატრანსპორტო საშუალების მძღოლის მიერ საგზაო მოძრაობის წესების დარღვევა  (in_force)
+## [x] Art. 125. სატრანსპორტო საშუალების მძღოლის მიერ საგზაო მოძრაობის წესების დარღვევა  (in_force)
 
 - Look at: the PDF cross-check only matched it loosely (a table, or superscript digits in a different order): compare the numbers carefully, e.g. 125² vs 125
 - Ours has: 52 numbered parts, 6 lettered items
@@ -301,7 +301,7 @@ Removed parts: 3. (ამოღებულია – 02.05.2014, №2375).; 2. 
 
 Notes:
 
-## [ ] Art. 125⁴. მუნიციპალიტეტის ადმინისტრაციულ საზღვრებში ავტოსატრანსპორტო საშუალებების პარკირების წესების დარღვევა  (in_force)
+## [x] Art. 125⁴. მუნიციპალიტეტის ადმინისტრაციულ საზღვრებში ავტოსატრანსპორტო საშუალებების პარკირების წესების დარღვევა  (in_force)
 
 - Look at: the PDF cross-check only matched it loosely (a table, or superscript digits in a different order): compare the numbers carefully, e.g. 125² vs 125
 - Ours has: 15 numbered parts, 0 lettered items
@@ -337,7 +337,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 239. ადმინისტრაციული სამართალდარღვევის ოქმი  (in_force)
+## [x] Art. 239. ადმინისტრაციული სამართალდარღვევის ოქმი  (in_force)
 
 - Look at: the PDF cross-check only matched it loosely (a table, or superscript digits in a different order): compare the numbers carefully, e.g. 125² vs 125
 - Ours has: 68 numbered parts, 0 lettered items
@@ -462,7 +462,7 @@ Pending from 2028-04-01:
 
 Notes:
 
-## [ ] Art. 242. შემთხვევები, როდესაც ადმინისტრაციული სამართალდარღვევის ჩადენისას ოქმი არ შედგება  (in_force)
+## [x] Art. 242. შემთხვევები, როდესაც ადმინისტრაციული სამართალდარღვევის ჩადენისას ოქმი არ შედგება  (in_force)
 
 - Look at: one of the longest articles: count the numbered parts and lettered items, check the last sentence
 - Ours has: 26 numbered parts, 0 lettered items

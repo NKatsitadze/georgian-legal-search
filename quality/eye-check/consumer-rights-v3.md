@@ -26,11 +26,11 @@ here it's written ¹.
 Tick a box as `[x]` when the article is fine; otherwise write what's wrong under "Notes". At the end set
 the result line to `Result: PASS` (all fine) or `Result: FAIL` (anything wrong).
 
-Result: (not checked yet)
+Result: PASS
 
-Checked by:
+Checked by: Nika, 2026-11-24 (10/10 fine, on the review page; quick check, about 1–2 s per article)
 
-## [ ] Art. 1. კანონის მიზანი  (in_force)
+## [x] Art. 1. კანონის მიზანი  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 0 numbered parts, 0 lettered items
@@ -43,7 +43,7 @@ Checked by:
 
 Notes:
 
-## [ ] Art. 4. ტერმინთა განმარტება  (in_force)
+## [x] Art. 4. ტერმინთა განმარტება  (in_force)
 
 - Look at: had matsne "#" link marks: check no "#" or link text is left in the text
 - Ours has: 0 numbered parts, 17 lettered items
@@ -73,7 +73,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 6. ინფორმაცია საქონლის ან მომსახურების ფასის შესახებ  (in_force)
+## [x] Art. 6. ინფორმაცია საქონლის ან მომსახურების ფასის შესახებ  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 4 numbered parts, 3 lettered items
@@ -92,7 +92,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 8. საქონლის შემთხვევით დაღუპვის ან გაფუჭების რისკი  (in_force)
+## [x] Art. 8. საქონლის შემთხვევით დაღუპვის ან გაფუჭების რისკი  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 3 numbered parts, 0 lettered items
@@ -107,7 +107,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 9. ხელშეკრულებასთან დაკავშირებული დამატებითი ხარჯები  (in_force)
+## [x] Art. 9. ხელშეკრულებასთან დაკავშირებული დამატებითი ხარჯები  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 3 numbered parts, 0 lettered items
@@ -122,7 +122,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 13. დისტანციურ ხელშეკრულებაზე ან/და სარეწის გარეთ დადებულ ხელშეკრულებაზე უარის თქმის უფლება  (in_force)
+## [x] Art. 13. დისტანციურ ხელშეკრულებაზე ან/და სარეწის გარეთ დადებულ ხელშეკრულებაზე უარის თქმის უფლება  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 9 numbered parts, 11 lettered items
@@ -154,7 +154,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 14. ყოველგვარი საფუძვლის მითითების გარეშე ხელშეკრულებაზე უარის თქმასთან დაკავშირებული გამონაკლისები  (in_force)
+## [x] Art. 14. ყოველგვარი საფუძვლის მითითების გარეშე ხელშეკრულებაზე უარის თქმასთან დაკავშირებული გამონაკლისები  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 2 numbered parts, 14 lettered items
@@ -182,7 +182,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 25. მოქმედებით გამოხატული შეცდომაში შემყვანი კომერციული საქმიანობა  (in_force)
+## [x] Art. 25. მოქმედებით გამოხატული შეცდომაში შემყვანი კომერციული საქმიანობა  (in_force)
 
 - Look at: one of the longest articles: count the numbered parts and lettered items, check the last sentence
 - Ours has: 5 numbered parts, 28 lettered items
@@ -227,7 +227,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 26. უმოქმედობით გამოხატული შეცდომაში შემყვანი კომერციული საქმიანობა  (in_force)
+## [x] Art. 26. უმოქმედობით გამოხატული შეცდომაში შემყვანი კომერციული საქმიანობა  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 5 numbered parts, 5 lettered items
@@ -249,7 +249,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 34. ჯარიმა  (in_force)
+## [x] Art. 34. ჯარიმა  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 9 numbered parts, 0 lettered items
