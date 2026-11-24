@@ -1,0 +1,208 @@
+"""The dataset quality checks from PLAN.md ("Quality checks"). Any failed automatic check blocks a release."""
+
+from __future__ import annotations
+
+import difflib
+import re
+import unicodedata
+from collections import Counter
+from dataclasses import dataclass, field
+
+from .laws import Law
+from .parse_html import Article, ParsedDoc
+from .parse_pdf import PdfDoc
+from .textnorm import FOOTNOTE_LIKE, article_display, display_text, letters_digits
+
+
+# Punctuation that occurs in Georgian legal text. Anything else (e.g. "#" from matsne's annotation
+# links) fails the clean-characters check until it's understood.
+ALLOWED_PUNCT = set(".,;:!?()„“”\"'«»-–—−/№%§*+=<>&_°…’‘|") | set("⁰¹²³⁴⁵⁶⁷⁸⁹")
+
+
+@dataclass
+class Check:
+    number: int
+    name: str
+    passed: bool | None  # None = manual check not done yet
+    summary: str
+    details: list[str] = field(default_factory=list)
+
+
+def _diff_snippet(a: str, b: str, width: int = 40) -> str:
+    sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag != "equal":
+            return f"{tag}: html «{a[max(0, i1 - width):i2 + width]}» / pdf «{b[max(0, j1 - width):j2 + width]}»"
+    return ""
+
+
+def right_document(law: Law, doc: ParsedDoc, pdf_index: int) -> Check:
+    m = doc.meta
+    problems = []
+    if m["number"] != law.number:
+        problems.append(f"document number {m['number']!r} != expected {law.number!r}")
+    if "საბოლოო" not in m["version_label"]:
+        problems.append(f"not the final consolidated version: {m['version_label']!r}")
+    if m["lost_force"]:
+        problems.append("page shows a loss-of-force date")
+    if not re.search(r"კანონი|კოდექსი", m["doc_type"]):
+        problems.append(f"unexpected document type {m['doc_type']!r}")
+    if m["publication_index"] != pdf_index:
+        problems.append(f"HTML shows version {m['publication_index']}, PDF is version {pdf_index}")
+    return Check(1, "Right document", not problems,
+                 f"{m['doc_type']} №{m['number']}, version {m['publication_index']} of {m['versions_count']} "
+                 f"({m['publication_date']})", problems)
+
+
+def html_pdf_agree(doc: ParsedDoc, pdf: PdfDoc) -> Check:
+    # A brand-new future article ("[მუხლი 44². …]") is its own record in the HTML reader, but the PDF
+    # reader skips bracketed headings, so its lines stay in the previous article's span. Compare likewise.
+    spans: dict[tuple[int, int], list[str]] = {}
+    last = None
+    for a in doc.articles:
+        if a.status == "pending" and last is not None:
+            spans[last].extend(a.span_lines)
+        else:
+            spans[a.key] = list(a.span_lines)
+            last = a.key
+    html_keys = list(spans)
+    problems = []
+    if html_keys != pdf.order:
+        only_h = sorted(set(html_keys) - set(pdf.order))
+        only_p = sorted(set(pdf.order) - set(html_keys))
+        problems.append(f"article lists differ: only in HTML {only_h[:20]}, only in PDF {only_p[:20]}")
+    if pdf.duplicates:
+        problems.append(f"PDF repeats article headings: {pdf.duplicates[:20]}")
+    if letters_digits(" ".join(doc.preamble_span)) != letters_digits(" ".join(pdf.preamble)):
+        problems.append("text before the first article differs")
+    mismatched = 0
+    for key, lines in spans.items():
+        x, y = letters_digits(" ".join(lines)), letters_digits(" ".join(pdf.spans.get(key, [])))
+        if x != y:
+            mismatched += 1
+            problems.append(f"Art. {article_display(key)}: {_diff_snippet(x, y)}")
+    return Check(2, "HTML and PDF copies agree", not problems,
+                 f"{len(doc.articles)} articles in HTML, {len(pdf.order)} in PDF; {mismatched} with different text "
+                 f"(PDF: {pdf.pages} pages, {pdf.dropped_page_break_repeats} page-break repeats removed)", problems)
+
+
+def numbering(doc: ParsedDoc) -> Check:
+    keys = [a.key for a in doc.articles]
+    problems = []
+    dup = [k for k, n in Counter(keys).items() if n > 1]
+    if dup:
+        problems.append(f"duplicate articles: {dup}")
+    bases = sorted({k[0] for k in keys})
+    missing = sorted(set(range(1, bases[-1] + 1)) - set(bases)) if bases else []
+    if missing:
+        problems.append(f"missing article numbers: {missing}")
+    for b in bases:
+        sups = sorted(k[1] for k in keys if k[0] == b and k[1])
+        if sups and sups != list(range(1, len(sups) + 1)):
+            problems.append(f"Art. {b}: inserted articles not consecutive: {sups}")
+    out_of_order = [article_display(k) for prev, k in zip(keys, keys[1:]) if k < prev]
+    info = [f"placed out of numeric order in the document (allowed): {out_of_order}"] if out_of_order else []
+    return Check(3, "No gaps in numbering", not problems,
+                 f"articles 1–{bases[-1] if bases else 0}, {sum(1 for k in keys if k[1])} inserted (superscript)",
+                 problems + info)
+
+
+def nothing_lost(doc: ParsedDoc) -> Check:
+    problems = []
+    filed = " ".join(doc.preamble_span) + " " + " ".join(" ".join(a.span_lines) for a in doc.articles)
+    if Counter(letters_digits(doc.body_text)) != Counter(letters_digits(filed)):
+        problems.append("document body and the filed lines contain different characters")
+    for a in doc.articles:
+        parts = a.paragraphs + a.removed_parts + a.amendment_refs + a.other_lines
+        parts += [t for p in a.pending for t in p.text] + [p.raw_date for p in a.pending]
+        if a.status != "pending":
+            parts.append(a.span_lines[0])  # the heading
+        if Counter(letters_digits(" ".join(parts))) != Counter(letters_digits(" ".join(a.span_lines))):
+            problems.append(f"Art. {article_display(a.key)}: some lines were not filed in any field")
+    problems += [f"anomaly: {x}" for x in doc.anomalies]
+    return Check(4, "Nothing lost", not problems,
+                 f"{len(doc.body_text):,} characters in the body; every line filed in one field; "
+                 f"{len(doc.anomalies)} anomalies", problems)
+
+
+def status_markers(doc: ParsedDoc) -> Check:
+    arts = doc.articles
+    pend = [(a, p) for a in arts for p in a.pending]
+    problems = []
+    if doc.yellow_outside_pending:
+        problems.append(f"{doc.yellow_outside_pending} highlighted (yellow) lines outside a bracketed pending block")
+    for a, p in pend:
+        if p.effective_from is None:
+            problems.append(f"Art. {article_display(a.key)}: pending text without a readable date")
+    counts = Counter(a.status for a in arts)
+    details = [f"repealed: {', '.join(article_display(a.key) for a in arts if a.status == 'repealed')}"]
+    details += [f"pending: Art. {article_display(a.key)} from {p.effective_from}" for a, p in pend]
+    return Check(5, "Status markers", not problems,
+                 f"{counts['in_force']} in force, {counts['repealed']} repealed, {counts['pending']} not yet in force; "
+                 f"{sum(len(a.removed_parts) for a in arts)} removed parts; {len(pend)} pending blocks",
+                 problems + details)
+
+
+def footnotes_separated(doc: ParsedDoc) -> Check:
+    left = [f"Art. {article_display(a.key)}: {p[:90]}" for a in doc.articles for p in a.paragraphs if FOOTNOTE_LIKE.match(p)]
+    return Check(6, "Amendment footnotes separated", not left,
+                 f"{sum(len(a.amendment_refs) for a in doc.articles)} footnotes moved out of the article text", left)
+
+
+def clean_characters(doc: ParsedDoc) -> Check:
+    problems = []
+    for a in doc.articles:
+        for p in [a.title] + a.paragraphs:
+            if unicodedata.normalize("NFC", p) != p:
+                problems.append(f"Art. {article_display(a.key)}: not NFC")
+            if re.search(r"[\u0000-\u0008\u000b-\u001f\u007f​-‍﻿]", p):
+                problems.append(f"Art. {article_display(a.key)}: control or zero-width character")
+            if re.search(r"[ა-ჰ][A-Za-z]|[A-Za-z][ა-ჰ]", p):
+                problems.append(f"Art. {article_display(a.key)}: Latin letter inside a Georgian word: {p[:80]}")
+            # check the text as stored (^n markers become real superscripts there)
+            odd = sorted({c for c in display_text(p) if not (c.isalnum() or c.isspace() or c in ALLOWED_PUNCT)})
+            if odd:
+                problems.append(f"Art. {article_display(a.key)}: unexpected characters {odd}: {p[:80]}")
+            if "[" in p or "]" in p:
+                problems.append(f"Art. {article_display(a.key)}: bracket left in text (unparsed pending block?): {p[:80]}")
+    return Check(7, "Clean characters", not problems, "NFC, no control/zero-width characters, no mixed-script words, "
+                 "no stray brackets, only expected punctuation", problems)
+
+
+def chunk_limits(articles_out: list[dict], chunks, max_tokens: int) -> Check:
+    problems = []
+    over = [c for c in chunks if c.token_count > max_tokens]
+    problems += [f"{c.chunk_id}: {c.token_count} tokens" for c in over]
+    by_article: dict[str, list] = {}
+    for c in chunks:
+        by_article.setdefault(c.article_id, []).append(c)
+    for a in articles_out:
+        if a["status"] == "in_force" and a["text"]:
+            cs = [c for c in by_article.get(a["article_id"], []) if c.status == "in_force"]
+            if not cs:
+                problems.append(f"{a['article_id']}: no chunk")
+            elif letters_digits(" ".join(c.text for c in cs)) != letters_digits(a["text"]):
+                problems.append(f"{a['article_id']}: chunks don't add up to the article text")
+    sizes = sorted(c.token_count for c in chunks)
+    split = sum(1 for v in by_article.values() if len(v) > 1)
+    return Check(8, "Chunks fit the search model", not problems,
+                 f"{len(chunks)} chunks; tokens median {sizes[len(sizes) // 2] if sizes else 0}, max {sizes[-1] if sizes else 0} "
+                 f"(limit {max_tokens}); {split} articles split into several chunks", problems)
+
+
+def version_changes(previous: list[dict] | None, current: list[dict]) -> Check:
+    if previous is None:
+        return Check(9, "Changes since the previous version explained", True, "first version: nothing to compare")
+    prev = {a["article_id"]: a for a in previous}
+    cur = {a["article_id"]: a for a in current}
+    added, removed = sorted(set(cur) - set(prev)), sorted(set(prev) - set(cur))
+    changed = sorted(k for k in set(cur) & set(prev) if cur[k]["text_sha256"] != prev[k]["text_sha256"])
+    problems = [f"article disappeared: {k}" for k in removed]  # repealed articles stay as headings on matsne
+    return Check(9, "Changes since the previous version explained", not problems,
+                 f"{len(added)} added, {len(changed)} changed, {len(removed)} removed",
+                 problems + [f"added: {added}", f"changed: {changed}"])
+
+
+def eye_check(path: str, n: int, done: bool | None) -> Check:
+    return Check(10, "Checked by eye (manual)", done,
+                 f"{n} sample articles listed in {path}; " + ("done" if done else "waiting for a person to check"))

@@ -1,0 +1,438 @@
+# Georgian Legal AI: plan
+
+An **open, high-quality dataset of Georgian laws**, a **public benchmark** for Georgian legal search, and a
+**reference assistant** built on them that explains what the laws say, with citations to the exact article.
+
+Created 2026-11-24. Reviewed and refined 2026-11-24 (see "Plan review"). Builds on
+[georgian-e5-small](../georgian-embeddings/) (the search model).
+
+---
+
+## Positioning: what makes this different
+
+Georgian legal AI products already exist (Mekanone AI, KnowHow AI, Paralegal.ge, CaucaServe, Lawformer).
+We are **not** competing with them as a product. We contribute what none of them offer:
+
+1. **Open and measured.** A public test set and published scores: how often the right article is found,
+   how often answers are correct and correctly cited.
+2. **An open dataset** of Georgian laws split by article, with version dates.
+3. **A Georgian legal retrieval benchmark**, submittable to MTEB (which has 5 Georgian *retrieval* tasks,
+   none legal).
+4. **Our own search model** (georgian-e5-small) underneath, cheap enough to run anywhere.
+
+Claims to re-verify before they go into anything public (Phase 7): that none of the products above
+publish accuracy; that no Georgian law dataset exists on Hugging Face (a name search on 2026-11-24 found
+none); the MTEB task count.
+
+---
+
+## Decisions made
+
+| topic | decision |
+|---|---|
+| Positioning | open dataset + benchmark + reference assistant, not a competing product |
+| Language | Georgian questions and answers (official Georgian text only) |
+| Sources | consolidated texts of **laws** from matsne.gov.ge (free). Not subordinate acts (their consolidated versions are a paid service) |
+| Copyright | laws are excluded from copyright: Law on Copyright and Neighbouring Rights, **Art. 8(1)(a)**. matsne holds a separate **database right** (Art. 54); see Phase 0 results |
+| Answer style | **Explain what the law says, with citations. Never advise a person on their own case.** Required by Anthropic's usage policy unless a qualified lawyer reviews every answer (see Phase 0 results). *Nika to confirm.* |
+| Database | **MongoDB Atlas** free cluster (512 MB). Vector search + keyword search in one place. Free-tier limits listed in Phase 0 results |
+| Search model | georgian-e5-small, compared against bge-m3 and keyword search in Phase 3. The winner must also be affordable to run in the app |
+| LLM | Claude via the Anthropic API; which model is decided by measurement in Phase 4 |
+| App | Next.js on Vercel |
+| Updates | daily GitHub Actions job, no redeploys (see Phase 5) |
+| Test questions | drafted by Claude, **every one reviewed by Nika** on a review page |
+| Code | git repository from day one (GitHub, needed for Actions anyway) |
+
+## Open decisions
+
+- [x] **Laws for v1** (confirmed 2026-11-24): Labor Code, Tax Code, Law on Consumer Rights Protection,
+  Civil Code, Code of Administrative Offences, Law on Personal Data Protection, Law on Entrepreneurs.
+- [x] **Answer style** (confirmed 2026-11-24): information only, no personal advice.
+- [x] **Database** (re-checked 2026-11-24): stay on MongoDB Atlas free. Size estimate and how the free-tier
+  limits are handled: see Phase 0 results, "Infrastructure limits".
+- [ ] **Exact matsne document for each law**: candidates found 2026-11-24 (table in
+  [docs/matsne-structure.md](docs/matsne-structure.md)); Nika confirms the 7 IDs.
+- [x] **Test set size** (confirmed 2026-11-24): ~300 questions (about 5 hours of review in several sittings).
+- [x] **Email the Legislative Herald** (confirmed 2026-11-24) asking for written confirmation that
+  publishing the 7 laws as a dataset and checking them daily is fine. Claude drafts it; send before Phase 7.
+- [ ] License for our own additions (test questions, labels, metadata): suggest CC BY 4.0. Decide in Phase 7.
+- [ ] Which Claude model answers questions: decide from Phase 4 measurements (cost differs ~40×).
+- [ ] Monthly API budget cap for the public app (decide in Phase 6).
+
+---
+
+## Phase 0 results (2026-11-24)
+
+**Copyright.** Checked against the official consolidated text on matsne (document 16198, version
+09/12/2025). Art. 5 only defines what *is* protected. The exclusion is **Art. 8(1)(a)**: copyright does not
+apply to official documents (laws, court decisions, other administrative and normative texts) or their
+official translations. So the law texts themselves are free to republish.
+
+**Database right.** The same law gives a database maker a separate right (Chapter VII, Art. 54–56),
+independent of whether the content is copyrighted (Art. 54(5)):
+- the maker can forbid extracting or re-using the **whole or a substantial part** of the database (Art. 54(1));
+- repeated, systematic extraction of small parts is also forbidden if it harms the maker's normal use
+  or legitimate interests (Art. 54(3));
+- a lawful user may extract and re-use **insubstantial parts for any purpose** (Art. 55(1)).
+
+7 laws out of matsne's very large collection is an insubstantial part, and a polite daily check of 7
+documents should not harm matsne's normal use. This is our reading, not legal advice. A written OK from
+the Legislative Herald would remove the doubt.
+
+**matsne.gov.ge rules.**
+- robots.txt: `Crawl-delay: 10`. Document pages (`/ka/document/view/...`) are allowed; `/search/` and
+  user/admin paths are disallowed. **Use ≥10 s between requests and don't use the search pages.**
+- No terms-of-use page exists. The footer says "all rights reserved". The paid service covers
+  consolidated versions of *subordinate acts* only. Consolidated laws are free to view without login.
+- From the matsne FAQ: yellow text = not yet in force; blue document = takes effect later; red =
+  repealed; purple = Constitutional Court decision.
+- Page structure (seen in document 16198): article headers use class `muxlixml`, paragraphs `abzacixml`,
+  chapters `tavixml` / `tavisataurixml`; some parts use `oldStyleDocumentPart`. Inserted articles have
+  superscript numbers (`<sup>`, e.g. Art. 54¹). Each consolidated version also has a **PDF download**
+  (`/ka/document/download/<doc>/<version>/ge/pdf`), which gives a second, independent copy for checking.
+- The copyright law had no not-yet-in-force text, so **how matsne marks pending text in the HTML is still
+  unknown**. Find out in Phase 1 before writing the parser.
+
+**Anthropic usage policy** (effective 2026-11-12, read 2026-11-24 at anthropic.com/legal/aup):
+- "Advising an individual on their legal rights, obligations, or liability, or on what to do in a
+  specific legal matter" is a **high-risk** use. Then "a qualified person must meaningfully review" each
+  answer "before it is delivered", and the person must be told AI was used.
+- **Excluded** from that: "general information or educational content, including explaining what a law
+  says… without applying it to the individual's circumstances."
+- Every consumer-facing chatbot must tell users they are talking to AI, at the start of each chat or in
+  the interface.
+- Consequence: the assistant explains what the laws say and cites them. It does not tell someone what to
+  do in their own case or judge their chances. Ordinary people will often ask about their own situation,
+  so this must be designed into the prompt, the UI and the evaluation (Phases 4 and 6).
+
+**Infrastructure limits** (checked 2026-11-24):
+- MongoDB Atlas free cluster: 512 MB including indexes; **at most 3 search + vector indexes in total**;
+  100 operations/second; **paused after 30 days with zero connections**; aggregation pipelines ≤ 50 stages.
+- Atlas Search has **no Georgian language analyzer** (43 languages, Georgian not among them). The fallback
+  is a custom analyzer (standard tokenizer + `icuFolding`), which does no stemming. Georgian adds endings
+  to words, so a plain keyword search will miss inflected forms. Must be measured in Phase 3.
+- `$rankFusion` (built-in hybrid search) needs MongoDB 8.0+; one user reported it failing on a free
+  cluster. Plan to merge vector and keyword results in our own code instead (reciprocal rank fusion, a
+  few lines).
+- **Why Atlas still fits** (re-checked 2026-11-24): ~3,000 articles → roughly 6–10k chunks. Georgian
+  letters take 3 bytes each in UTF-8, so a chunk is ~4 KB of text, plus ~1.5 KB for a 384-number vector
+  stored as packed float32 (`binData`; a plain number array would be ~3× bigger). That's ~50–100 MB with
+  room for version history and 90 days of logs, well under 512 MB. We need 2 of the 3 allowed indexes
+  (one vector, one keyword). The keyword field holds text with Georgian endings stripped by our own code
+  (the same function runs on the question), so the missing analyzer doesn't matter. Vector and keyword
+  results are merged in our code, so `$rankFusion` isn't needed. The daily job keeps the cluster from
+  pausing. Phase 3 experiments run offline, so they don't need extra indexes.
+  Reconsider only if: the app needs more than 3 indexes, traffic nears 100 operations/second, or storage
+  passes ~300 MB.
+- GitHub: in a public repository, **scheduled workflows are disabled automatically after 60 days without
+  repository activity**, with no reliable notification.
+- Vercel Hobby plan: **non-commercial personal use only** (fine for a free, ad-free portfolio project).
+  Function time limit: docs disagree (60 s vs 300 s); check it against the measured answer time.
+
+**LLM cost per question** (measured with Claude's free token-count endpoint on real Georgian law text).
+Georgian is **~1.47 characters per token** (English ~4), so Georgian text costs ~3× more than English.
+In the copyright law the median article is ~1,250 characters (~850 tokens) and the longest 10% are
+5,000+ characters (~3,400 tokens).
+
+Assumed typical question: system prompt + 8 retrieved chunks ≈ 9,000 input tokens; answer + thinking
+≈ 2,000 output tokens. Range: 6k–15k input, 1k–3k output.
+
+| model | price in / out per 1M tokens | typical question | range | per 1,000 questions |
+|---|---|---|---|---|
+| Claude Opus 5.5 | $4 / $20 | $0.076 | $0.04–0.12 | ~$76 |
+| Claude Sonnet 5.5 | $2 / $10 | $0.038 | $0.02–0.06 | ~$38 |
+| Claude Haiku 5.5 | $0.10 / $0.50 | $0.002 | $0.001–0.003 | ~$2 |
+
+Prices from 2026-11-03. Prompt caching helps little here, because most input is the retrieved articles,
+which change with every question. Evaluation is cheap: one run of 300 test questions costs about $25 on
+Opus and under $1 on Haiku.
+
+---
+
+## Plan review (2026-11-24): what changed and why
+
+The most important problems found in the first version of the plan:
+
+1. **Usage policy.** Personal legal advice needs a lawyer to review every answer. The assistant is now
+   designed to explain the law, not advise (Answer style decision; Phases 4 and 6).
+2. **Laws that take effect later.** The daily job only acted when matsne published a new version. But a
+   pending amendment becomes law on its date even if matsne publishes nothing that day. The job now also
+   switches pending text on its effective date (Phase 5).
+3. **"Compare every article against the official original" was circular**: we'd compare the parse with the
+   same HTML it came from. Now the HTML and the PDF of the same version are parsed separately and compared.
+   "Matches the table of contents" was replaced too: matsne pages have no table of contents to compare against.
+4. **Silent truncation.** The search model reads at most 512 tokens. Longer chunks would be cut off without
+   any error, and their endings would be unsearchable. Now a quality check.
+5. **Test set too small and too easy.** With 100 questions, a score of 70% has a ±9-point uncertainty, so
+   most comparisons in Phase 3 would be noise. Questions written from the article text also copy its
+   words, which makes keyword search look better than it is. Now ~300 questions, an overlap check, a
+   dev/test split and pooled relevance labels (Phase 2).
+6. **The benchmark would change under our feet.** The live dataset updates as laws change, but a benchmark
+   must stay fixed. Now the benchmark uses a frozen snapshot.
+7. **Streaming vs. the citation check.** Streamed text reaches the user before the code can check its
+   citations. Now citations are shown only after they pass the check (Phase 6).
+8. **Keyword search for Georgian** is not available out of the box in Atlas (no Georgian analyzer).
+9. **Silent outages.** GitHub stops scheduled jobs after 60 days of inactivity, and Atlas pauses idle free
+   clusters. Now: an external "dead man's switch" alert and a "last checked" date in the app (Phase 5).
+10. **Personal data in question logs.** People describe their own cases (names, ID numbers, debts,
+    health). "No personal data stored" can't be promised; it has to be designed (Phase 6).
+11. **Latin-script Georgian.** Many people type Georgian in Latin letters ("rogor gavtavisufldet"). The
+    search model was trained on Georgian script and will likely fail on these. Now tested and handled.
+12. **Effective dates per article are not available from matsne.** The record format now stores what we
+    actually know (which consolidated version the text came from, and any stated future date) instead of
+    `valid_from` dates we can't fill reliably.
+13. **Querying in the app needs the search model at question time.** That was not planned. Now part of
+    Phase 3's "can we afford to run the winner" check.
+
+---
+
+## Dataset design
+
+### Records
+
+Three record types. IDs are stable and readable so citations, diffs and test labels all use them.
+
+```
+law       law_id ("labor-code"), matsne_doc_id, title, document type, status on matsne,
+          publication_date (date of the consolidated version), publication_index (matsne's number),
+          fetched_at, raw_html_sha256, raw_pdf_sha256, parser_version
+
+article   article_id ("labor-code:54.1" for Art. 54¹), law_id, number_display ("54¹"), sort_key,
+          title, hierarchy (book / part / chapter titles), status (in_force / repealed),
+          text (clean), removed_parts (parts marked ამოღებულია), amendment_refs (the footnotes
+          naming amending laws, kept out of the text), pending [{text, effective_from}],
+          cross_refs (other articles it mentions), text_sha256,
+          first_seen_publication, last_seen_publication, source_url (link to that version)
+
+chunk     chunk_id ("labor-code:54.1#2"), article_id, header (law title + hierarchy + article
+          number and title), text, token_count (in the search model's tokenizer),
+          embedding_model, embedding
+```
+
+What "version dates" means, honestly: matsne gives dates per **consolidated version of the whole law**,
+not per article. So every article records which version its text came from, and when its text first
+appeared in our history. When matsne states a future effective date for pending text, we store it.
+The datasheet explains this.
+
+### Quality checks (automatic unless marked; any failure blocks a release)
+
+1. **Right document.** Each matsne document is the current act (not a repealed predecessor), is a law or
+   code, and its ID is confirmed by Nika.
+2. **Two independent copies agree.** The HTML and the PDF of the *same* consolidated version are parsed
+   separately. The article lists must be identical, and each article's normalized text must match. Any
+   difference is listed in the report and explained or fixed.
+3. **No gaps in numbering.** Articles run in order, including inserted ones (54, 54¹, 54², 55). Every
+   missing number is explained by a repealed marker.
+4. **Nothing lost.** The extracted article text accounts for the whole document body, apart from headings
+   and amendment footnotes (within a small, stated tolerance).
+5. **Status markers counted and listed:** repealed articles (ძალადაკარგულია), removed parts
+   (ამოღებულია), pending text with its effective date, Constitutional Court notes.
+6. **Amendment footnotes separated** from the article text (they would pollute search and the text check).
+7. **Clean characters.** Unicode NFC, normalized spaces, no control characters, no Latin look-alike
+   letters inside Georgian words. The raw text is kept too.
+8. **No chunk exceeds the search model's 512-token limit**, counted with its own tokenizer, header
+   included. Long articles are split at numbered parts, then at lettered items (ა, ბ, გ…).
+9. **Changes between versions are explained** (updates only): every added, removed or changed article
+   is listed. A large unexplained drop in article count fails the run.
+10. **Checked by eye (manual):** 20 articles per law, chosen to include the longest ones, repealed ones,
+    inserted (superscript) ones, ones with pending text and ones with tables. Compared against the matsne
+    page; the result goes into the quality report.
+
+### Datasheet
+Sources and document IDs, version dates, download dates, method, the checks and their results, known
+limitations (only these 7 laws, no subordinate acts, no court practice, consolidation delay), the
+statement that **matsne.gov.ge is the authoritative source**, and the copyright / database-right note.
+
+---
+
+## Phases
+
+### Phase 0: Scope and checks (done 2026-11-24, see "Phase 0 results")
+- [x] Confirm the list of laws.
+- [x] Copyright law (exclusion is Art. 8), matsne terms and robots rules.
+- [x] LLM cost per question.
+- [x] Usage policy and infrastructure limits (added in the review).
+
+### Phase 1: The dataset
+1. [x] `git init` (done 2026-11-24; GitHub repo still to create, `gh` isn't installed). Raw downloads
+   (HTML + PDF, with date and hash) are archived in `data/raw/` with a manifest; all matsne requests go
+   through `src/legal_ai/matsne.py` (12 s gap, robots rules enforced).
+2. [~] **Find the 7 documents on matsne**: found, see [docs/matsne-structure.md](docs/matsne-structure.md).
+   Waiting for Nika's confirmation of the IDs.
+3. [x] **Study the page structure**: done, see [docs/matsne-structure.md](docs/matsne-structure.md).
+   Main findings: two different markup families; pending text kept next to the current text, in
+   brackets with its date; the PDF extracts cleanly, so the HTML ↔ PDF check works.
+4. [x] **One law end to end first (Labor Code)** (done 2026-11-24; eye check passed, Nika): download →
+   parse → all checks → chunks → embeddings → a quick search test. Result: all 9 automatic checks pass
+   (93 articles; HTML and PDF agree on every one; 111 chunks, max 505 tokens). Report:
+   `data/processed/labor-code/v29/report.md`. Eye check: 20/20 fine
+   ([quality/eye-check/labor-code-v29.md](quality/eye-check/labor-code-v29.md)). The eye-check
+   preparation also found matsne's "#" annotation marks in the text (fixed, new check added).
+   Smoke test (5 Georgian questions, not an evaluation): the right article in the top 3 for 3 of 5;
+   a Latin-script question failed completely, as expected.
+   Code: `src/legal_ai/` (`build.py` runs everything: `uv run python -m legal_ai.build labor-code`).
+5. Then the other 6 laws, fixing the parser until every check passes.
+6. Write the datasheet and the quality report.
+- **Deliverable:** dataset v0 (local) with a quality report. **Done when** all checks pass for all 7 laws.
+
+### Phase 2: The test set
+- **Size:** ~300 questions: ~240 answerable + ~60 not covered by these laws; at least 20 per law.
+  Answerable ones: about two thirds with one clear article, one third needing several articles.
+- **Not covered:** questions answered by subordinate acts, other laws or court practice, plus clearly
+  off-topic ones. Correct answer: "not found in the laws I cover".
+- **Written like ordinary people ask**, in everyday Georgian, often about a personal situation ("my employer
+  didn't pay my last salary…"). This also tests the answer style rule.
+- **Avoid copying the article's words:** Claude first writes a short real-life situation from the article,
+  then the question from the situation. An automatic check measures how many of the question's words
+  appear in the gold article; the most copied questions are rewritten.
+- **Robustness subsets**, reported separately: ~30 questions in Latin-script Georgian, ~20 with typos.
+- **Review:** Nika approves / fixes / rejects each one on the review page, with a reason for rejections
+  (about 1 minute each, several sittings).
+- **Pooled labels:** after the first Phase 3 runs, Nika also judges the top 5 results of every system
+  that aren't labeled yet. Otherwise a system that finds a correct article nobody labeled gets punished.
+- **Split:** one third **dev** (for tuning k, chunking, prompts), two thirds **test** (used only for the
+  final numbers).
+- **Frozen:** the benchmark's corpus is a fixed snapshot of dataset v1; the labels refer to it.
+- **Deliverable:** a verified test set (question, correct article(s), short correct answer, split, type).
+
+### Phase 3: Search, measured one change at a time
+- All experiments run offline in Python on the frozen snapshot (fast, free, and doesn't use up Atlas's 3
+  indexes). Then the winner is measured once more through the real app path (Atlas + the query embedding
+  as the app computes it) to confirm the numbers match.
+- **Metrics** (article level: a hit means any chunk of a correct article): top-5 and top-20 recall,
+  nDCG@10, MRR, with 95% confidence intervals and paired comparisons between systems.
+- **Compare**, one change at a time:
+  1. georgian-e5-small (with and without "query:/passage:" prefixes; it scored better without them on its
+     original benchmark, so check here too)
+  2. bge-m3 (the big model)
+  3. keyword search (BM25) alone: plain words vs. simple Georgian ending-stripping
+  4. hybrid: best embedding + keyword, merged with reciprocal rank fusion
+  5. + reranker (bge-reranker-v2-m3)
+  6. chunk choices: with/without header, chunk size, k
+- **Expect domain shift:** georgian-e5-small was trained on Wikipedia and web text, never legal text.
+  If bge-m3 wins clearly, report it honestly; that is a finding too.
+- **Can we afford to run it?** The app must embed each question at question time:
+  - georgian-e5-small: ONNX in a Vercel function (Transformers.js). Check that its vectors match Python's,
+    and measure cold-start time.
+  - bge-m3 / the reranker are too big for a free serverless function; they would need paid hosting.
+    Price this before choosing them.
+  - Keyword search in Atlas needs a custom analyzer (no Georgian one). If it does poorly, an in-app BM25
+    over our ~10k chunks is a fallback.
+- **Latin-script questions:** measure them; if they fail, add a Latin → Georgian conversion step (a fixed
+  letter mapping, no LLM needed) and measure again.
+- **Deliverable:** a results table (including failures), and the test set packaged as an MTEB-style
+  retrieval task.
+
+### Phase 4: Answers
+- **Rules for the LLM:**
+  - Answer only from the retrieved articles; cite an article for every claim.
+  - Explain what the laws say. Don't tell the user what to do in their own case, and don't judge their
+    chances. For personal situations: explain the relevant rules in general terms and suggest a lawyer
+    or Georgia's free Legal Aid Service.
+  - Say "I couldn't find this in the laws I cover" when the answer isn't there. Mention that subordinate
+    acts and court practice aren't covered when that matters.
+- **Citation format:** the model writes markers like `[[labor-code:37]]`. Code parses them.
+- **Code check:** every cited article must be among the retrieved ones; otherwise the answer is flagged
+  or regenerated. Links are built from the database, never from the model's text.
+- **Measure** (on dev while tuning, test for final numbers):
+  - correctness (Nika grades a sample; an LLM grader only after it agrees with Nika's grades)
+  - citation validity (must be 100%, enforced by code) and citation **support** (does the cited article
+    actually say that?)
+  - correct refusals on "not covered" questions, and wrong refusals on answerable ones
+  - **advice-style violations** (telling the user what to do in their case): target 0
+  - Georgian language quality (Nika)
+  - latency (p50/p90, against Vercel's limit) and real cost per answer (from API usage numbers)
+- **Models:** Haiku 5.5, Sonnet 5.5 and Opus 5.5 at low/medium effort. Handle the API's `refusal` stop
+  reason (show a polite message).
+- **Deliverable:** answer prompt + results table; model choice made.
+
+### Phase 5: Automatic updates
+The website never redeploys for law changes: it reads laws from the database at question time.
+A separate script runs daily on GitHub Actions:
+
+```
+1. for each law (7 requests, ≥10 s apart): is there a new consolidated version on matsne?
+     yes → download (HTML + PDF) → parse → all quality checks
+             fail → change nothing, open a GitHub issue / send an alert
+             pass → write the new version's chunks (embedding only changed articles),
+                    wait until Atlas's search indexes include them,
+                    then switch the law's "active version" pointer in one write
+                    (old version kept with "valid until <date>"; rollback = switch back)
+2. for every article with pending text whose effective date is today or earlier:
+     switch it to in force, even if matsne published nothing new
+3. ping the dead man's switch (e.g. healthchecks.io, free): if no ping arrives for 2 days, alert
+```
+
+- Search queries filter on the active version, so users never see a half-written update.
+- The app shows "laws last checked on <date>", and a warning banner if that's more than 3 days ago.
+  Together with the dead man's switch, this covers GitHub disabling the schedule and Atlas pausing.
+- Every answer shows the version date of the articles it cites.
+- The disclaimer mentions that consolidated versions can appear a few days after an amendment.
+- Hugging Face: a weekly, **versioned** dataset release (one tag per snapshot, with a changelog). The
+  benchmark stays pinned to its frozen snapshot.
+- When an article used as a correct answer in the app's own eval set changes, flag that question for review.
+
+### Phase 6: The app
+- Next.js chat interface in Georgian, streaming answers. Citations appear as clickable chips only
+  **after** the citation check passes at the end of the answer.
+- Clickable citations: the article text, its version date, and a link to that version on matsne.
+- At the start of each chat: **"You're talking to an AI"**, plus "this explains what the laws say; it is
+  not legal advice". Non-Georgian questions get a polite message in Georgian and English.
+- **Cost and abuse protection:**
+  - Hard cap: prepaid Anthropic credits with auto-reload off (and a Console spend limit if available).
+  - A daily budget counter in the app (one atomic database update per question). When it's reached,
+    the app says "try again tomorrow".
+  - Per-IP rate limit, a bot check (e.g. Cloudflare Turnstile), maximum question length, a `max_tokens`
+    cap, and on-topic questions only.
+- **Security:**
+  - API key and database passwords only in server environment variables (Vercel / GitHub secrets).
+  - The app connects with a **read-only** database user; only the update job has write access.
+  - Atlas network access must probably allow all IPs (Vercel and GitHub use changing IPs), so strong
+    passwords and least privilege matter.
+  - Render answers as sanitized Markdown (no raw HTML) to prevent script injection.
+  - Pin dependency versions and GitHub Action versions.
+- **Privacy** (question logs):
+  - Users are told before they ask that questions are logged and sent to Anthropic (USA) to produce answers.
+  - Before storing, remove 11-digit personal numbers, phone numbers and emails. Don't store IP addresses
+    with the logs. Delete logs after 90 days.
+  - Before launch, check what Georgia's Law on Personal Data Protection (one of our 7 laws) requires,
+    including for sending data abroad.
+- Vercel Hobby plan: keep it free and non-commercial (no ads or paid features).
+
+### Phase 7: Publish
+- Re-verify the positioning claims (see top).
+- Dataset on Hugging Face: datasheet, license note (law texts not copyrighted; our additions CC BY 4.0
+  or as decided), database-right note, snapshot date.
+- Benchmark: follow MTEB's guide for adding a dataset; the frozen snapshot and labels on Hugging Face.
+- Code on GitHub; project page + post on the portfolio; short demo video.
+
+---
+
+## Risks
+
+| risk | impact | mitigation | phase |
+|---|---|---|---|
+| Assistant gives personal legal advice | breaks Anthropic's usage policy; harm to users | information-only answer style, prompt rules, "advice-style violation" metric, AI disclosure | 4, 6 |
+| Wrong or made-up legal answers | users rely on wrong law | answer only from retrieved articles, citation check in code, support check in eval, refusals, disclaimer | 4 |
+| Pending amendments shown as current, or switched late | wrong law shown | study matsne's markup first, store pending text with dates, daily date-based switch | 1, 5 |
+| Missing or wrong articles | dataset worthless for law | HTML vs PDF cross-check, numbering and coverage checks, eye check; failures block release | 1 |
+| Wrong document picked (repealed predecessor) | whole law wrong | check status on matsne, Nika confirms IDs | 1 |
+| Chunks silently cut at 512 tokens | parts of articles unsearchable | token-count check on every chunk | 1 |
+| Test set too small or too easy | false conclusions in Phase 3 | ~300 questions, overlap check, pooled labels, dev/test split, confidence intervals | 2, 3 |
+| Benchmark labels go stale as laws change | benchmark breaks | frozen snapshot for the benchmark | 2, 7 |
+| Search model weak on legal text | poor retrieval | compare with bge-m3, keyword and hybrid; report honestly | 3 |
+| Georgian keyword search weak (no analyzer) | hybrid gives little | measure; ending-stripping or in-app BM25 | 3 |
+| Can't afford to run the best search setup | demo slower or costly | "can we afford it" check before choosing | 3 |
+| Latin-script questions fail | many real users get bad answers | test subset; Latin → Georgian conversion | 2, 3 |
+| Update job stops silently | outdated law shown as current | dead man's switch, "last checked" date and banner | 5 |
+| Half-applied update | mixed old/new text | write new version first, switch pointer after indexing | 5 |
+| matsne changes its page layout | parser breaks | checks fail closed, alert, nothing changes | 5 |
+| matsne's database right (Art. 54) | takedown request | only 7 laws, ≥10 s between requests, no search pages; optionally ask for a written OK | 1, 5, 7 |
+| API cost abuse / bots | budget drained | prepaid hard cap, daily counter, rate limit, bot check | 6 |
+| Leaked keys or database write access | data tampered, costs | server-only secrets, read-only app user, pinned dependencies | 6 |
+| Personal data in logs | privacy-law exposure | notice, scrubbing, no IPs, 90-day deletion, check Georgian law | 6 |
+| Script injection via model output | user's browser attacked | sanitized Markdown rendering | 6 |
+| Free tiers change (Atlas, Vercel, GitHub) | app breaks or costs money | limits written down here; monitoring | 5, 6 |
+
+Rough size: **4–6 weeks part-time** (up from 2–4, because of the larger test set and the extra checks).
+Phases 1–3 alone (dataset + benchmark + measured search) are already a publishable result.

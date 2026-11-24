@@ -1,0 +1,112 @@
+# How matsne.gov.ge pages are structured
+
+Findings from Phase 1, step 3 (2026-11-24). Based on the current consolidated version of all 7 laws
+(HTML) and the PDFs of the Labor Code (version 29) and Tax Code (version 248). Raw files are in
+`data/raw/` (listed with SHA-256 in `data/raw/manifest.jsonl`).
+
+## The 7 documents
+
+| law_id | matsne ID | number | adopted | type | versions | newest version |
+|---|---|---|---|---|---|---|
+| labor-code | 1155567 | 4113-რს | 17/12/2010 | organic law | 30 | 16/09/2026 |
+| tax-code | 1043717 | 3591 | 17/09/2010 | law | 249 | 28/10/2026 |
+| civil-code | 31702 | 786 | 26/06/1997 | law | 141 | 25/06/2026 |
+| admin-offences-code | 28216 | 161 | 15/12/1984 | law | 643 | 13/10/2026 |
+| consumer-rights | 5420598 | 1455-VIIIმს-Xმპ | 29/03/2022 | law | 4 | 15/12/2023 |
+| personal-data | 5827307 | 3144-XIმს-Xმპ | 14/06/2023 | law | 10 | 10/06/2026 |
+| entrepreneurs | 5230186 | 875-Vრს-Xმპ | 02/08/2021 | law | 14 | 26/11/2025 |
+
+All 7 pages are labeled "კონსოლიდირებული ვერსია (საბოლოო)" (final consolidated version) and have no
+loss-of-force date. Repealed predecessors that must **not** be used: personal data 2011 law (1561437,
+lost force 01/03/2024), entrepreneurs 1994 law (28408).
+
+## Versions and URLs
+
+- `/ka/document/view/<id>` shows the newest consolidated version.
+- Versions are numbered from 0 (oldest) to N−1 (newest), in the order of the "კონსოლიდირებული
+  პუბლიკაციები" list on the page. A specific version: `/ka/document/view/<id>/<n>` (or `?publication=<n>`).
+- PDF of version n: `/ka/document/download/<id>/<n>/ge/pdf`. The page links to the PDF of the version
+  it shows, so the HTML and PDF of one version can be paired exactly.
+- The version list sometimes has the same date twice (several amendments consolidated on one day).
+  So the **version number**, not the date, identifies a version.
+
+## Two markup families
+
+**A. "Old style"** (labor, tax, civil, admin offences)
+- Every structural heading (book, part, chapter, article) is
+  `<a class="oldStyleDocumentPart" name="part_N" uid="N">…</a>`.
+- Usually inside `<p class="muxlixml">` (article), `tavixml` / `tavisataurixml` (chapter),
+  `karixml` / `karisataurixml` (part), `gansakutrebulinacilixml` (special part); paragraphs are
+  `<p class="abzacixml">`.
+- **Not reliable:** the Labor Code has only 3 `muxlixml` and 21 `abzacixml`, but 122 heading links.
+  Parse by the heading links and the "მუხლი N." text, not by the paragraph classes.
+
+**B. "Structured"** (consumer rights, personal data, entrepreneurs)
+- Each unit has an anchor `<a name='DOCUMENT:1;PART:1;CHAPTER:1;ARTICLE:1;'>` followed by tables with
+  ids `…;_Title` and `…;_Content`. The anchor gives the hierarchy directly.
+
+## Article numbers
+- Inserted articles have superscripts in HTML: `მუხლი 54<sup>1</sup>`. Text extraction (HTML or PDF)
+  turns this into "54 1", which looks like two numbers. Take numbers from the HTML `<sup>`, and normalize
+  both sides the same way when comparing.
+- Zero-width spaces (U+200B) appear inside numbers ("66 ​​​ 2"). Remove them before parsing.
+
+## Text that is not in force yet
+- The **current wording stays in place**; the future wording follows it in square brackets, ending with
+  the effective date:
+  `[2¹. …new text… (ამოქმედდეს 2030 წლის 1 იანვრიდან)]`
+- A whole article can be replaced the same way: `[მუხლი 61¹. …full new article… (ამოქმედდეს 2027 წლის
+  1 სექტემბრიდან)]`, right after the current article and its footnotes.
+- A brand-new future article appears only in brackets (e.g. admin offences Art. 44², from 1 July 2027).
+- The bracketed text is highlighted with `background-color:#ffff00` (sometimes `background:yellow`).
+  Admin offences has ~1,300 highlighted spans, belonging to 27 bracketed blocks.
+- "ამოქმედდეს" also appears in ordinary text (final provisions: "ეს კანონი ამოქმედდეს
+  გამოქვეყნებისთანავე"). Only the bracketed form `(ამოქმედდეს <date>)]` marks pending text.
+- **Checks for the parser:** every yellow span lies inside a bracketed block; every bracketed block has a
+  date the parser can read; every bracket opens and closes.
+
+## Amendment footnotes
+- Lines like `საქართველოს 2020 წლის 29 სექტემბრის ორგანული კანონი №7177 – ვებგვერდი, 05.10.2020წ.`
+  after a part or article name the amending law.
+- Some codes mark them with class `MyPetit` (admin offences: 2,546; tax: 32), but the Labor Code writes
+  them as plain paragraphs. **Detect them by the text pattern**, and use the class only as a cross-check.
+
+## PDF
+- Text extraction works well with both pypdf (BSD) and pdfplumber (MIT): 99% Georgian letters, no
+  broken or private-use characters (Labor Code 42 pages, Tax Code 211 pages).
+- The PDF contains the pending (bracketed) text too: Tax Code 4/4 date notes, Labor Code 1/1.
+- pypdf prints a harmless "incorrect startxref pointer" warning on these files.
+- So the HTML ↔ PDF cross-check in the plan is workable.
+
+## Learned while parsing the Labor Code (step 4)
+- **Some headings have no heading link.** Labor Code Art. 14¹, 75 and 76 are plain paragraphs. Without
+  handling, 75 and 76 showed up as stray text, and 14¹ was silently merged into Art. 14 (only the PDF
+  cross-check would have caught that). The parser now also accepts a short block that reads exactly like
+  a heading, and the report lists every such case.
+- **`<br>` inside footnotes**: one footnote can be split over several lines mid-sentence. Blocks are joined,
+  then split again only where a complete footnote starts.
+- **Document order ≠ numeric order**: Art. 52¹–52⁴ come after Art. 69. The numbering check tests that
+  the set is complete, not the order.
+- **Repealed items say "(ამოღებულია)"** in this code, not "ძალადაკარგულია". Both are treated as repealed.
+- **The signature block** at the end ("საქართველოს პრეზიდენტი …", place, date, number) is stored
+  separately, not as article text.
+- **PDF page breaks**: a line on a page break is drawn twice, at the bottom of one page and clipped at the
+  top of the next (its superscript cut off). The PDF reader drops that repeat (2 in the Labor Code's 42 pages).
+- **PDF superscripts** sit ~4.5 pt above the line, so lines are grouped by vertical overlap, not by a fixed
+  distance.
+- **Version URLs**: `/ka/document/view/<id>?publication=<n>` opens version n (checked). Older versions are
+  labeled with their validity period, e.g. "კონსოლიდირებული ვერსია (16/04/2025 - 16/09/2026)", which gives
+  exact `valid_to` dates for the history.
+- **Annotation links**: matsne adds small "#" links (class `urlWithAnnotation`, with a `data-annotation`
+  label) pointing to related material, e.g. EU court case law on justice.gov.ge. They print as "#" in both
+  HTML and PDF, so the HTML ↔ PDF check (letters and digits only) couldn't see them; 20 ended up in the
+  Labor Code text. Now removed from the text, kept as `annotations` metadata, and the clean-characters
+  check fails on any unexpected symbol.
+- **The search model's tokenizer turns "3¹" into "31"**, so the model can't tell Art. 3¹ from Art. 31.
+  Citations use our own IDs (`labor-code:3.1`), so answers aren't affected; matters only if someone
+  searches by article number (Phase 3: keyword search can handle that).
+
+## Still to look at (when the parser meets them)
+- Tables (Tax Code has 406 table rows).
+- Repealed articles (ძალადაკარგულია) and removed parts (ამოღებულია): exact wording and layout.
+- Constitutional Court notes (purple text in the FAQ; no color seen yet).

@@ -1,0 +1,19 @@
+[project]
+name = "georgian-legal-ai"
+version = "0.1.0"
+description = "Open dataset, benchmark and reference assistant for Georgian laws"
+readme = "PLAN.md"
+requires-python = ">=3.12"
+dependencies = [
+    "lxml>=6.1.3",
+    "pdfplumber>=0.11.11",
+    "pypdf>=7.1.1",
+    "sentence-transformers>=6.3.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.19,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "legal_ai"
