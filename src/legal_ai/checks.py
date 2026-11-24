@@ -11,12 +11,12 @@ from dataclasses import dataclass, field
 from .laws import Law
 from .parse_html import Article, ParsedDoc
 from .parse_pdf import PdfDoc
-from .textnorm import FOOTNOTE_LIKE, article_display, display_text, letters_digits
+from .textnorm import FOOTNOTE_LIKE, REMOVED_LIKE, article_display, display_text, letters_digits
 
 
 # Punctuation that occurs in Georgian legal text. Anything else (e.g. "#" from matsne's annotation
 # links) fails the clean-characters check until it's understood.
-ALLOWED_PUNCT = set(".,;:!?()„“”\"'«»-–—−/№%§*+=<>&_°…’‘|") | set("⁰¹²³⁴⁵⁶⁷⁸⁹")
+ALLOWED_PUNCT = set(".,;:!?()„“”\"'«»-–—−/№%§*+=<>&_°…’‘|×")  # × appears in Tax Code formulas | set("⁰¹²³⁴⁵⁶⁷⁸⁹")
 
 
 @dataclass
@@ -34,6 +34,10 @@ def _diff_snippet(a: str, b: str, width: int = 40) -> str:
         if tag != "equal":
             return f"{tag}: html «{a[max(0, i1 - width):i2 + width]}» / pdf «{b[max(0, j1 - width):j2 + width]}»"
     return ""
+
+
+def _words(text: str) -> Counter:
+    return Counter(w for w in (letters_digits(t) for t in re.split(r"[\s|]+", text)) if w)
 
 
 def right_document(law: Law, doc: ParsedDoc, pdf_index: int) -> Check:
@@ -58,6 +62,7 @@ def html_pdf_agree(doc: ParsedDoc, pdf: PdfDoc) -> Check:
     # A brand-new future article ("[მუხლი 44². …]") is its own record in the HTML reader, but the PDF
     # reader skips bracketed headings, so its lines stay in the previous article's span. Compare likewise.
     spans: dict[tuple[int, int], list[str]] = {}
+    tables: set[tuple[int, int]] = set()
     last = None
     for a in doc.articles:
         if a.status == "pending" and last is not None:
@@ -65,6 +70,8 @@ def html_pdf_agree(doc: ParsedDoc, pdf: PdfDoc) -> Check:
         else:
             spans[a.key] = list(a.span_lines)
             last = a.key
+        if a.has_table:
+            tables.add(last)
     html_keys = list(spans)
     problems = []
     if html_keys != pdf.order:
@@ -73,17 +80,29 @@ def html_pdf_agree(doc: ParsedDoc, pdf: PdfDoc) -> Check:
         problems.append(f"article lists differ: only in HTML {only_h[:20]}, only in PDF {only_p[:20]}")
     if pdf.duplicates:
         problems.append(f"PDF repeats article headings: {pdf.duplicates[:20]}")
-    if letters_digits(" ".join(doc.preamble_span)) != letters_digits(" ".join(pdf.preamble)):
-        problems.append("text before the first article differs")
-    mismatched = 0
+    pre = doc.preamble_span
+    if len(pre) > 1 and pre[0] in pre[1:]:  # matsne's page title above the document (Tax Code); not in the PDF
+        pre = pre[1:]
+    if letters_digits(" ".join(pre)) != letters_digits(" ".join(pdf.preamble)):
+        problems.append(f"text before the first article differs: html {pre[:4]} / pdf {pdf.preamble[:4]}")
+    mismatched, table_order = 0, []
     for key, lines in spans.items():
         x, y = letters_digits(" ".join(lines)), letters_digits(" ".join(pdf.spans.get(key, [])))
-        if x != y:
-            mismatched += 1
-            problems.append(f"Art. {article_display(key)}: {_diff_snippet(x, y)}")
+        if x == y:
+            continue
+        # In tables the PDF reads wrapped cells in a different order than the HTML's row by row, and glues
+        # words of neighboring cells. There, require exactly the same characters (each letter and digit the
+        # same number of times) instead of the same order. Tables are also in the eye-check sample.
+        # (superscript markers "^" are left out: the PDF reader misses raised digits inside table cells, e.g. სმ³)
+        if key in tables and Counter(x.replace("^", "")) == Counter(y.replace("^", "")):
+            table_order.append(article_display(key))
+            continue
+        mismatched += 1
+        problems.append(f"Art. {article_display(key)}: {_diff_snippet(x, y)}")
+    info = [f"tables with the same characters in a different reading order (allowed): {table_order}"] if table_order else []
     return Check(2, "HTML and PDF copies agree", not problems,
                  f"{len(doc.articles)} articles in HTML, {len(pdf.order)} in PDF; {mismatched} with different text "
-                 f"(PDF: {pdf.pages} pages, {pdf.dropped_page_break_repeats} page-break repeats removed)", problems)
+                 f"(PDF: {pdf.pages} pages, {pdf.dropped_page_break_repeats} page-break repeats removed)", problems + info)
 
 
 def numbering(doc: ParsedDoc) -> Check:
@@ -144,9 +163,13 @@ def status_markers(doc: ParsedDoc) -> Check:
 
 
 def footnotes_separated(doc: ParsedDoc) -> Check:
-    left = [f"Art. {article_display(a.key)}: {p[:90]}" for a in doc.articles for p in a.paragraphs if FOOTNOTE_LIKE.match(p)]
-    return Check(6, "Amendment footnotes separated", not left,
-                 f"{sum(len(a.amendment_refs) for a in doc.articles)} footnotes moved out of the article text", left)
+    left = [f"Art. {article_display(a.key)}: footnote left in text: {p[:90]}"
+            for a in doc.articles for p in a.paragraphs if FOOTNOTE_LIKE.match(p)]
+    left += [f"Art. {article_display(a.key)}: removed item left in text: {p[:90]}"
+             for a in doc.articles for p in a.paragraphs if REMOVED_LIKE.match(p)]
+    return Check(6, "Footnotes and removed items separated", not left,
+                 f"{sum(len(a.amendment_refs) for a in doc.articles)} footnotes and "
+                 f"{sum(len(a.removed_parts) for a in doc.articles)} removed items moved out of the article text", left)
 
 
 def clean_characters(doc: ParsedDoc) -> Check:

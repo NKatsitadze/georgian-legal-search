@@ -7,14 +7,18 @@ signature block. Lines that fit nowhere are reported as anomalies, never dropped
 
 from __future__ import annotations
 
+import copy
 import re
 from dataclasses import dataclass, field
 from datetime import date
 
 import lxml.html
 
+from collections import Counter
+
+from .spacing import MARK, PdfSpacing, resolve
 from .textnorm import (
-    ARTICLE_HEAD, CLOSING_START, FOOTNOTE, FOOTNOTE_LIKE, HIERARCHY_HEAD, HIERARCHY_LEVELS, PENDING_END,
+    ARTICLE_HEAD, CLOSING_START, FOOTNOTE_LIKE, compact_numbers, is_footnote, HIERARCHY_HEAD, HIERARCHY_LEVELS, PENDING_END,
     REMOVED_PART, REPEALED_WORDS, article_key, clean, parse_georgian_date,
 )
 
@@ -43,6 +47,7 @@ class Article:
     span_lines: list[str] = field(default_factory=list)  # everything from this heading to the next one
     other_lines: list[str] = field(default_factory=list)  # structure lines after it: chapter headings, chapter footnotes, closing
     annotations: list[dict] = field(default_factory=list)  # matsne's "#" links to related material (e.g. EU case law)
+    has_table: bool = False
 
 
 @dataclass
@@ -87,6 +92,7 @@ def read_meta(raw_html: str, matsne_id: int) -> dict:
 # --- blocks ----------------------------------------------------------------------------------------
 
 ANNOTATION_XPATH = './/a[contains(@class,"urlWithAnnotation")]'
+NOT_INLINE = BLOCK_TAGS | {"div", "table", "tbody", "thead", "tr", "td", "th", "ul", "ol", "br", "center"}
 
 
 def _prepare(container) -> None:
@@ -95,6 +101,17 @@ def _prepare(container) -> None:
     Annotation links (class urlWithAnnotation, shown as "#") point to related material such as EU case
     law. They are not law text: their "#" is removed here, and the link itself is kept as metadata.
     """
+    for el in container.xpath(".//style|.//script"):  # CSS/JS inside the document area is not text
+        el.drop_tree()
+    # Source-code line breaks between styled pieces read as spaces even inside words ("№1 58 8"); real
+    # spaces in this Word-made HTML are &nbsp;. Mark them as doubtful; spacing.py decides with the PDF.
+    for el in container.iter():
+        if not isinstance(el.tag, str) or el.tag.lower() in NOT_INLINE:
+            continue
+        if el.tail and not el.tail.strip() and "\n" in el.tail and "\xa0" not in el.tail:
+            el.tail = MARK
+        if len(el) and el.text and not el.text.strip() and "\n" in el.text and "\xa0" not in el.text:
+            el.text = MARK
     for a in container.xpath(ANNOTATION_XPATH):
         for ch in list(a):
             a.remove(ch)
@@ -108,11 +125,46 @@ def _prepare(container) -> None:
         br.tail = "\n" + (br.tail or "")
 
 
+def _is_blockish(el) -> bool:
+    tag = el.tag.lower()
+    return tag in BLOCK_TAGS or tag in {"div", "table", "ul", "ol"} or bool(el.xpath(".//p|.//div|.//table|.//li"))
+
+
 def _blocks(el):
-    """Yield leaf blocks (paragraphs, table rows, simple divs) in document order."""
+    """Yield leaf blocks (paragraphs, table rows, simple divs) in document order.
+
+    Loose inline content sitting next to paragraphs (e.g. a footnote made of <i> pieces directly inside a
+    <div> that also holds <p>s; seen in the Tax Code) is gathered into a synthetic <div>, so no text is
+    skipped.
+    """
+    group: list = []
+    loose_text = el.text if el.text and el.text.strip() else None
+
+    def flush():
+        nonlocal group, loose_text
+        if group or loose_text:
+            synthetic = lxml.html.Element("div")
+            synthetic.text = loose_text
+            for node in group:
+                synthetic.append(copy.deepcopy(node))
+            group, loose_text = [], None
+            return synthetic
+        return None
+
     for child in el:
-        if not isinstance(child.tag, str):
+        if not isinstance(child.tag, str):  # comment: keep only its tail text
+            if child.tail and child.tail.strip():
+                if group:
+                    group[-1].tail = (group[-1].tail or "") + child.tail
+                else:
+                    loose_text = (loose_text or "") + child.tail
             continue
+        if not _is_blockish(child):
+            group.append(child)
+            continue
+        synthetic = flush()
+        if synthetic is not None:
+            yield synthetic
         tag = child.tag.lower()
         if tag in BLOCK_TAGS:
             yield child
@@ -122,16 +174,25 @@ def _blocks(el):
             yield child
         else:
             yield from _blocks(child)
+        if child.tail and child.tail.strip():
+            loose_text = child.tail
+    synthetic = flush()
+    if synthetic is not None:
+        yield synthetic
 
 
-def _block_lines(el) -> list[str]:
+def _no_marks(s: str) -> str:
+    return s.replace(MARK, " ")
+
+
+def _block_lines(el, fix=_no_marks) -> list[str]:
     if el.tag == "tr":
-        cells = [clean(" ".join(td.itertext())) for td in el if isinstance(td.tag, str)]
+        cells = [clean(fix(clean(" ".join(td.itertext())))) for td in el if isinstance(td.tag, str)]
         line = " | ".join(c for c in cells if c)
         return [line] if line else []
     # <br> breaks appear mid-sentence (even inside footnotes), so join the block into one string,
     # then split it again only where a complete amendment footnote starts.
-    text = clean(" ".join(x for x in "".join(el.itertext()).split("\n")))
+    text = clean(fix(clean(" ".join(x for x in "".join(el.itertext()).split("\n")))))
     if not text:
         return []
     pieces = re.split(r"(?=საქართველოს\s+(?:საკონსტიტუციო\s+სასამართლოს\s+)?\d{4}\s*წლის\s)", text)
@@ -139,7 +200,7 @@ def _block_lines(el) -> list[str]:
     for piece in (clean(p) for p in pieces):
         if not piece:
             continue
-        if out and not FOOTNOTE.match(piece):
+        if out and not is_footnote(piece):
             out[-1] = f"{out[-1]} {piece}"  # a law mentioned inside ordinary text: keep it joined
         else:
             out.append(piece)
@@ -156,7 +217,13 @@ def _has_yellow(el) -> bool:
 
 # --- main parser -------------------------------------------------------------------------------------
 
-def parse_old_style(raw_html: str, matsne_id: int) -> ParsedDoc:
+def parse_old_style(raw_html: str, matsne_id: int, spacing: PdfSpacing | None = None) -> ParsedDoc:
+    """`spacing` (from the PDF of the same version) decides doubtful spaces; without it they stay spaces."""
+    space_stats: Counter = Counter()
+
+    def fix(s: str) -> str:
+        return resolve(s, spacing, space_stats) if spacing is not None else _no_marks(s)
+
     meta = read_meta(raw_html, matsne_id)
     doc = lxml.html.fromstring(raw_html)
     anchors = doc.xpath('//a[contains(@class,"oldStyleDocumentPart")]')
@@ -166,7 +233,7 @@ def parse_old_style(raw_html: str, matsne_id: int) -> ParsedDoc:
     while len(container.xpath('.//a[contains(@class,"oldStyleDocumentPart")]')) < len(anchors):
         container = container.getparent()
     _prepare(container)
-    body_text = "\n".join(clean(x) for x in container.itertext())
+    body_text = "\n".join(clean(_no_marks(x)) for x in container.itertext())
 
     articles: list[Article] = []
     by_key: dict[tuple[int, int], Article] = {}
@@ -192,7 +259,7 @@ def parse_old_style(raw_html: str, matsne_id: int) -> ParsedDoc:
             preamble_span.append(line)
 
     for block in _blocks(container):
-        lines = _block_lines(block)
+        lines = _block_lines(block, fix)
         if not lines:
             continue
         yellow = _has_yellow(block)
@@ -257,6 +324,15 @@ def parse_old_style(raw_html: str, matsne_id: int) -> ParsedDoc:
             to_tail(text)
             continue
 
+        cls = block.get("class") or ""
+        if (current is None and hierarchy and "sataurixml" in cls and not in_closing and pending is None
+                and not is_footnote(text)):
+            # the title of the chapter heading just above it ("თავი I" + "ზოგადი დებულებანი")
+            level, head = hierarchy[-1]
+            hierarchy[-1] = (level, f"{head}. {text}" if not head.endswith(".") else f"{head} {text}")
+            to_tail(text)
+            continue
+
         for line in lines:
             if in_closing or (CLOSING_START.match(line) and articles):
                 in_closing = True
@@ -281,7 +357,7 @@ def parse_old_style(raw_html: str, matsne_id: int) -> ParsedDoc:
                 yellow_outside += 1
 
             if current is None:
-                if FOOTNOTE.match(line):  # footnote under a chapter heading: belongs to the structure
+                if is_footnote(line):  # footnote under a chapter heading: belongs to the structure
                     to_tail(line)
                     continue
                 if not seen_structure:
@@ -293,8 +369,10 @@ def parse_old_style(raw_html: str, matsne_id: int) -> ParsedDoc:
                 continue
 
             current.span_lines.append(line)
-            if FOOTNOTE.match(line):
-                current.amendment_refs.append(line)
+            if block.tag == "tr":
+                current.has_table = True
+            if is_footnote(line):
+                current.amendment_refs.append(compact_numbers(line))
             elif REMOVED_PART.match(line):
                 current.removed_parts.append(line)
             else:
@@ -306,6 +384,7 @@ def parse_old_style(raw_html: str, matsne_id: int) -> ParsedDoc:
         anomalies.append(f"pending block never closed in {pending_target.key if pending_target else None}")
 
     meta["unanchored_headings"] = unanchored_headings
+    meta["doubtful_spaces"] = dict(space_stats)
     return ParsedDoc(meta, title_lines, articles, closing, anomalies, preamble_span, body_text, yellow_outside)
 
 

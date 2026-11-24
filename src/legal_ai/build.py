@@ -22,8 +22,9 @@ from . import checks
 from .chunking import MAX_TOKENS, TokenCounter, chunk_text
 from .laws import LAWS, Law
 from .matsne import MANIFEST, RAW_DIR, fetch
-from .parse_html import ParsedDoc, parse_old_style
+from .parse_html import ParsedDoc, parse_old_style, read_meta
 from .parse_pdf import parse_pdf
+from .spacing import PdfSpacing
 from .textnorm import article_display, article_slug, display_text
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -196,6 +197,8 @@ def write_report(out: Path, law: Law, doc: ParsedDoc, results: list[checks.Check
     for c in results:
         if c.details:
             md += ["", f"## {c.number}. {c.name}", ""] + [f"- {d}" for d in c.details[:200]]
+    if m.get("doubtful_spaces"):
+        md += ["", "## Doubtful spaces (decided with the PDF)", ""] + [f"- {k}: {v}" for k, v in m["doubtful_spaces"].items()]
     if m.get("unanchored_headings"):
         md += ["", "## Notes", "", "Headings found without matsne's heading link (recognized by their text):", ""]
         md += [f"- {h}" for h in m["unanchored_headings"]]
@@ -212,15 +215,16 @@ def build(law_id: str) -> bool:
     raw_html = (RAW_DIR / html_row["file"]).read_text(encoding="utf-8")
     if law.markup != "old":
         raise NotImplementedError(f"{law_id}: the structured-markup reader isn't written yet")
-    doc = parse_old_style(raw_html, law.matsne_id)
-    version = doc.meta["publication_index"]
-
-    pdf_row = _latest(doc.meta["pdf_path"])
+    meta = read_meta(raw_html, law.matsne_id)
+    version = meta["publication_index"]
+    pdf_row = _latest(meta["pdf_path"])
     if not pdf_row:
         print(f"fetching the PDF of version {version} …", file=sys.stderr)
-        fetch(doc.meta["pdf_path"], name=f"{law_id}-{law.matsne_id}-v{version}")
-        pdf_row = _latest(doc.meta["pdf_path"])
+        fetch(meta["pdf_path"], name=f"{law_id}-{law.matsne_id}-v{version}")
+        pdf_row = _latest(meta["pdf_path"])
     pdf = parse_pdf(RAW_DIR / pdf_row["file"])
+    # the PDF decides doubtful spaces in the HTML (spacing.py); the letter-by-letter check stays independent
+    doc = parse_old_style(raw_html, law.matsne_id, spacing=PdfSpacing(pdf.lines))
 
     from transformers import AutoTokenizer  # heavy import: only when building
     count = TokenCounter(AutoTokenizer.from_pretrained(EMBEDDING_MODEL))

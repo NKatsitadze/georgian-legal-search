@@ -10,7 +10,7 @@ import re
 import unicodedata
 from datetime import date
 
-ZERO_WIDTH = dict.fromkeys(map(ord, "​‌‍⁠﻿"), None)
+ZERO_WIDTH = dict.fromkeys([0x200B, 0x200C, 0x200D, 0x2060, 0xFEFF, 0x00AD], None)  # zero-width chars + soft hyphen
 SUPERSCRIPT_DIGITS = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
 
 
@@ -71,11 +71,30 @@ FOOTNOTE = re.compile(
     r"^საქართველოს\s+(?:საკონსტიტუციო\s+სასამართლოს\s+)?\d{4}\s*წლის\s+\d{1,2}\s+\S+\s+.{0,80}?№"
     r".{0,140}?\d{1,2}\.\d{1,2}\.\d{4}\s*წ?\.?(?:\s*,?\s*მუხ\.?\s*\d+)?\s*\.?$"
 )
+def compact_numbers(s: str) -> str:
+    """Remove spaces inside numbers and dates: matsne's HTML sometimes splits "№1588" into "№1 58 8"
+    and "03.12.2013" into "03 .1 2 .2013" (separately styled pieces). Used for footnotes only: in law
+    text a space between digits can be real ("10 000")."""
+    return re.sub(r"(?<=[\d.№])\s+(?=[\d.])", "", s)
+
+
+def is_footnote(line: str) -> bool:
+    return bool(FOOTNOTE.match(compact_numbers(line)))
+
+
 # Anything that *starts* like a footnote; used by the check that no footnote is left unrecognized.
 FOOTNOTE_LIKE = re.compile(r"^საქართველოს\s+(?:საკონსტიტუციო\s+სასამართლოს\s+)?\d{4}\s*წლის\s")
 
-# A removed part or item: "4. (ამოღებულია - 29.09.2020, №7177) ." / "4^1. (ამოღებულია)" / "ა) (ამოღებულია)"
-REMOVED_PART = re.compile(r"^(\d+(?:\^\d+)?\.|[ა-ჰ](?:\^\d+)?\))\s*\(\s*(?:ამოღებულია|ძალადაკარგულია)[^)]*\)\s*\.?$")
+# A removed part or item, e.g.
+#   "4. (ამოღებულია - 29.09.2020, №7177) ."   "4^1. (ამოღებულია)"   "ბ) (ამოღებულია - 06.03.2024, №4056);"
+#   "ბ.ა) (ამოღებულია …);"   "7^1 . (ამოღებულია …)."   "5.^1 (ამოღებულია …)."   "ა^1 ) (ამოღებულია …);"
+_SUP = r"(?:\s*\^\d+)?"
+# (the last form, a letter label without ")", is a typo in the Tax Code: "დ^1 (ამოღებულია …)")
+_LABEL = rf"(?:\d+{_SUP}\s*\.{_SUP}|[ა-ჰ]+{_SUP}(?:\.[ა-ჰ]+{_SUP})*\s*\)|[ა-ჰ]{_SUP})"
+REMOVED_PART = re.compile(rf"^({_LABEL})\s*\(\s*(?:ამოღებულია|ძალადაკარგულია)[^)]*\)\s*[.;,]?\s*$")
+# Looser: any short label followed by a removal note. Used by the check that nothing removal-like is
+# left in the article text.
+REMOVED_LIKE = re.compile(r"^\S{1,14}\s*\(\s*(?:ამოღებულია|ძალადაკარგულია)")
 
 # --- pending (not yet in force) text -----------------------------------------------------------
 
