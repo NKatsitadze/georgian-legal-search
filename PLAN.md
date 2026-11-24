@@ -234,9 +234,12 @@ The datasheet explains this.
    included. Long articles are split at numbered parts, then at lettered items (ა, ბ, გ…).
 9. **Changes between versions are explained** (updates only): every added, removed or changed article
    is listed. A large unexplained drop in article count fails the run.
-10. **Checked by eye (manual):** 20 articles per law, chosen to include the longest ones, repealed ones,
-    inserted (superscript) ones, ones with pending text and ones with tables. Compared against the matsne
-    page; the result goes into the quality report.
+10. **Checked by eye (manual):** about 10 articles per law, risk-based: loosely matched in the PDF
+    cross-check, pending text, repealed, inserted (superscript), removed parts, tables, the longest; random
+    picks only to fill up. (Changed 2026-11-24 from 20 with half random: the HTML-vs-PDF check now covers
+    what random picks used to catch.) Reviewed on the review page
+    (https://claude.ai/artifact/39NNoyUYmozjvjPLumBCwz: matsne's official rendering next to ours, one-click
+    verdicts); verdicts are copied into `quality/eye-check/` and the quality report.
 
 ### Datasheet
 Sources and document IDs, version dates, download dates, method, the checks and their results, known
@@ -274,8 +277,8 @@ statement that **matsne.gov.ge is the authoritative source**, and the copyright 
 5. [x] Then the other 6 laws, fixing the parser until every check passes (done 2026-11-24: all 7 laws
    pass all automatic checks; 3,294 articles, 445 repealed, 61 pending blocks, 3,783 chunks). One reader
    handles both markup families. Findings in [docs/matsne-structure.md](docs/matsne-structure.md).
-   **Eye checks waiting for Nika** (20 articles each): tax-code, civil-code, admin-offences-code,
-   consumer-rights, personal-data, entrepreneurs (files in `quality/eye-check/`).
+   **Eye checks waiting for Nika** (10 articles each, on the review page): tax-code, civil-code,
+   admin-offences-code, consumer-rights, personal-data, entrepreneurs.
 6. Write the datasheet and the quality report.
 - **Deliverable:** dataset v0 (local) with a quality report. **Done when** all checks pass for all 7 laws.
 

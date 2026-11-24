@@ -1,0 +1,347 @@
+<title>Matsne Eye Check</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&family=Noto+Serif+Georgian:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a working desk. Law tabs on top, the sample list on the left, the article under review on the
+   right with matsne's official text and our dataset side by side, verdict bar underneath. */
+:root {
+  --paper: #f5f6f8;
+  --sheet: #ffffff;
+  --ink: #18202c;
+  --muted: #5b6577;
+  --line: #dde1e8;
+  --accent: #2a5ea8;
+  --accent-soft: #e3ebf7;
+  --ok: #1f7a55;
+  --ok-soft: #dff1e8;
+  --bad: #b3261e;
+  --bad-soft: #f8e1df;
+  --pending: #fff3a6;
+  --pending-ink: #5a4a00;
+  --font-ui: "Noto Sans Georgian", "Segoe UI", system-ui, sans-serif;
+  --font-doc: "Noto Serif Georgian", "Noto Sans Georgian", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #12161d; --sheet: #1a1f28; --ink: #e6e9ef; --muted: #9aa4b5; --line: #2c3340;
+    --accent: #7aa7ec; --accent-soft: #1f2c42; --ok: #5cc996; --ok-soft: #173327; --bad: #f08b84;
+    --bad-soft: #3a1d1b; --pending: #4a4214; --pending-ink: #f3e7a6; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #12161d; --sheet: #1a1f28; --ink: #e6e9ef; --muted: #9aa4b5; --line: #2c3340;
+  --accent: #7aa7ec; --accent-soft: #1f2c42; --ok: #5cc996; --ok-soft: #173327; --bad: #f08b84;
+  --bad-soft: #3a1d1b; --pending: #4a4214; --pending-ink: #f3e7a6; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font: 15px/1.55 var(--font-ui); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--sheet); }
+button { font: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+header.top {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--sheet);
+  border-bottom: 1px solid var(--line);
+  padding-block: 12px 0; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.brand { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.brand h1 { margin: 0; font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+.brand .sub { color: var(--muted); font-size: 0.85rem; }
+.brand .status { margin-left: auto; font-size: 0.8rem; color: var(--muted); }
+.tabs { display: flex; gap: 4px; overflow-x: auto; margin-top: 10px; scrollbar-width: thin; }
+.tab {
+  border: 0; background: none; color: var(--muted); padding: 8px 12px 10px; cursor: pointer; white-space: nowrap;
+  border-bottom: 3px solid transparent; display: flex; gap: 8px; align-items: center;
+}
+.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
+.tab .count { font: 500 0.75rem var(--font-mono); padding: 1px 6px; border-radius: 99px; background: var(--paper); font-variant-numeric: tabular-nums; }
+.tab .count.done { background: var(--ok-soft); color: var(--ok); }
+.tab .count.has-bad { background: var(--bad-soft); color: var(--bad); }
+
+main {
+  display: grid; grid-template-columns: minmax(220px, 280px) minmax(0, 1fr); gap: 20px;
+  padding-block: 20px 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  max-width: 1500px; margin: 0 auto;
+}
+@media (max-width: 860px) { main { grid-template-columns: minmax(0, 1fr); } }
+
+.list { display: flex; flex-direction: column; gap: 2px; align-self: start; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 110px); }
+@media (max-width: 860px) { .list { position: static; flex-direction: row; overflow-x: auto; } }
+.item {
+  display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 10px; align-items: start; text-align: left;
+  border: 0; background: none; color: inherit; padding: 9px 10px; border-radius: 6px; cursor: pointer;
+}
+@media (max-width: 860px) { .item { min-width: 170px; } }
+.item:hover { background: var(--sheet); }
+.item[aria-current="true"] { background: var(--accent-soft); }
+.dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 6px; border: 2px solid var(--line); }
+.dot.ok { background: var(--ok); border-color: var(--ok); }
+.dot.wrong { background: var(--bad); border-color: var(--bad); }
+.item .num { font-weight: 600; }
+.item .t { display: block; color: var(--muted); font-size: 0.8rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.review { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.head h2 { margin: 0; font-size: 1.35rem; line-height: 1.3; text-wrap: balance; }
+.place { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+.chip { font-size: 0.75rem; padding: 2px 9px; border-radius: 99px; background: var(--paper); border: 1px solid var(--line); }
+.chip.in_force { color: var(--ok); border-color: var(--ok); }
+.chip.repealed { color: var(--muted); }
+.chip.pending { background: var(--pending); color: var(--pending-ink); border-color: transparent; }
+.why { background: var(--accent-soft); border-radius: 6px; padding: 10px 12px; font-size: 0.9rem; }
+.why b { font-weight: 600; }
+
+.compare { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+@media (max-width: 1100px) { .compare { grid-template-columns: minmax(0, 1fr); } }
+.pane { background: var(--sheet); border: 1px solid var(--line); border-radius: 8px; min-width: 0; display: flex; flex-direction: column; }
+.pane-h { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: 0.8rem; color: var(--muted); }
+.pane-h strong { color: var(--ink); font-size: 0.85rem; letter-spacing: 0.02em; text-transform: uppercase; }
+.pane-h a { color: var(--accent); }
+.pane-b { padding: 14px 16px; overflow: auto; max-height: 70vh; font-family: var(--font-doc); font-size: 0.95rem; line-height: 1.7; }
+.matsne p, .matsne div { margin: 0 0 0.5em; }
+.matsne table { border-collapse: collapse; margin: 0.5em 0; }
+.matsne td { border: 1px solid var(--line); padding: 4px 6px; vertical-align: top; }
+.matsne [style*="background"] { color: #222; }
+.ours .para { white-space: pre-wrap; margin: 0; }
+.ours h4 { font: 600 0.75rem var(--font-ui); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 16px 0 6px; }
+.ours .pend { background: var(--pending); color: var(--pending-ink); border-radius: 6px; padding: 8px 10px; white-space: pre-wrap; margin-bottom: 8px; }
+.ours .pend .d { font: 600 0.8rem var(--font-ui); display: block; margin-bottom: 4px; }
+.ours .removed { color: var(--muted); }
+.empty { color: var(--muted); font-style: italic; }
+
+.verdict {
+  position: sticky; bottom: 0; background: var(--sheet); border: 1px solid var(--line); border-radius: 8px;
+  padding: 12px 14px calc(12px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 10px;
+}
+.vrow { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.btn { border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 6px; padding: 8px 14px; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; }
+.btn kbd { font: 500 0.7rem var(--font-mono); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; color: var(--muted); }
+.btn.ok[aria-pressed="true"] { background: var(--ok); border-color: var(--ok); color: #fff; }
+.btn.wrong[aria-pressed="true"] { background: var(--bad); border-color: var(--bad); color: #fff; }
+.btn.ok[aria-pressed="true"] kbd, .btn.wrong[aria-pressed="true"] kbd { color: #fff; border-color: rgba(255,255,255,.5); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.spacer { flex: 1; }
+textarea { width: 100%; min-height: 64px; resize: vertical; font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
+.saved { font-size: 0.8rem; color: var(--muted); }
+.notice { background: var(--bad-soft); color: var(--bad); border-radius: 6px; padding: 10px 12px; font-size: 0.9rem; }
+.help { color: var(--muted); font-size: 0.8rem; }
+</style>
+
+<header class="top">
+  <div class="brand">
+    <h1>Matsne Eye Check</h1>
+    <span class="sub">Phase 1 dataset · 10 articles per law · matsne's official text next to ours</span>
+    <span class="status" id="status">Loading…</span>
+  </div>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Laws"></nav>
+</header>
+
+<main>
+  <nav class="list" id="list" aria-label="Articles in this sample"></nav>
+  <section class="review" id="review" aria-live="polite">
+    <p class="empty">Loading the sample…</p>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const SHORT = {
+    "admin-offences-code": "Administrative Offences", "tax-code": "Tax Code", "civil-code": "Civil Code",
+    "personal-data": "Personal Data", "entrepreneurs": "Entrepreneurs", "consumer-rights": "Consumer Rights",
+    "labor-code": "Labor Code",
+  };
+  const ALLOWED = new Set(["P","DIV","SPAN","B","STRONG","I","EM","U","SUP","SUB","BR","TABLE","TBODY","THEAD","TR","TD","TH","CENTER","UL","OL","LI"]);
+  const STYLE_OK = /^(background(-color)?|color|font-weight|font-style|text-decoration|text-align)$/i;
+
+  let items = [], laws = [], law = null, idx = 0, verdicts = {}, db = null, canWrite = true;
+
+  // matsne's HTML was cleaned when exported; clean it again here: only basic tags, only harmless styles.
+  function safeFragment(html) {
+    const doc = new DOMParser().parseFromString(`<div>${html}</div>`, "text/html");
+    const root = doc.body.firstElementChild;
+    const walk = (node) => {
+      for (const child of [...node.children]) {
+        if (!ALLOWED.has(child.tagName)) { child.replaceWith(...child.childNodes); continue; }
+        const style = child.getAttribute("style") || "";
+        for (const a of [...child.attributes]) child.removeAttribute(a.name);
+        const kept = style.split(";").map(d => d.split(":")).filter(([k, v]) => k && v && STYLE_OK.test(k.trim()) && !/url\(|expression|javascript/i.test(v)).map(([k, v]) => `${k.trim()}: ${v.trim()}`).join("; ");
+        if (kept) child.setAttribute("style", kept);
+      }
+      for (const child of node.children) walk(child);
+    };
+    walk(root); walk(root);
+    const frag = document.createDocumentFragment();
+    frag.append(...root.childNodes);
+    return frag;
+  }
+
+  const inLaw = () => items.filter(i => i.law_id === law);
+  const v = (id) => verdicts[id]?.verdict || null;
+
+  function counts(lawId) {
+    const xs = items.filter(i => i.law_id === lawId);
+    const ok = xs.filter(i => v(i.id) === "ok").length, bad = xs.filter(i => v(i.id) === "wrong").length;
+    return { total: xs.length, ok, bad, done: ok + bad };
+  }
+
+  function renderTabs() {
+    const tabs = $("#tabs"); tabs.replaceChildren();
+    laws.forEach((l, n) => {
+      const c = counts(l);
+      const b = el("button", "tab"); b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(l === law));
+      b.append(el("span", null, SHORT[l] || l));
+      const cnt = el("span", "count" + (c.bad ? " has-bad" : c.done === c.total ? " done" : ""), `${c.done}/${c.total}`);
+      cnt.title = `${c.ok} look right, ${c.bad} have a problem`;
+      b.append(cnt);
+      b.title = `Key ${n + 1}`;
+      b.onclick = () => { law = l; idx = firstOpen(); render(); };
+      tabs.append(b);
+    });
+    const all = laws.reduce((s, l) => { const c = counts(l); return { done: s.done + c.done, total: s.total + c.total, bad: s.bad + c.bad }; }, { done: 0, total: 0, bad: 0 });
+    $("#status").textContent = db ? `${all.done} of ${all.total} checked${all.bad ? ` · ${all.bad} with a problem` : ""}` : $("#status").textContent;
+  }
+
+  function firstOpen() { const xs = inLaw(); const i = xs.findIndex(x => !v(x.id)); return i < 0 ? 0 : i; }
+
+  function renderList() {
+    const list = $("#list"); list.replaceChildren();
+    inLaw().forEach((it, n) => {
+      const b = el("button", "item"); if (n === idx) b.setAttribute("aria-current", "true");
+      b.append(el("span", "dot " + (v(it.id) || "")));
+      const txt = el("span"); txt.append(el("span", "num", `Art. ${it.number}`)); txt.append(el("span", "t", it.title || "(no title)"));
+      b.append(txt);
+      b.onclick = () => { idx = n; render(); };
+      list.append(b);
+    });
+  }
+
+  function renderReview() {
+    const it = inLaw()[idx]; const box = $("#review"); box.replaceChildren();
+    if (!it) { box.append(el("p", "empty", "No articles in this sample.")); return; }
+
+    const head = el("div", "head");
+    head.append(el("h2", null, `Article ${it.number}. ${it.title || ""}`));
+    head.append(el("div", "place", it.place.length ? it.place.join("  ›  ") : "Top level of the law"));
+    const chips = el("div", "chips");
+    const label = { in_force: "In force", repealed: "Repealed", pending: "Not yet in force" }[it.status] || it.status;
+    chips.append(el("span", "chip " + it.status, label));
+    if (it.pending.length) chips.append(el("span", "chip pending", `Changes from ${[...new Set(it.pending.map(p => p.effective_from))].join(", ")}`));
+    chips.append(el("span", "chip", `Version of ${it.publication_date}`));
+    head.append(chips);
+    box.append(head);
+
+    const why = el("div", "why"); why.append(el("b", null, "Look at: ")); why.append(document.createTextNode(it.why)); box.append(why);
+
+    const cmp = el("div", "compare");
+    const left = el("div", "pane");
+    const lh = el("div", "pane-h"); lh.append(el("strong", null, "matsne (official)"));
+    const link = el("a", null, "Open on matsne ↗"); link.href = it.source_url; link.target = "_blank"; link.rel = "noopener"; lh.append(link);
+    const lb = el("div", "pane-b matsne"); lb.append(safeFragment(it.matsne_html));
+    left.append(lh, lb);
+
+    const right = el("div", "pane");
+    const rh = el("div", "pane-h"); rh.append(el("strong", null, "Our dataset")); rh.append(el("span", null, it.article_id));
+    const rb = el("div", "pane-b ours");
+    if (it.text) rb.append(el("p", "para", it.text)); else rb.append(el("p", "empty", "No text (the article is repealed or not in force yet)."));
+    if (it.pending.length) {
+      rb.append(el("h4", null, "Pending text (not in force yet)"));
+      it.pending.forEach(p => { const d = el("div", "pend"); d.append(el("span", "d", `From ${p.effective_from}${p.replaces_article ? " · replaces the whole article" : ""}`)); d.append(document.createTextNode(p.text)); rb.append(d); });
+    }
+    if (it.removed_parts.length) {
+      rb.append(el("h4", null, "Removed parts"));
+      it.removed_parts.forEach(r => rb.append(el("p", "para removed", r)));
+    }
+    right.append(rh, rb);
+    cmp.append(left, right);
+    box.append(cmp);
+
+    const bar = el("div", "verdict");
+    const row = el("div", "vrow");
+    const cur = verdicts[it.id] || {};
+    const ok = el("button", "btn ok"); ok.append("✓ Looks right", el("kbd", null, "Y")); ok.setAttribute("aria-pressed", String(cur.verdict === "ok"));
+    const bad = el("button", "btn wrong"); bad.append("✗ Something's wrong", el("kbd", null, "N")); bad.setAttribute("aria-pressed", String(cur.verdict === "wrong"));
+    const prev = el("button", "btn"); prev.append("← Previous", el("kbd", null, "K"));
+    const next = el("button", "btn"); next.append("Next →", el("kbd", null, "J"));
+    const saved = el("span", "saved", cur.at ? `Saved ${new Date(cur.at).toLocaleString()}` : "");
+    row.append(ok, bad, el("span", "spacer"), saved, prev, next);
+    const note = el("textarea"); note.id = "note"; note.placeholder = "What's wrong? (e.g. part 3 is missing, wrong date, text from the next article). Saved with your verdict.";
+    note.value = cur.note || "";
+    bar.append(row, note);
+    if (!db) {
+      [ok, bad].forEach(b => b.disabled = true);
+      bar.prepend(el("div", "notice", "Saving isn't available in this view, so verdicts can't be recorded. Open the page on claude.ai while signed in."));
+    } else if (!canWrite) {
+      [ok, bad].forEach(b => b.disabled = true);
+      bar.prepend(el("div", "notice", "You can read this page but not record verdicts."));
+    }
+    bar.append(el("div", "help", "Keys: Y looks right · N something's wrong · J next · K previous · 1–6 switch law"));
+    box.append(bar);
+
+    ok.onclick = () => save(it, "ok", note.value);
+    bad.onclick = () => { if (!note.value.trim()) note.focus(); save(it, "wrong", note.value); };
+    let t; note.oninput = () => { clearTimeout(t); t = setTimeout(() => { if (verdicts[it.id]?.verdict) save(it, verdicts[it.id].verdict, note.value, true); }, 900); };
+    prev.onclick = () => move(-1); next.onclick = () => move(1);
+  }
+
+  function render() { renderTabs(); renderList(); renderReview(); }
+  function move(d) { const n = inLaw().length; idx = (idx + d + n) % n; render(); window.scrollTo({ top: 0 }); }
+
+  const writing = {};
+  async function save(it, verdict, note, quiet) {
+    if (!db || !canWrite) return;
+    const body = { law_id: it.law_id, version: it.version, article_id: it.article_id, number: it.number, verdict, note: note.trim(), at: new Date().toISOString() };
+    verdicts[it.id] = body;
+    if (!quiet) render();
+    while (writing[it.id]) await writing[it.id];
+    writing[it.id] = db.collection("verdicts").doc(it.id).set(body).catch(e => {
+      if (e && e.code === "invalid_argument") { canWrite = false; render(); }
+      else $("#status").textContent = "Couldn't save the last verdict. Check your connection and click it again.";
+    }).finally(() => { writing[it.id] = null; });
+    await writing[it.id];
+    if (!quiet && verdict === "ok") { const xs = inLaw(); const nxt = xs.findIndex((x, n) => n > idx && !v(x.id)); if (nxt >= 0) { idx = nxt; render(); } }
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.target.tagName === "TEXTAREA" || e.metaKey || e.ctrlKey || e.altKey) return;
+    const it = inLaw()[idx]; if (!it) return;
+    if (e.key === "y" || e.key === "Y") save(it, "ok", $("#note")?.value || "");
+    else if (e.key === "n" || e.key === "N") { e.preventDefault(); $("#note")?.focus(); save(it, "wrong", $("#note")?.value || ""); }
+    else if (e.key === "j" || e.key === "ArrowDown") move(1);
+    else if (e.key === "k" || e.key === "ArrowUp") move(-1);
+    else if (/^[1-9]$/.test(e.key) && laws[+e.key - 1]) { law = laws[+e.key - 1]; idx = firstOpen(); render(); }
+  });
+
+  async function start() {
+    try {
+      const r = await fetch("data.json");
+      items = await r.json();
+    } catch (e) {
+      $("#review").replaceChildren(el("p", "notice", "The review sample couldn't be loaded. Reload the page."));
+      $("#status").textContent = "";
+      return;
+    }
+    laws = [...new Set(items.map(i => i.law_id))];
+    law = laws[0]; idx = 0;
+    render();
+
+    db = window.claude?.use ? await window.claude.use("db").catch(() => null) : null;
+    if (!db) { $("#status").textContent = "Read-only: saving isn't available here"; render(); return; }
+    $("#status").textContent = "Connecting…";
+    const timer = setTimeout(() => { $("#status").textContent = "Saved verdicts can't be reached yet; new ones may not save."; }, 10000);
+    db.collection("verdicts").onSnapshot((snap) => {
+      if (!snap.metadata.fromCache) clearTimeout(timer);
+      const next = {};
+      snap.docs.forEach(d => { if (d.exists) next[d.id] = d.data(); });
+      verdicts = next;
+      if (idx === 0) idx = firstOpen();
+      renderTabs(); renderList();
+      const it = inLaw()[idx];
+      if (it && document.activeElement?.id !== "note") renderReview();
+    }, (err) => { clearTimeout(timer); $("#status").textContent = "Saved verdicts are unavailable right now."; });
+  }
+  start();
+})();
+</script>

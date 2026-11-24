@@ -47,6 +47,7 @@ class Article:
     amendment_refs: list[str] = field(default_factory=list)
     pending: list[Pending] = field(default_factory=list)
     span_lines: list[str] = field(default_factory=list)  # everything from this heading to the next one
+    sources: list[str] = field(default_factory=list)  # paths of its blocks in matsne's page (for the review page)
     other_lines: list[str] = field(default_factory=list)  # structure lines after it: chapter headings, chapter footnotes, closing
     annotations: list[dict] = field(default_factory=list)  # matsne's "#" links to related material (e.g. EU case law)
     has_table: bool = False
@@ -289,6 +290,10 @@ def parse_old_style(raw_html: str, matsne_id: int, spacing: PdfSpacing | None = 
         for el in table.iter():
             if isinstance(el.tag, str):
                 el.set("data-closing", "1")  # the signature block
+    tree = container.getroottree()
+    for el in container.iter():  # remember where each element sits in matsne's page, before any changes
+        if isinstance(el.tag, str):
+            el.set("data-src", tree.getpath(el))
     _prepare(container)
     body_text = "\n".join(clean(_no_marks(x)) for x in container.itertext())
 
@@ -318,6 +323,16 @@ def parse_old_style(raw_html: str, matsne_id: int, spacing: PdfSpacing | None = 
             articles[-1].other_lines.append(line)
         else:
             preamble_span.append(line)
+
+    def own(article: Article | None, block) -> None:
+        """Record the block as part of the article's source in matsne's page."""
+        if article is None:
+            return
+        srcs = [block.get("data-src")] if block.get("data-src") else [
+            c.get("data-src") for c in block if isinstance(c.tag, str) and c.get("data-src")]
+        for src in srcs:
+            if src and src not in article.sources:
+                article.sources.append(src)
 
     for block in _blocks(container):
         lines = _block_lines(block, fix)
@@ -367,6 +382,7 @@ def parse_old_style(raw_html: str, matsne_id: int, spacing: PdfSpacing | None = 
                         pending_target = art
                     current = pending_target
                     current.span_lines.append(text)
+                    own(current, block)
                     pending = _maybe_close(pending, text, pending_target, anomalies, open_group)
                     continue
                 if key in by_key:
@@ -377,6 +393,7 @@ def parse_old_style(raw_html: str, matsne_id: int, spacing: PdfSpacing | None = 
                 articles.append(current)
                 by_key[key] = current
                 current.span_lines.append(text)
+                own(current, block)
                 continue
             h = HIERARCHY_HEAD.match(text)
             if h:
@@ -450,6 +467,7 @@ def parse_old_style(raw_html: str, matsne_id: int, spacing: PdfSpacing | None = 
             if pending is not None:
                 pending.text.append(line.lstrip("[ ") if not pending.text else line)
                 (pending_target.span_lines if pending_target else preamble_span).append(line)
+                own(pending_target, block)
                 pending = _maybe_close(pending, line, pending_target, anomalies, open_group)
                 continue
             if yellow and not is_footnote(line):  # a highlighted footnote is still just a footnote
@@ -468,6 +486,7 @@ def parse_old_style(raw_html: str, matsne_id: int, spacing: PdfSpacing | None = 
                 continue
 
             current.span_lines.append(line)
+            own(current, block)
             if block.tag == "tr":
                 current.has_table = True
             if is_footnote(line):

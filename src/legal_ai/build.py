@@ -134,23 +134,54 @@ Checked by:
 """
 
 
-def eye_check_sample(law: Law, articles: list[dict], version: int, n: int = 20,
-                     flagged: list[str] | None = None) -> tuple[Path, bool | None]:
-    """Pick 20 articles most likely to hide parsing mistakes, plus random ones, each with what to look at."""
-    path = EYE_CHECK_DIR / f"{law.law_id}-v{version}.md"
-    if path.exists():  # keep the reviewer's work; read the verdict
-        verdict = re.search(r"^Result:\s*(PASS|FAIL)", path.read_text(encoding="utf-8"), re.M)
-        return path, (verdict.group(1) == "PASS") if verdict else None
-    rng = random.Random(f"{law.law_id}-{version}")
+def pick_eye_check(law: Law, articles: list[dict], version: int, flagged: list[str] | None = None,
+                   n: int = 10) -> list[tuple[dict, str]]:
+    """About 10 articles where a person adds the most: risky ones first, random ones only to fill up.
+
+    (Before 2026-11-24 it was 20 with half random; the HTML-vs-PDF cross-check now covers what random
+    picks used to catch, so a person's time goes to what no automatic check can judge.)
+    """
     picked: dict[str, tuple[dict, str]] = {}
 
     def take(cands, k, why):
         for a in cands:
-            if k <= 0:
+            if k <= 0 or len(picked) >= n:
                 break
             if a["article_id"] not in picked:
                 picked[a["article_id"]] = (a, why)
                 k -= 1
+
+    by_number = {a["number_display"]: a for a in articles}
+    take([by_number[x] for x in (flagged or []) if x in by_number], 3,
+         "the PDF cross-check only matched it loosely (a table, or superscript digits in a different order): "
+         "compare the numbers carefully, e.g. 125² vs 125")
+    take([a for a in articles if a["pending"] or a["status"] == "pending"], 3,
+         "has text that takes effect later (yellow on matsne): check the date, and that the future text is "
+         "under \"Pending\", not in the current text")
+    take([a for a in articles if a["status"] == "repealed"], 1,
+         "repealed: matsne should show only the heading with \"(ამოღებულია)\", no text")
+    take([a for a in articles if a["sort_key"][1]], 1,
+         "inserted article (superscript number): check it is a separate article, not merged with its neighbor")
+    take([a for a in articles if a["removed_parts"]], 1,
+         "has removed parts: check the list matches matsne's \"(ამოღებულია …)\" lines")
+    take([a for a in articles if " | " in a["text"]], 1, "contains a table: check rows and cells")
+    take(sorted(articles, key=lambda a: -len(a["text"])), 1,
+         "one of the longest articles: count the numbered parts and lettered items, check the last sentence")
+    take([a for a in articles if a.get("annotations")], 1,
+         "had matsne \"#\" link marks: check no \"#\" or link text is left in the text")
+    rng = random.Random(f"{law.law_id}-{version}")
+    rest = [a for a in articles if a["article_id"] not in picked and a["status"] != "repealed"]
+    take(rng.sample(rest, min(len(rest), max(0, n - len(picked)))), n, "random pick: general check")
+    return sorted(picked.values(), key=lambda x: x[0]["sort_key"])
+
+
+def eye_check_sample(law: Law, articles: list[dict], version: int, n: int = 10,
+                     flagged: list[str] | None = None) -> tuple[Path, bool | None]:
+    """Write (or read the verdict of) the eye-check file for one law version."""
+    path = EYE_CHECK_DIR / f"{law.law_id}-v{version}.md"
+    if path.exists():  # keep the reviewer's work; read the verdict
+        verdict = re.search(r"^Result:\s*(PASS|FAIL)", path.read_text(encoding="utf-8"), re.M)
+        return path, (verdict.group(1) == "PASS") if verdict else None
 
     def items(a):
         return sum(1 for p in a["text"].split("\n") if re.match(r"^[ა-ჰ](?:[¹²³⁴⁵⁶⁷⁸⁹]+)?\)", p))
@@ -158,35 +189,13 @@ def eye_check_sample(law: Law, articles: list[dict], version: int, n: int = 20,
     def parts(a):
         return sum(1 for p in a["text"].split("\n") if re.match(r"^\d+[¹²³⁴⁵⁶⁷⁸⁹]*\.", p))
 
-    by_number = {a["number_display"]: a for a in articles}
-    take([by_number[x] for x in (flagged or []) if x in by_number], 10,
-         "the PDF cross-check only matched it loosely (a table, or superscript digits in a different order): "
-         "compare the numbers carefully, e.g. 125² vs 125")
-    take(sorted(articles, key=lambda a: -len(a["text"])), 4,
-         "one of the longest articles: count the numbered parts and lettered items, check the last sentence")
-    take([a for a in articles if a["status"] == "repealed"], 3,
-         "repealed: matsne should show only the heading with \"(ამოღებულია)\", no text")
-    take([a for a in articles if a["sort_key"][1]], 4,
-         "inserted article (superscript number): check it is a separate article, not merged with its neighbor")
-    take([a for a in articles if a["pending"] or a["status"] == "pending"], 3,
-         "has text that takes effect later (yellow on matsne): check the date and that the future text is "
-         "under \"Pending\", not in the current text")
-    take([a for a in articles if a["removed_parts"]], 2,
-         "has removed parts: check the list matches matsne's \"(ამოღებულია …)\" lines")
-    take([a for a in articles if a.get("annotations")], 2,
-         "had matsne \"#\" link marks: check no \"#\" or link text is left in the text")
-    take([a for a in articles if " | " in a["text"]], 2, "contains a table: check rows and cells")
-    rest = [a for a in articles if a["article_id"] not in picked]
-    take(rng.sample(rest, min(len(rest), max(0, n - len(picked)))), n, "random pick: general check")
-
     lines = [EYE_CHECK_INTRO.format(title=law.title, version=version)]
-    for a, why in sorted(picked.values(), key=lambda x: x[0]["sort_key"]):
+    for a, why in pick_eye_check(law, articles, version, flagged, n):
         counts = f"{parts(a)} numbered parts, {items(a)} lettered items" if a["text"] else "no text"
         lines += [f"## [ ] Art. {a['number_display']}. {a['title']}  ({a['status']})", "",
                   f"- Look at: {why}", f"- Ours has: {counts}",
                   f"- Place in the law: {' > '.join(a['hierarchy']) or '(top level)'}",
-                  f"- Link: {a['source_url']}", "", "```",
-                  a["text"] or "(no text)", "```"]
+                  f"- Link: {a['source_url']}", "", "```", a["text"] or "(no text)", "```"]
         if a["removed_parts"]:
             lines += ["", "Removed parts: " + "; ".join(a["removed_parts"])]
         for p in a["pending"]:
@@ -264,7 +273,7 @@ def build(law_id: str) -> bool:
         checks.clean_characters(doc, _known_typos(law_id, version)),
         checks.chunk_limits(articles, chunks, MAX_TOKENS),
         checks.version_changes(previous, articles),
-        checks.eye_check(str(eye_path.relative_to(ROOT)), 20, eye_done),
+        checks.eye_check(str(eye_path.relative_to(ROOT)), len(re.findall(r"^## \[", eye_path.read_text(encoding="utf-8"), re.M)), eye_done),
     ]
 
     (out / "law.json").write_text(json.dumps({
