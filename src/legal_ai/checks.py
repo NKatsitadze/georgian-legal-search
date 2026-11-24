@@ -26,6 +26,7 @@ class Check:
     passed: bool | None  # None = manual check not done yet
     summary: str
     details: list[str] = field(default_factory=list)
+    flagged: list[str] = field(default_factory=list)  # article numbers a person should look at (eye check)
 
 
 def _diff_snippet(a: str, b: str, width: int = 40) -> str:
@@ -65,7 +66,8 @@ def html_pdf_agree(doc: ParsedDoc, pdf: PdfDoc) -> Check:
     tables: set[tuple[int, int]] = set()
     last = None
     for a in doc.articles:
-        if a.status == "pending" and last is not None:
+        # (an unbracketed pending heading is read as an ordinary heading by the PDF reader too)
+        if a.status == "pending" and a.heading_bracketed and last is not None:
             spans[last].extend(a.span_lines)
         else:
             spans[a.key] = list(a.span_lines)
@@ -85,7 +87,7 @@ def html_pdf_agree(doc: ParsedDoc, pdf: PdfDoc) -> Check:
         pre = pre[1:]
     if letters_digits(" ".join(pre)) != letters_digits(" ".join(pdf.preamble)):
         problems.append(f"text before the first article differs: html {pre[:4]} / pdf {pdf.preamble[:4]}")
-    mismatched, table_order = 0, []
+    mismatched, table_order, sup_order = 0, [], []
     for key, lines in spans.items():
         x, y = letters_digits(" ".join(lines)), letters_digits(" ".join(pdf.spans.get(key, [])))
         if x == y:
@@ -97,12 +99,23 @@ def html_pdf_agree(doc: ParsedDoc, pdf: PdfDoc) -> Check:
         if key in tables and Counter(x.replace("^", "")) == Counter(y.replace("^", "")):
             table_order.append(article_display(key))
             continue
+        # The PDF reader places some small raised digits wrongly (on footnote-dense pages and page breaks).
+        # Accept a difference only if the letters are identical and the same digits occur the same number
+        # of times, just in another order; such articles go into the eye-check sample.
+        if (re.sub(r"[\d^]", "", x) == re.sub(r"[\d^]", "", y)
+                and Counter(c for c in x if c.isdigit()) == Counter(c for c in y if c.isdigit())):
+            sup_order.append(article_display(key))
+            continue
         mismatched += 1
         problems.append(f"Art. {article_display(key)}: {_diff_snippet(x, y)}")
     info = [f"tables with the same characters in a different reading order (allowed): {table_order}"] if table_order else []
+    if sup_order:
+        info.append(f"same letters and digits, superscript placement differs in the PDF (allowed, added to the eye "
+                    f"check): {sup_order}")
     return Check(2, "HTML and PDF copies agree", not problems,
                  f"{len(doc.articles)} articles in HTML, {len(pdf.order)} in PDF; {mismatched} with different text "
-                 f"(PDF: {pdf.pages} pages, {pdf.dropped_page_break_repeats} page-break repeats removed)", problems + info)
+                 f"(PDF: {pdf.pages} pages, {pdf.dropped_page_break_repeats} page-break repeats removed)", problems + info,
+                 flagged=sup_order + table_order)
 
 
 def numbering(doc: ParsedDoc) -> Check:
@@ -129,11 +142,12 @@ def numbering(doc: ParsedDoc) -> Check:
 def nothing_lost(doc: ParsedDoc) -> Check:
     problems = []
     filed = " ".join(doc.preamble_span) + " " + " ".join(" ".join(a.span_lines) for a in doc.articles)
-    if Counter(letters_digits(doc.body_text)) != Counter(letters_digits(filed)):
+    # ("^" superscript markers are left out: they are normalized on purpose, e.g. "165^1^2" -> "165^12")
+    if Counter(letters_digits(doc.body_text).replace("^", "")) != Counter(letters_digits(filed).replace("^", "")):
         problems.append("document body and the filed lines contain different characters")
     for a in doc.articles:
         parts = a.paragraphs + a.removed_parts + a.amendment_refs + a.other_lines
-        parts += [t for p in a.pending for t in p.text] + [p.raw_date for p in a.pending]
+        parts += [t for p in a.pending for t in p.text] + [p.raw_date for p in a.pending if p.closes_bracket]
         if a.status != "pending":
             parts.append(a.span_lines[0])  # the heading
         if Counter(letters_digits(" ".join(parts))) != Counter(letters_digits(" ".join(a.span_lines))):
@@ -148,8 +162,8 @@ def status_markers(doc: ParsedDoc) -> Check:
     arts = doc.articles
     pend = [(a, p) for a in arts for p in a.pending]
     problems = []
-    if doc.yellow_outside_pending:
-        problems.append(f"{doc.yellow_outside_pending} highlighted (yellow) lines outside a bracketed pending block")
+    for where, line in doc.yellow_outside_pending:
+        problems.append(f"highlighted (yellow) line outside a bracketed pending block in Art. {where}: {line[:120]}")
     for a, p in pend:
         if p.effective_from is None:
             problems.append(f"Art. {article_display(a.key)}: pending text without a readable date")
@@ -172,8 +186,9 @@ def footnotes_separated(doc: ParsedDoc) -> Check:
                  f"{sum(len(a.removed_parts) for a in doc.articles)} removed items moved out of the article text", left)
 
 
-def clean_characters(doc: ParsedDoc) -> Check:
-    problems = []
+def clean_characters(doc: ParsedDoc, known_typos: list[dict] | None = None) -> Check:
+    """`known_typos`: mistakes in matsne's own text, kept as published (see quality/source-typos.json)."""
+    problems, accepted = [], []
     for a in doc.articles:
         for p in [a.title] + a.paragraphs:
             if unicodedata.normalize("NFC", p) != p:
@@ -181,7 +196,12 @@ def clean_characters(doc: ParsedDoc) -> Check:
             if re.search(r"[\u0000-\u0008\u000b-\u001f\u007f​-‍﻿]", p):
                 problems.append(f"Art. {article_display(a.key)}: control or zero-width character")
             if re.search(r"[ა-ჰ][A-Za-z]|[A-Za-z][ა-ჰ]", p):
-                problems.append(f"Art. {article_display(a.key)}: Latin letter inside a Georgian word: {p[:80]}")
+                typo = next((t for t in known_typos or [] if t["article"] == article_display(a.key) and t["text"] in p), None)
+                if typo:
+                    accepted.append(f"Art. {article_display(a.key)}: known source typo kept as published: "
+                                    f"«{typo['text']}» ({typo['reason']})")
+                else:
+                    problems.append(f"Art. {article_display(a.key)}: Latin letter inside a Georgian word: {p[:80]}")
             # check the text as stored (^n markers become real superscripts there)
             odd = sorted({c for c in display_text(p) if not (c.isalnum() or c.isspace() or c in ALLOWED_PUNCT)})
             if odd:
@@ -189,7 +209,8 @@ def clean_characters(doc: ParsedDoc) -> Check:
             if "[" in p or "]" in p:
                 problems.append(f"Art. {article_display(a.key)}: bracket left in text (unparsed pending block?): {p[:80]}")
     return Check(7, "Clean characters", not problems, "NFC, no control/zero-width characters, no mixed-script words, "
-                 "no stray brackets, only expected punctuation", problems)
+                 f"no stray brackets, only expected punctuation; {len(accepted)} known source typos",
+                 problems + accepted)
 
 
 def chunk_limits(articles_out: list[dict], chunks, max_tokens: int) -> Check:

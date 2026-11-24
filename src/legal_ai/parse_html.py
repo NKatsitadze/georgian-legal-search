@@ -19,9 +19,10 @@ from collections import Counter
 from .spacing import MARK, PdfSpacing, resolve
 from .textnorm import (
     ARTICLE_HEAD, CLOSING_START, FOOTNOTE_LIKE, compact_numbers, is_footnote, HIERARCHY_HEAD, HIERARCHY_LEVELS, PENDING_END,
-    REMOVED_PART, REPEALED_WORDS, article_key, clean, parse_georgian_date,
+    REMOVED_PART, REPEALED_WORDS, article_display, article_key, clean, parse_georgian_date,
 )
 
+BARE_LEVEL = re.compile(r"^(?:წიგნი|ნაწილი|კარი|თავი|ქვეთავი|განყოფილება)\s+[^\s.]+\.?$")
 YELLOW = re.compile(r"background(?:-color)?\s*:\s*(?:#ffff00|yellow)", re.I)
 BLOCK_TAGS = {"p", "li", "h1", "h2", "h3", "h4", "h5", "h6"}
 
@@ -32,6 +33,7 @@ class Pending:
     effective_from: date | None = None
     raw_date: str = ""
     replaces_article: bool = False  # True when a whole article is restated in brackets
+    closes_bracket: bool = False  # True for the one whose text ends with the "(ამოქმედდეს …)]" note
 
 
 @dataclass
@@ -48,6 +50,7 @@ class Article:
     other_lines: list[str] = field(default_factory=list)  # structure lines after it: chapter headings, chapter footnotes, closing
     annotations: list[dict] = field(default_factory=list)  # matsne's "#" links to related material (e.g. EU case law)
     has_table: bool = False
+    heading_bracketed: bool = True  # False when matsne left out the "[" of a pending article
 
 
 @dataclass
@@ -59,7 +62,7 @@ class ParsedDoc:
     anomalies: list[str]
     preamble_span: list[str]
     body_text: str  # all text of the document body, for the "nothing lost" check
-    yellow_outside_pending: int
+    yellow_outside_pending: list[tuple[str, str]]  # (article, line)
 
 
 # --- page metadata -------------------------------------------------------------------------------
@@ -211,8 +214,36 @@ def _is_heading(el) -> bool:
     return bool(el.xpath('.//a[contains(@class,"oldStyleDocumentPart")]'))
 
 
+def _yellow_counts(el) -> tuple[int, int]:
+    """(highlighted letters, all letters) in a block. Counted by letters, not elements: a superscript like
+    "²²" can sit outside the highlight, and a highlight can cover just a final "." (Admin Offences 129¹)."""
+    def is_yellow(node):
+        while node is not None and node is not el.getparent():
+            if isinstance(node.tag, str) and YELLOW.search(node.get("style") or ""):
+                return True
+            node = node.getparent()
+        return False
+
+    total = yellow = 0
+    for node in el.iter():
+        if not isinstance(node.tag, str):
+            continue
+        for text, owner in ((node.text, node), (node.tail if node is not el else None, node.getparent())):
+            n = sum(ch.isalpha() for ch in (text or ""))
+            total += n
+            if n and is_yellow(owner):
+                yellow += n
+    return yellow, total
+
+
+def _all_yellow(el) -> bool:
+    yellow, total = _yellow_counts(el)
+    return total > 0 and yellow >= 0.9 * total
+
+
 def _has_yellow(el) -> bool:
-    return any(YELLOW.search(e.get("style") or "") for e in el.iter() if isinstance(e.tag, str))
+    """True if any letters of the block are highlighted."""
+    return _yellow_counts(el)[0] > 0
 
 
 # --- main parser -------------------------------------------------------------------------------------
@@ -245,10 +276,14 @@ def parse_old_style(raw_html: str, matsne_id: int, spacing: PdfSpacing | None = 
     current: Article | None = None
     pending: Pending | None = None
     pending_target: Article | None = None
+    open_group: list[tuple[Pending, Article]] = []  # earlier articles in the same open bracket
     seen_structure = False
     in_closing = False
-    yellow_outside = 0
+    yellow_outside: list[tuple[str, str]] = []
     unanchored_headings: list[str] = []
+    awaiting_title = False
+    unnamed_levels: set[float] = set()
+    missing_open_bracket: list[str] = []
 
     def to_tail(line: str) -> None:
         """File a structure line (not article text) after the last article, or in the preamble."""
@@ -275,27 +310,38 @@ def parse_old_style(raw_html: str, matsne_id: int, spacing: PdfSpacing | None = 
         # Some headings have no heading link (Labor Code Art. 75 and 76), so a short block that reads
         # exactly like an article or chapter heading counts as one too.
         looks_like_heading = len(text) < 300 and bool(ARTICLE_HEAD.match(text) or HIERARCHY_HEAD.match(text))
-        if (anchored or looks_like_heading) and not in_closing and pending is None:
+        # Inside an open bracket only an article heading counts: one bracket can hold several new articles
+        # ("[მუხლი 103³ … მუხლი 103⁴ … (ამოქმედდეს …)]", Admin Offences Code).
+        if (anchored or looks_like_heading) and not in_closing and (pending is None or ARTICLE_HEAD.match(text)):
             if not anchored:
                 unanchored_headings.append(text[:80])
             m = ARTICLE_HEAD.match(text)
             if m:
                 seen_structure = True
+                awaiting_title = False
                 key = article_key(m.group(1), m.group(2))
-                title = m.group(3).strip()
+                title = (m.group(3) or "").strip()
                 hier = [h for _, h in hierarchy]
-                if text.startswith("["):  # article restated / added in brackets: not in force yet
+                # Article restated / added in brackets: not in force yet. matsne sometimes leaves out the
+                # opening "[" (Admin Offences Art. 165²²: highlighted, ends "(ამოქმედდეს 2030 …)]"), so a fully
+                # highlighted heading opens a pending block too; if no closing date follows, it's an anomaly.
+                inside_open_bracket = pending is not None
+                if not text.startswith("[") and not inside_open_bracket and yellow and _all_yellow(block):
+                    missing_open_bracket.append(text[:80])
+                if text.startswith("[") or inside_open_bracket or (yellow and _all_yellow(block)):
+                    if inside_open_bracket:  # the previous article in this bracket gets its date at the close
+                        open_group.append((pending, pending_target))
                     pending = Pending(text=[text.lstrip("[ ")], replaces_article=key in by_key)
                     if key in by_key:
                         pending_target = by_key[key]
                     else:
-                        art = Article(key, title, hier, status="pending")
+                        art = Article(key, title, hier, status="pending", heading_bracketed=text.startswith("["))
                         articles.append(art)
                         by_key[key] = art
                         pending_target = art
                     current = pending_target
                     current.span_lines.append(text)
-                    pending = _maybe_close(pending, text, pending_target, anomalies)
+                    pending = _maybe_close(pending, text, pending_target, anomalies, open_group)
                     continue
                 if key in by_key:
                     anomalies.append(f"duplicate article heading {key}: {text[:80]}")
@@ -310,7 +356,13 @@ def parse_old_style(raw_html: str, matsne_id: int, spacing: PdfSpacing | None = 
             if h:
                 seen_structure = True
                 level = HIERARCHY_LEVELS[h.group(1)]
-                hierarchy = [x for x in hierarchy if x[0] < level] + [(level, text)]
+                # Unnamed headings (no level word) end when a named heading skips a level below them:
+                # "შესავალი დებულებანი" under Book 1 ends at "კარი პირველი" (Civil Code), but "I. ზოგადი
+                # ნაწილი" under "კარი II" continues across the chapters "თავი II–IV" (Admin Offences Code).
+                hierarchy = [x for x in hierarchy if x[0] < level and not (x[0] in unnamed_levels and x[0] < level - 0.5)]
+                hierarchy.append((level, text))
+                # "წიგნი პირველი" / "კარი I" with its title in the next heading (Civil Code)
+                awaiting_title = bool(BARE_LEVEL.match(text))
                 # A chapter heading is part of the text between two article headings, so it goes into
                 # the previous article's span (the PDF reader cuts spans the same way).
                 to_tail(text)
@@ -320,8 +372,27 @@ def parse_old_style(raw_html: str, matsne_id: int, spacing: PdfSpacing | None = 
                 title_lines.append(text)
                 preamble_span.append(text)
                 continue
-            anomalies.append(f"unrecognized heading: {text[:100]}")
+            if text.lstrip("[ ").startswith("მუხლი"):
+                anomalies.append(f"article-like heading not understood: {text[:100]}")
+                to_tail(text)
+                continue
+            if awaiting_title and hierarchy:  # the title of the bare level heading just above
+                level, head = hierarchy[-1]
+                hierarchy[-1] = (level, f"{head}. {text}")
+                awaiting_title = False
+                to_tail(text)
+                current = None
+                continue
+            # A heading without a level word ("I. ზოგადი დებულებანი", "შესავალი დებულებანი"): one level
+            # below the heading above it; consecutive ones ("I.", "II.") are siblings.
+            if hierarchy and hierarchy[-1][0] in unnamed_levels:
+                level = hierarchy[-1][0]
+            else:
+                level = (hierarchy[-1][0] if hierarchy else 0) + 0.5
+            unnamed_levels.add(level)
+            hierarchy = [x for x in hierarchy if x[0] < level] + [(level, text)]
             to_tail(text)
+            current = None
             continue
 
         cls = block.get("class") or ""
@@ -351,10 +422,10 @@ def parse_old_style(raw_html: str, matsne_id: int, spacing: PdfSpacing | None = 
             if pending is not None:
                 pending.text.append(line.lstrip("[ ") if not pending.text else line)
                 (pending_target.span_lines if pending_target else preamble_span).append(line)
-                pending = _maybe_close(pending, line, pending_target, anomalies)
+                pending = _maybe_close(pending, line, pending_target, anomalies, open_group)
                 continue
-            if yellow:
-                yellow_outside += 1
+            if yellow and not is_footnote(line):  # a highlighted footnote is still just a footnote
+                yellow_outside.append((article_display(current.key) if current else "-", line))
 
             if current is None:
                 if is_footnote(line):  # footnote under a chapter heading: belongs to the structure
@@ -385,14 +456,17 @@ def parse_old_style(raw_html: str, matsne_id: int, spacing: PdfSpacing | None = 
 
     meta["unanchored_headings"] = unanchored_headings
     meta["doubtful_spaces"] = dict(space_stats)
+    meta["pending_without_open_bracket"] = missing_open_bracket
     return ParsedDoc(meta, title_lines, articles, closing, anomalies, preamble_span, body_text, yellow_outside)
 
 
-def _maybe_close(pending: Pending, line: str, target: Article | None, anomalies: list[str]) -> Pending | None:
+def _maybe_close(pending: Pending, line: str, target: Article | None, anomalies: list[str],
+                 group: list[tuple[Pending, Article]]) -> Pending | None:
     m = PENDING_END.search(line)
     if not m:
         return pending
     pending.raw_date = m.group(0)
+    pending.closes_bracket = True
     pending.effective_from = parse_georgian_date(m.group(1), m.group(2), m.group(3))
     if pending.effective_from is None:
         anomalies.append(f"unreadable pending date: {m.group(0)}")
@@ -400,4 +474,8 @@ def _maybe_close(pending: Pending, line: str, target: Article | None, anomalies:
     pending.text[-1] = clean(PENDING_END.sub("", pending.text[-1]))
     if target is not None:
         target.pending.append(pending)
+    for earlier, earlier_target in group:  # same bracket, same date
+        earlier.effective_from, earlier.raw_date = pending.effective_from, pending.raw_date
+        earlier_target.pending.append(earlier)
+    group.clear()
     return None

@@ -1,0 +1,9 @@
+[
+  {
+    "law_id": "admin-offences-code",
+    "versions": [642],
+    "article": "51²",
+    "text": "მოხსნa",
+    "reason": "Latin 'a' instead of Georgian 'ა' in matsne's text (HTML and PDF); kept as published, not corrected"
+  }
+]

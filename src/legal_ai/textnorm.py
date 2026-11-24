@@ -18,7 +18,10 @@ def clean(s: str) -> str:
     """NFC, no zero-width characters, no non-breaking spaces, single spaces."""
     s = unicodedata.normalize("NFC", s).translate(ZERO_WIDTH).replace("\xa0", " ")
     s = re.sub(r"[ \t\r\f\v]+", " ", s)
+    s = re.sub(r"\^(?:\s*\^)+", "^", s)  # nested/empty <sup> tags: "2^^1" -> "2^1"
     s = re.sub(r" *\^ *(\d+)", r"^\1", s)  # "3 ^1" / "3^ 1" -> "3^1"
+    s = re.sub(r"\^(\d+)\^(\d+)", r"^\1\2", s)  # one superscript split over two <sup> tags: "165^1^2" -> "165^12"
+    s = re.sub(r"\^(?!\d)", "", s)  # a marker with no digit after it ("208^2^") is noise
     return s.strip()
 
 
@@ -33,7 +36,9 @@ def letters_digits(s: str) -> str:
 
 # --- article numbers -------------------------------------------------------------------------
 
-ARTICLE_HEAD = re.compile(r"^\[?\s*მუხლი\s+(\d+)(?:\s*\^\s*(\d+))?\s*\.\s*(.*)$", re.S)
+# (the period after the number is optional: Admin Offences Art. 208¹'s heading is just "მუხლი 208¹")
+# (or a "(" right after the number: "[მუხლი 159^9 (ამოღებულია) (ამოქმედდეს 2030 …)]")
+ARTICLE_HEAD = re.compile(r"^\[?\s*მუხლი\s*(\d+)(?:\s*\^\s*(\d+))?\s*(?:\.\s*|(?=\()|$)(.*)$", re.S)
 REPEALED_WORDS = re.compile(r"ამოღებულია|ძალადაკარგულია|ძალადაკარგულად")
 
 
@@ -68,8 +73,10 @@ CLOSING_START = re.compile(r"^(საქართველოს\s+პრეზ�
 #   საქართველოს 2013 წლის 12 ივნისის ორგანული კანონი №729 – ვებგვერდი, 04.07.2013წ.
 #   საქართველოს 2000 წლის 14 ივნისის კანონი №380 – სსმ I, №24, 30.06.2000წ., მუხ.65
 FOOTNOTE = re.compile(
-    r"^საქართველოს\s+(?:საკონსტიტუციო\s+სასამართლოს\s+)?\d{4}\s*წლის\s+\d{1,2}\s+\S+\s+.{0,80}?№"
-    r".{0,140}?\d{1,2}\.\d{1,2}\.\d{4}\s*წ?\.?(?:\s*,?\s*მუხ\.?\s*\d+)?\s*\.?$"
+    r"^საქართველოს\s*(?:საკონსტიტუციო\s*სასამართლოს\s*)?\d{4}\s*წლის\s*\d{1,2}\s*\S+?\s*.{0,80}?№"
+    r".{0,160}?\d{1,2}\s*\.\s*\d{1,2}\s*\.?\s*\d{4}\s*(?:წ\s*\.?)?"  # ("30.052006წ." lacks a dot)
+    # optional trailing reference: ", მუხ.65", ", გვ.83", ", მუხ.398-399"
+    r"(?:\s*,?\s*(?:მუხ|გვ)\s*\.?\s*[\d\-–]+)*\s*[.;]?$"
 )
 def compact_numbers(s: str) -> str:
     """Remove spaces inside numbers and dates: matsne's HTML sometimes splits "№1588" into "№1 58 8"
@@ -78,8 +85,17 @@ def compact_numbers(s: str) -> str:
     return re.sub(r"(?<=[\d.№])\s+(?=[\d.])", "", s)
 
 
+# 1991 laws cite the Supreme Council's gazette with no number and a month name:
+#   საქართველოს 1991 წლის 30 იანვრის კანონი – საქართველოს რესპუბლიკის უზენაესი საბჭოს უწყებები, №1, იანვარი, 1991 წ., მუხ.38
+FOOTNOTE_1991 = re.compile(
+    r"^საქართველოს\s*\d{4}\s*წლის\s*\d{1,2}\s*\S+\s*(?:ორგანული\s*)?კანონი\s*[–-]\s*საქართველოს\s*რესპუბლიკის"
+    r"\s*უზენაესი\s*საბჭოს\s*უწყებები\s*,.{0,60}?\d{4}\s*წ\s*\.?(?:\s*,?\s*მუხ\s*\.?\s*[\d\-–]+)?\s*\.?$"
+)
+
+
 def is_footnote(line: str) -> bool:
-    return bool(FOOTNOTE.match(compact_numbers(line)))
+    line = compact_numbers(line)
+    return bool(FOOTNOTE.match(line) or FOOTNOTE_1991.match(line))
 
 
 # Anything that *starts* like a footnote; used by the check that no footnote is left unrecognized.

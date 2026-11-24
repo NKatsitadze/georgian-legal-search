@@ -43,6 +43,13 @@ def _latest(url_suffix: str) -> dict | None:
     return max(rows, key=lambda r: r["fetched_at"]) if rows else None
 
 
+def _known_typos(law_id: str, version: int) -> list[dict]:
+    """Mistakes in matsne's own text that we keep as published (quality/source-typos.json)."""
+    path = ROOT / "quality" / "source-typos.json"
+    rows = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+    return [r for r in rows if r["law_id"] == law_id and version in r["versions"]]
+
+
 def _sha(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
@@ -103,7 +110,8 @@ filed under the wrong article. A person reading the article on matsne can.
 `მუხლი {{number}}.` to jump to the article. Then compare it with the text below.
 
 **For every article, check these 6 things:**
-1. **Title** is the same as on matsne.
+1. **Title** is the same as on matsne, and "Place in the law" (book > part > chapter) matches the
+   headings above the article on matsne.
 2. **Start and end**: the first and last sentences are the same. (Parsing errors usually cut off the
    beginning, or glue on text from the next article or chapter.)
 3. **Parts and items**: same numbered parts (1., 2., 3¹. …) and lettered items (ა), ბ) …), none missing,
@@ -126,7 +134,8 @@ Checked by:
 """
 
 
-def eye_check_sample(law: Law, articles: list[dict], version: int, n: int = 20) -> tuple[Path, bool | None]:
+def eye_check_sample(law: Law, articles: list[dict], version: int, n: int = 20,
+                     flagged: list[str] | None = None) -> tuple[Path, bool | None]:
     """Pick 20 articles most likely to hide parsing mistakes, plus random ones, each with what to look at."""
     path = EYE_CHECK_DIR / f"{law.law_id}-v{version}.md"
     if path.exists():  # keep the reviewer's work; read the verdict
@@ -149,6 +158,10 @@ def eye_check_sample(law: Law, articles: list[dict], version: int, n: int = 20) 
     def parts(a):
         return sum(1 for p in a["text"].split("\n") if re.match(r"^\d+[¹²³⁴⁵⁶⁷⁸⁹]*\.", p))
 
+    by_number = {a["number_display"]: a for a in articles}
+    take([by_number[x] for x in (flagged or []) if x in by_number], 10,
+         "the PDF cross-check only matched it loosely (a table, or superscript digits in a different order): "
+         "compare the numbers carefully, e.g. 125² vs 125")
     take(sorted(articles, key=lambda a: -len(a["text"])), 4,
          "one of the longest articles: count the numbered parts and lettered items, check the last sentence")
     take([a for a in articles if a["status"] == "repealed"], 3,
@@ -170,7 +183,9 @@ def eye_check_sample(law: Law, articles: list[dict], version: int, n: int = 20) 
     for a, why in sorted(picked.values(), key=lambda x: x[0]["sort_key"]):
         counts = f"{parts(a)} numbered parts, {items(a)} lettered items" if a["text"] else "no text"
         lines += [f"## [ ] Art. {a['number_display']}. {a['title']}  ({a['status']})", "",
-                  f"- Look at: {why}", f"- Ours has: {counts}", f"- Link: {a['source_url']}", "", "```",
+                  f"- Look at: {why}", f"- Ours has: {counts}",
+                  f"- Place in the law: {' > '.join(a['hierarchy']) or '(top level)'}",
+                  f"- Link: {a['source_url']}", "", "```",
                   a["text"] or "(no text)", "```"]
         if a["removed_parts"]:
             lines += ["", "Removed parts: " + "; ".join(a["removed_parts"])]
@@ -239,15 +254,16 @@ def build(law_id: str) -> bool:
     previous = ([json.loads(x) for x in (prev_dirs[-1] / "articles.jsonl").read_text(encoding="utf-8").splitlines()]
                 if prev_dirs else None)
 
-    eye_path, eye_done = eye_check_sample(law, articles, version)
+    agree = checks.html_pdf_agree(doc, pdf)
+    eye_path, eye_done = eye_check_sample(law, articles, version, flagged=agree.flagged)
     results = [
         checks.right_document(law, doc, int(re.search(r"/(\d+)/ge/pdf", pdf_row["url"]).group(1))),
-        checks.html_pdf_agree(doc, pdf),
+        agree,
         checks.numbering(doc),
         checks.nothing_lost(doc),
         checks.status_markers(doc),
         checks.footnotes_separated(doc),
-        checks.clean_characters(doc),
+        checks.clean_characters(doc, _known_typos(law_id, version)),
         checks.chunk_limits(articles, chunks, MAX_TOKENS),
         checks.version_changes(previous, articles),
         checks.eye_check(str(eye_path.relative_to(ROOT)), 20, eye_done),

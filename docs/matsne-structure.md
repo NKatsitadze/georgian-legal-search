@@ -106,6 +106,33 @@ lost force 01/03/2024), entrepreneurs 1994 law (28408).
   Citations use our own IDs (`labor-code:3.1`), so answers aren't affected; matters only if someone
   searches by article number (Phase 3: keyword search can handle that).
 
+## Learned from the Tax, Civil and Administrative Offences codes (step 5)
+- **The document can span several sections** (Tax Code): text continues after `div.Section1` inside
+  `div#maindoc`, which also holds matsne's page title (not in the PDF) and inline `<style>` blocks.
+- **Loose text next to paragraphs**: a footnote's `<i>` pieces can sit directly inside a `<div>` beside
+  `<p>`s. These runs are gathered into their own block, so no text is skipped.
+- **Word-made HTML spacing**: real spaces are `&nbsp;`; source-code line breaks between styled pieces show as
+  spaces even inside numbers and words ("№1 58 8", "G allus"). Each such spot is decided with the PDF
+  (`spacing.py`): Tax Code 266 removed, 35 kept.
+- **Removed items come in many shapes**: "ბ) (ამოღებულია …);", "ბ.ა)", "7¹ .", "5.¹", and a typo without ")"
+  ("დ¹ (ამოღებულია …)"). A check fails if any removal-like line stays in the text.
+- **Headings**: Civil Code writes "წიგნი პირველი" / "კარი პირველი" with the title as a separate heading;
+  sub-sections "I. …", "II. …" have no level word. Unnamed headings end when a named heading skips a level.
+  Admin Offences: "მუხლი153⁵" (no space), "მუხლი 208¹" (no period, no title), "[მუხლი 159⁹ (ამოღებულია)
+  (ამოქმედდეს 2030 …)]" (an article that will be repealed in 2030).
+- **Pending text variants**: one bracket can hold several new articles (103³ + 103⁴, one date); matsne can
+  leave out the opening "[" of a fully highlighted new article (165²², from 2030). Highlighting is measured
+  by the share of highlighted *letters* (a highlight can cover just a final ".").
+- **Footnote formats**: missing spaces ("დეკემბრისკანონი"), "წ ., მუხ .399", "გვ.83", dates missing a dot
+  ("30.052006წ."), and 1991 laws citing the Supreme Council gazette without a number.
+- **Superscripts**: multi-digit superscripts split over two `<sup>` tags ("165¹²"); nested/empty `<sup>`.
+- **PDF**: footer registration codes with dots; tables read in another order (compared by character
+  counts); subscripts (M₂) overlapping their letter; raised digits split from their line at page breaks
+  (sometimes drawn on both pages). A few raised digits still land wrongly on footnote-dense pages: such
+  articles pass only if letters and digit counts are identical, and go into the eye-check sample.
+- **A typo in the official text**: Admin Offences 51² "მოხსნa" (Latin a). Kept as published and listed in
+  `quality/source-typos.json`.
+
 ## Still to look at (when the parser meets them)
 - Tables (Tax Code has 406 table rows).
 - Repealed articles (ძალადაკარგულია) and removed parts (ამოღებულია): exact wording and layout.
