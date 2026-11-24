@@ -14,6 +14,8 @@ from collections import Counter
 
 MARK = "⁣"  # INVISIBLE SEPARATOR: a doubtful space, resolved here
 CONTEXT = 14  # letters on each side used to find the spot in the PDF
+CLOSING = set(".,;:)]!?»”“")  # Georgian quotes open with „ and close with “
+OPENING = set("([«„")
 
 
 def _is_char(c: str) -> bool:
@@ -67,8 +69,14 @@ def resolve(s: str, pdf: PdfSpacing, stats: Counter) -> str:
             out.append(piece)
             continue
         boundary_has_space = (before[-1:].isspace() or piece[:1].isspace())
-        gap = None if boundary_has_space else pdf.gap_at(left, right)
-        if boundary_has_space:
+        # The PDF lookup sees only letters and digits, so for "57⁴" MARK ", 63" it finds the space that
+        # follows the comma. Georgian text has no space before closing or after opening punctuation.
+        next_to_punct = piece[:1] in CLOSING or before[-1:] in OPENING
+        gap = None if boundary_has_space or next_to_punct else pdf.gap_at(left, right)
+        if next_to_punct and not boundary_has_space:
+            stats["removed (next to punctuation)"] += 1
+            out.append(piece)
+        elif boundary_has_space:
             stats["already spaced"] += 1
             out.append(piece)
         elif gap == "none":

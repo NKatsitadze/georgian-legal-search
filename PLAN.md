@@ -281,8 +281,11 @@ statement that **matsne.gov.ge is the authoritative source**, and the copyright 
    `quality/eye-check/`). One flag (Civil Code Art. 172, the separate "Removed parts" list) was a
    misunderstanding: the data matches matsne. Consumer Rights, Entrepreneurs and Personal Data were
    checked quickly (1–3 s per article); the quality report should say so.
-6. Write the datasheet and the quality report.
-- **Deliverable:** dataset v0 (local) with a quality report. **Done when** all checks pass for all 7 laws.
+6. [x] Write the datasheet and the quality report (done 2026-11-25): [DATASHEET.md](DATASHEET.md) and
+   [quality/REPORT.md](quality/REPORT.md) (generated: `uv run python -m legal_ai.quality_report`). Writing
+   the report found 1,081 wrong spaces the checks had missed (next to punctuation, inside table cells);
+   fixed, every change verified as whitespace only, check 7 extended so it can't recur.
+- **Deliverable:** dataset v0 (local) with a quality report. **Done when** all checks pass for all 7 laws. **Phase 1 done 2026-11-25.**
 
 ### Phase 2: The test set
 - **Size:** ~300 questions: ~240 answerable + ~60 not covered by these laws; at least 20 per law.

@@ -190,7 +190,18 @@ def clean_characters(doc: ParsedDoc, known_typos: list[dict] | None = None) -> C
     """`known_typos`: mistakes in matsne's own text, kept as published (see quality/source-typos.json)."""
     problems, accepted = [], []
     for a in doc.articles:
-        for p in [a.title] + a.paragraphs:
+        pending = [line for x in a.pending for line in x.text]
+        for p in [a.title] + a.paragraphs + pending + list(a.removed_parts):
+            # Georgian has no space before closing or after opening punctuation; such a space comes from
+            # how the HTML was read (e.g. styled pieces joined with spaces), not from the law.
+            shown = display_text(p)
+            for m in re.finditer(r"\S +[.,;:)\]“]|[(„] ", shown):
+                typo = next((t for t in known_typos or [] if t["article"] == article_display(a.key)
+                             and t["text"] in shown and m.group(0).strip() in t["text"]), None)
+                if typo:
+                    accepted.append(f"Art. {article_display(a.key)}: known source spacing kept as published: «{typo['text']}»")
+                else:
+                    problems.append(f"Art. {article_display(a.key)}: space next to punctuation «{m.group(0)}»: {p[:80]}")
             if unicodedata.normalize("NFC", p) != p:
                 problems.append(f"Art. {article_display(a.key)}: not NFC")
             if re.search(r"[\u0000-\u0008\u000b-\u001f\u007f​-‍﻿]", p):
@@ -206,10 +217,11 @@ def clean_characters(doc: ParsedDoc, known_typos: list[dict] | None = None) -> C
             odd = sorted({c for c in display_text(p) if not (c.isalnum() or c.isspace() or c in ALLOWED_PUNCT)})
             if odd:
                 problems.append(f"Art. {article_display(a.key)}: unexpected characters {odd}: {p[:80]}")
-            if "[" in p or "]" in p:
+            if p not in pending and ("[" in p or "]" in p):
                 problems.append(f"Art. {article_display(a.key)}: bracket left in text (unparsed pending block?): {p[:80]}")
     return Check(7, "Clean characters", not problems, "NFC, no control/zero-width characters, no mixed-script words, "
-                 f"no stray brackets, only expected punctuation; {len(accepted)} known source typos",
+                 f"no stray brackets, only expected punctuation, no spaces next to punctuation (text, titles, "
+                 f"pending text, removed parts); {len(accepted)} known source typos",
                  problems + accepted)
 
 

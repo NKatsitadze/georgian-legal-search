@@ -143,6 +143,19 @@ lost force 01/03/2024), entrepreneurs 1994 law (28408).
   `<div>`; synthetic blocks inherit the heading mark of the element they come from.
 - No highlighted pending text and no `MyPetit` footnotes in these three (as of the versions parsed).
 
+## Learned while writing the quality report (step 6)
+- **Spacing next to punctuation**: about 800 wrong spaces ("57⁴ , 63", "ა )", "(G allus") had passed every
+  check, because the HTML-vs-PDF comparison looks only at letters and digits (and at character counts
+  without spaces for tables). Three causes, all fixed:
+  - the PDF lookup for a doubtful space sees only letters and digits, so for "57⁴" + break + ", 63" it
+    found the space *after* the comma. A break next to closing or opening punctuation is now dropped;
+  - a source-code line break at the start or end of a text piece (`<span>ა</span>\n) `) was not marked as
+    doubtful, only fully blank gaps were. Now it is;
+  - table cells joined every styled piece with a space and kept line breaks inside a row. Now pieces are
+    joined directly, with a space only between paragraphs in a cell, and each row is one line.
+- Check 7 now also covers pending text and removed parts, and fails on a space before closing or after
+  opening punctuation. matsne's own odd spacing (in the PDF too) is listed in `quality/source-typos.json`.
+
 ## Still to look at (when the parser meets them)
 - Tables (Tax Code has 406 table rows).
 - Repealed articles (ძალადაკარგულია) and removed parts (ამოღებულია): exact wording and layout.

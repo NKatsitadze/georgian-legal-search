@@ -99,6 +99,16 @@ ANNOTATION_XPATH = './/a[contains(@class,"urlWithAnnotation")]'
 NOT_INLINE = BLOCK_TAGS | {"div", "table", "tbody", "thead", "tr", "td", "th", "ul", "ol", "br", "center"}
 
 
+_EDGE_BREAK = re.compile(r"^[ \t\r]*\n[ \t\r\n]*|[ \t\r\n]*\n[ \t\r]*$")  # no &nbsp; (a real space)
+
+
+def _mark_breaks(s: str) -> str:
+    """Replace a source-code line break at the start or end of a text piece with MARK."""
+    if not s.strip():
+        return MARK if "\n" in s and "\xa0" not in s else s
+    return _EDGE_BREAK.sub(MARK, s)
+
+
 def _prepare(container) -> None:
     """Mark superscripts as ^n and line breaks as newlines, and empty matsne's "#" annotation links, in place.
 
@@ -109,13 +119,14 @@ def _prepare(container) -> None:
         el.drop_tree()
     # Source-code line breaks between styled pieces read as spaces even inside words ("№1 58 8"); real
     # spaces in this Word-made HTML are &nbsp;. Mark them as doubtful; spacing.py decides with the PDF.
+    # The break can also start or end a piece of text: "<span>ა</span>\n) " is "ა)" in the PDF.
     for el in container.iter():
         if not isinstance(el.tag, str) or el.tag.lower() in NOT_INLINE:
             continue
-        if el.tail and not el.tail.strip() and "\n" in el.tail and "\xa0" not in el.tail:
-            el.tail = MARK
-        if len(el) and el.text and not el.text.strip() and "\n" in el.text and "\xa0" not in el.text:
-            el.text = MARK
+        if el.tail:
+            el.tail = _mark_breaks(el.tail)
+        if el.text and (len(el) or el.text.strip()):
+            el.text = _mark_breaks(el.text)
     for a in container.xpath(ANNOTATION_XPATH):
         for ch in list(a):
             a.remove(ch)
@@ -200,9 +211,19 @@ def _no_marks(s: str) -> str:
     return s.replace(MARK, " ")
 
 
+def _cell_text(td) -> str:
+    """A table cell's text: styled pieces joined directly (Word splits words and punctuation into separate
+    spans), with a space only between paragraphs or line breaks inside the cell."""
+    td = copy.deepcopy(td)
+    for node in td.iter():
+        if node is not td and isinstance(node.tag, str) and node.tag.lower() in NOT_INLINE:
+            node.tail = " " + (node.tail or "")
+    return " ".join("".join(td.itertext()).split("\n"))
+
+
 def _block_lines(el, fix=_no_marks) -> list[str]:
     if el.tag == "tr":
-        cells = [clean(fix(clean(" ".join(td.itertext())))) for td in el if isinstance(td.tag, str)]
+        cells = [clean(fix(clean(_cell_text(td)))) for td in el if isinstance(td.tag, str)]
         line = " | ".join(c for c in cells if c)
         return [line] if line else []
     # <br> breaks appear mid-sentence (even inside footnotes), so join the block into one string,

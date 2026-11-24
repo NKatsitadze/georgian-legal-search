@@ -1,9 +1,56 @@
 [
   {
     "law_id": "admin-offences-code",
-    "versions": [642],
+    "versions": [
+      642
+    ],
     "article": "51²",
     "text": "მოხსნa",
     "reason": "Latin 'a' instead of Georgian 'ა' in matsne's text (HTML and PDF); kept as published, not corrected"
+  },
+  {
+    "law_id": "admin-offences-code",
+    "versions": [
+      642
+    ],
+    "article": "47",
+    "text": "( ამოღებულია )",
+    "reason": "space before/after punctuation in matsne's own text (HTML and PDF); kept as published"
+  },
+  {
+    "law_id": "admin-offences-code",
+    "versions": [
+      642
+    ],
+    "article": "125³",
+    "text": "შენიშვნა :",
+    "reason": "space before/after punctuation in matsne's own text (HTML and PDF); kept as published"
+  },
+  {
+    "law_id": "admin-offences-code",
+    "versions": [
+      642
+    ],
+    "article": "238",
+    "text": "ორგანო ( თანამდებობის",
+    "reason": "space before/after punctuation in matsne's own text (HTML and PDF); kept as published"
+  },
+  {
+    "law_id": "admin-offences-code",
+    "versions": [
+      642
+    ],
+    "article": "239",
+    "text": "13² .",
+    "reason": "space before/after punctuation in matsne's own text (HTML and PDF); kept as published"
+  },
+  {
+    "law_id": "admin-offences-code",
+    "versions": [
+      642
+    ],
+    "article": "239",
+    "text": "პირები .",
+    "reason": "space before/after punctuation in matsne's own text (HTML and PDF); kept as published"
   }
 ]
