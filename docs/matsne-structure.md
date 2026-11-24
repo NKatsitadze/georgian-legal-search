@@ -133,6 +133,16 @@ lost force 01/03/2024), entrepreneurs 1994 law (28408).
 - **A typo in the official text**: Admin Offences 51² "მოხსნa" (Latin a). Kept as published and listed in
   `quality/source-typos.json`.
 
+## Learned from the three structured laws (step 5)
+- Anchors `DOCUMENT:1;[PART:n;]CHAPTER:n;ARTICLE:n;` plus `HEADER`, `PREAMBLE`, `FOOTER` (signature) and
+  `POINT` (numbered parts inside an article, no title). Each unit has a `…_Title` and/or `…_Content` table.
+- The same reader handles both families: title tables are marked as headings, the FOOTER table as the
+  closing block, and one-cell layout tables are read as paragraphs. Only a table's *own* rows are read (a
+  nested table's rows would otherwise be read twice: the signature block appeared twice at first).
+- Chapter titles: `<center><b><div>თავი III</div>title</b></center>` – the title is loose text after a
+  `<div>`; synthetic blocks inherit the heading mark of the element they come from.
+- No highlighted pending text and no `MyPetit` footnotes in these three (as of the versions parsed).
+
 ## Still to look at (when the parser meets them)
 - Tables (Tax Code has 406 table rows).
 - Repealed articles (ძალადაკარგულია) and removed parts (ამოღებულია): exact wording and layout.

@@ -228,8 +228,6 @@ def build(law_id: str) -> bool:
     if not html_row:
         raise SystemExit(f"no archived HTML for {law_id}; fetch /ka/document/view/{law.matsne_id} first")
     raw_html = (RAW_DIR / html_row["file"]).read_text(encoding="utf-8")
-    if law.markup != "old":
-        raise NotImplementedError(f"{law_id}: the structured-markup reader isn't written yet")
     meta = read_meta(raw_html, law.matsne_id)
     version = meta["publication_index"]
     pdf_row = _latest(meta["pdf_path"])

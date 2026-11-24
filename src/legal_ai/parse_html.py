@@ -147,6 +147,9 @@ def _blocks(el):
         nonlocal group, loose_text
         if group or loose_text:
             synthetic = lxml.html.Element("div")
+            for mark in ("data-heading", "data-closing"):  # keep the zone of the element it comes from
+                if el.get(mark):
+                    synthetic.set(mark, "1")
             synthetic.text = loose_text
             for node in group:
                 synthetic.append(copy.deepcopy(node))
@@ -172,7 +175,15 @@ def _blocks(el):
         if tag in BLOCK_TAGS:
             yield child
         elif tag == "table":
-            yield from child.iter("tr")
+            # Only the table's own rows and cells (a nested table's rows would otherwise be read twice).
+            # A row with a single cell is layout (structured markup wraps everything in one-cell tables):
+            # read its content as paragraphs. A row with several cells is a data row.
+            for row in child.xpath("./tr|./tbody/tr|./thead/tr|./tfoot/tr"):
+                cells = row.xpath("./td|./th")
+                if len(cells) == 1:
+                    yield from _blocks(cells[0])
+                elif cells:
+                    yield row
         elif tag == "div" and not child.xpath(".//p|.//div|.//table|.//li"):
             yield child
         else:
@@ -211,7 +222,12 @@ def _block_lines(el, fix=_no_marks) -> list[str]:
 
 
 def _is_heading(el) -> bool:
-    return bool(el.xpath('.//a[contains(@class,"oldStyleDocumentPart")]'))
+    return bool(el.xpath('.//a[contains(@class,"oldStyleDocumentPart")]') or el.get("data-heading")
+                or el.xpath(".//*[@data-heading]"))
+
+
+def _is_closing(el) -> bool:
+    return bool(el.get("data-closing") or el.xpath(".//*[@data-closing]"))
 
 
 def _yellow_counts(el) -> tuple[int, int]:
@@ -257,12 +273,22 @@ def parse_old_style(raw_html: str, matsne_id: int, spacing: PdfSpacing | None = 
 
     meta = read_meta(raw_html, matsne_id)
     doc = lxml.html.fromstring(raw_html)
-    anchors = doc.xpath('//a[contains(@class,"oldStyleDocumentPart")]')
+    # Old style: headings are <a class="oldStyleDocumentPart">. Structured (newer laws): every unit has an
+    # anchor <a name="DOCUMENT:1;CHAPTER:1;ARTICLE:1;"> with a "…_Title" and a "…_Content" table.
+    anchors = doc.xpath('//a[contains(@class,"oldStyleDocumentPart")]') or doc.xpath("//a[starts-with(@name,'DOCUMENT:')]")
     if not anchors:
-        raise ValueError("no oldStyleDocumentPart headings: not an old-style document")
+        raise ValueError("no headings found: neither old-style nor structured markup")
     container = anchors[0]
-    while len(container.xpath('.//a[contains(@class,"oldStyleDocumentPart")]')) < len(anchors):
+    while sum(1 for a in anchors if container in a.iterancestors() or a is container) < len(anchors):
         container = container.getparent()
+    for table in container.xpath(".//table[substring(@id, string-length(@id) - 5) = '_Title']"):
+        for el in table.iter():
+            if isinstance(el.tag, str):
+                el.set("data-heading", "1")  # structured markup: a title table is a heading
+    for table in container.xpath(".//table[contains(@id,';FOOTER:')]"):
+        for el in table.iter():
+            if isinstance(el.tag, str):
+                el.set("data-closing", "1")  # the signature block
     _prepare(container)
     body_text = "\n".join(clean(_no_marks(x)) for x in container.itertext())
 
@@ -404,6 +430,8 @@ def parse_old_style(raw_html: str, matsne_id: int, spacing: PdfSpacing | None = 
             to_tail(text)
             continue
 
+        if _is_closing(block) and articles:
+            in_closing = True
         for line in lines:
             if in_closing or (CLOSING_START.match(line) and articles):
                 in_closing = True

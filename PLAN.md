@@ -271,7 +271,11 @@ statement that **matsne.gov.ge is the authoritative source**, and the copyright 
    Smoke test (5 Georgian questions, not an evaluation): the right article in the top 3 for 3 of 5;
    a Latin-script question failed completely, as expected.
    Code: `src/legal_ai/` (`build.py` runs everything: `uv run python -m legal_ai.build labor-code`).
-5. Then the other 6 laws, fixing the parser until every check passes.
+5. [x] Then the other 6 laws, fixing the parser until every check passes (done 2026-11-24: all 7 laws
+   pass all automatic checks; 3,294 articles, 445 repealed, 61 pending blocks, 3,783 chunks). One reader
+   handles both markup families. Findings in [docs/matsne-structure.md](docs/matsne-structure.md).
+   **Eye checks waiting for Nika** (20 articles each): tax-code, civil-code, admin-offences-code,
+   consumer-rights, personal-data, entrepreneurs (files in `quality/eye-check/`).
 6. Write the datasheet and the quality report.
 - **Deliverable:** dataset v0 (local) with a quality report. **Done when** all checks pass for all 7 laws.
 
