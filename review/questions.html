@@ -1,0 +1,342 @@
+<title>Test Question Review</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&family=Noto+Serif+Georgian:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* A review desk: groups (laws + "not covered") on top, the question list on the left, the question under
+   review on the right with its answer and the gold article text, verdict bar underneath. */
+:root {
+  --paper: #f5f6f8; --sheet: #ffffff; --ink: #18202c; --muted: #5b6577; --line: #dde1e8;
+  --accent: #2a5ea8; --accent-soft: #e3ebf7; --ok: #1f7a55; --ok-soft: #dff1e8; --bad: #b3261e; --bad-soft: #f8e1df;
+  --fix: #8a5a00; --fix-soft: #fbefd6; --mark: #fff1a8; --mark-ink: #3d3200;
+  --font-ui: "Noto Sans Georgian", "Segoe UI", system-ui, sans-serif;
+  --font-doc: "Noto Serif Georgian", "Noto Sans Georgian", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #12161d; --sheet: #1a1f28; --ink: #e6e9ef; --muted: #9aa4b5; --line: #2c3340;
+    --accent: #7aa7ec; --accent-soft: #1f2c42; --ok: #5cc996; --ok-soft: #173327; --bad: #f08b84; --bad-soft: #3a1d1b;
+    --fix: #f0c069; --fix-soft: #3a2d12; --mark: #4d4416; --mark-ink: #f6eab0; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #12161d; --sheet: #1a1f28; --ink: #e6e9ef; --muted: #9aa4b5; --line: #2c3340;
+  --accent: #7aa7ec; --accent-soft: #1f2c42; --ok: #5cc996; --ok-soft: #173327; --bad: #f08b84; --bad-soft: #3a1d1b;
+  --fix: #f0c069; --fix-soft: #3a2d12; --mark: #4d4416; --mark-ink: #f6eab0; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font: 15px/1.55 var(--font-ui); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--sheet); }
+button { font: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+header.top {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--sheet); border-bottom: 1px solid var(--line);
+  padding-block: 12px 0; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.brand { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.brand h1 { margin: 0; font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+.brand .sub { color: var(--muted); font-size: 0.85rem; }
+.brand .status { margin-left: auto; font-size: 0.8rem; color: var(--muted); }
+.tabs { display: flex; gap: 4px; overflow-x: auto; margin-top: 10px; scrollbar-width: thin; }
+.tab { border: 0; background: none; color: var(--muted); padding: 8px 12px 10px; cursor: pointer; white-space: nowrap; border-bottom: 3px solid transparent; display: flex; gap: 8px; align-items: center; }
+.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
+.tab .count { font: 500 0.75rem var(--font-mono); padding: 1px 6px; border-radius: 99px; background: var(--paper); font-variant-numeric: tabular-nums; }
+.tab .count.done { background: var(--ok-soft); color: var(--ok); }
+
+main {
+  display: grid; grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); gap: 20px;
+  padding-block: 20px 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  max-width: 1400px; margin: 0 auto;
+}
+@media (max-width: 860px) { main { grid-template-columns: minmax(0, 1fr); } }
+.list { display: flex; flex-direction: column; gap: 2px; align-self: start; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 110px); max-height: calc(100vh - 140px); overflow: auto; }
+@media (max-width: 860px) { .list { position: static; flex-direction: row; overflow-x: auto; max-height: none; } }
+.item { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 10px; align-items: start; text-align: left; border: 0; background: none; color: inherit; padding: 8px 10px; border-radius: 6px; cursor: pointer; }
+@media (max-width: 860px) { .item { min-width: 200px; } }
+.item:hover { background: var(--sheet); }
+.item[aria-current="true"] { background: var(--accent-soft); }
+.dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 6px; border: 2px solid var(--line); }
+.dot.approve { background: var(--ok); border-color: var(--ok); }
+.dot.fix { background: var(--fix); border-color: var(--fix); }
+.dot.reject { background: var(--bad); border-color: var(--bad); }
+.item .t { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 0.85rem; }
+
+.review { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { font-size: 0.75rem; padding: 2px 9px; border-radius: 99px; background: var(--sheet); border: 1px solid var(--line); color: var(--muted); }
+.chip.warn { color: var(--bad); border-color: var(--bad); }
+.card { background: var(--sheet); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+.label { font: 600 0.72rem var(--font-ui); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 6px; }
+.situation { color: var(--muted); font-style: italic; margin: 0; }
+.question { font: 600 1.3rem/1.45 var(--font-ui); margin: 0; text-wrap: pretty; }
+.answer { margin: 0; font-family: var(--font-doc); }
+.where { margin: 0; font-size: 0.9rem; }
+textarea.edit { width: 100%; font: inherit; color: var(--ink); background: var(--fix-soft); border: 1px solid var(--fix); border-radius: 6px; padding: 8px 10px; resize: vertical; }
+textarea.edit.q { font: 600 1.15rem/1.45 var(--font-ui); min-height: 70px; }
+textarea.edit.a { min-height: 80px; font-family: var(--font-doc); }
+
+.art { border: 1px solid var(--line); border-radius: 8px; background: var(--sheet); }
+.art > summary, .art-h { list-style: none; cursor: pointer; padding: 10px 14px; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.art > summary::-webkit-details-marker { display: none; }
+.art-h .n { font-weight: 600; }
+.art-h .law { color: var(--muted); font-size: 0.8rem; }
+.art-h a { margin-left: auto; color: var(--accent); font-size: 0.8rem; }
+.art-b { padding: 4px 16px 14px; font-family: var(--font-doc); white-space: pre-wrap; line-height: 1.7; max-height: 55vh; overflow: auto; border-top: 1px solid var(--line); }
+.art-b mark { background: var(--mark); color: var(--mark-ink); border-radius: 3px; padding: 0 1px; }
+.place { color: var(--muted); font-size: 0.8rem; font-family: var(--font-ui); white-space: normal; margin: 8px 0; }
+.score { font: 500 0.75rem var(--font-mono); color: var(--muted); }
+
+.verdict { position: sticky; bottom: 0; background: var(--sheet); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px calc(12px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 10px; box-shadow: 0 -6px 18px rgba(0,0,0,.06); }
+.vrow { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.btn { border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 6px; padding: 8px 14px; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; }
+.btn kbd { font: 500 0.7rem var(--font-mono); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; color: var(--muted); }
+.btn.approve[aria-pressed="true"] { background: var(--ok); border-color: var(--ok); color: #fff; }
+.btn.fix[aria-pressed="true"] { background: var(--fix); border-color: var(--fix); color: #fff; }
+.btn.reject[aria-pressed="true"] { background: var(--bad); border-color: var(--bad); color: #fff; }
+.btn[aria-pressed="true"] kbd { color: #fff; border-color: rgba(255,255,255,.5); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.spacer { flex: 1; }
+.reasons { display: flex; gap: 6px; flex-wrap: wrap; }
+.reason { border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 99px; padding: 3px 10px; font-size: 0.8rem; cursor: pointer; }
+.reason[aria-pressed="true"] { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+textarea.note { width: 100%; min-height: 54px; resize: vertical; font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
+.saved { font-size: 0.8rem; color: var(--muted); }
+.notice { background: var(--bad-soft); color: var(--bad); border-radius: 6px; padding: 10px 12px; font-size: 0.9rem; }
+.help { color: var(--muted); font-size: 0.8rem; }
+.guide { background: var(--accent-soft); border-radius: 6px; padding: 10px 12px; font-size: 0.88rem; }
+.guide ol { margin: 4px 0 0; padding-left: 20px; }
+.empty { color: var(--muted); font-style: italic; }
+</style>
+
+<header class="top">
+  <div class="brand">
+    <h1>Test Question Review</h1>
+    <span class="sub">Phase 2 · drafted by Claude, approved by you</span>
+    <span class="status" id="status">Loading…</span>
+  </div>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Groups"></nav>
+</header>
+
+<main>
+  <nav class="list" id="list" aria-label="Questions in this group"></nav>
+  <section class="review" id="review" aria-live="polite"><p class="empty">Loading the questions…</p></section>
+</main>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const SHORT = {
+    "labor-code": "Labor Code", "tax-code": "Tax Code", "civil-code": "Civil Code", "admin-offences-code": "Administrative Offences",
+    "consumer-rights": "Consumer Rights", "personal-data": "Personal Data", "entrepreneurs": "Entrepreneurs", "nc": "Not covered",
+  };
+  const KIND = { single: "one article", multi: "several articles", not_covered: "not covered" };
+  const NC = { other_law: "another law", subordinate_act: "a decree / order", court_practice: "court practice", off_topic: "off-topic" };
+  const REASONS = ["Unnatural Georgian", "Nobody would ask this", "Answer is wrong", "Wrong or missing article", "Copies the law's wording", "Actually covered by our laws", "Too vague"];
+
+  let items = [], groups = [], group = null, idx = 0, verdicts = {}, db = null, canWrite = true, editing = false;
+  const groupOf = (it) => it.kind === "not_covered" ? "nc" : it.law_id;
+  const inGroup = () => items.filter(i => groupOf(i) === group);
+  const v = (id) => verdicts[id]?.verdict || null;
+
+  function counts(g) {
+    const xs = items.filter(i => groupOf(i) === g);
+    return { total: xs.length, done: xs.filter(i => v(i.id)).length };
+  }
+
+  function renderTabs() {
+    const tabs = $("#tabs"); tabs.replaceChildren();
+    groups.forEach((g, n) => {
+      const c = counts(g);
+      const b = el("button", "tab"); b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(g === group));
+      b.append(el("span", null, SHORT[g] || g), el("span", "count" + (c.done === c.total ? " done" : ""), `${c.done}/${c.total}`));
+      b.title = `Key ${n + 1}`;
+      b.onclick = () => { group = g; idx = firstOpen(); editing = false; render(); };
+      tabs.append(b);
+    });
+    const all = items.length, done = items.filter(i => v(i.id)).length;
+    const by = (k) => items.filter(i => v(i.id) === k).length;
+    if (db) $("#status").textContent = `${done} of ${all} reviewed · ${by("approve")} approved · ${by("fix")} fixed · ${by("reject")} rejected`;
+  }
+
+  function firstOpen() { const xs = inGroup(); const i = xs.findIndex(x => !v(x.id)); return i < 0 ? 0 : i; }
+
+  function renderList() {
+    const list = $("#list"); list.replaceChildren();
+    inGroup().forEach((it, n) => {
+      const b = el("button", "item"); if (n === idx) b.setAttribute("aria-current", "true");
+      b.append(el("span", "dot " + (v(it.id) || "")));
+      b.append(el("span", "t", verdicts[it.id]?.question || it.question));
+      b.onclick = () => { idx = n; editing = false; render(); };
+      list.append(b);
+    });
+  }
+
+  // Highlight evidence quotes inside the article text (whitespace-insensitive), using text nodes only.
+  function highlighted(text, quotes) {
+    const frag = document.createDocumentFragment();
+    const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const pats = (quotes || []).map(q => q.trim().split(/\s+/).map(esc).join("\\s+")).filter(Boolean);
+    if (!pats.length) { frag.append(text); return frag; }
+    const re = new RegExp(pats.join("|"), "g");
+    let last = 0, m;
+    while ((m = re.exec(text))) {
+      if (m.index > last) frag.append(text.slice(last, m.index));
+      frag.append(el("mark", null, m[0]));
+      last = m.index + m[0].length;
+      if (m[0].length === 0) re.lastIndex++;
+    }
+    frag.append(text.slice(last));
+    return frag;
+  }
+
+  function articleCard(a, open, extra) {
+    const d = el("details", "art"); if (open) d.open = true;
+    const s = el("summary", "art-h");
+    s.append(el("span", "n", `მუხლი ${a.number}. ${a.title || ""}`), el("span", "law", a.law_title));
+    if (extra) s.append(extra);
+    const link = el("a", null, "matsne ↗"); link.href = a.source_url; link.target = "_blank"; link.rel = "noopener";
+    link.onclick = (e) => e.stopPropagation();
+    s.append(link);
+    const b = el("div", "art-b");
+    b.append(el("div", "place", a.place.length ? a.place.join("  ›  ") : ""));
+    b.append(highlighted(a.text, a.quotes));
+    d.append(s, b);
+    return d;
+  }
+
+  function renderReview() {
+    const it = inGroup()[idx]; const box = $("#review"); box.replaceChildren();
+    if (!it) { box.append(el("p", "empty", "Nothing in this group.")); return; }
+    const cur = verdicts[it.id] || {};
+
+    const chips = el("div", "chips");
+    chips.append(el("span", "chip", KIND[it.kind] + (it.nc_kind ? ` · ${NC[it.nc_kind]}` : "")));
+    chips.append(el("span", "chip", it.style === "personal" ? "own situation" : "general"));
+    if (it.overlap != null) {
+      const c = el("span", "chip" + (it.overlap >= 0.6 ? " warn" : ""), `${Math.round(it.overlap * 100)}% of its words appear in the article`);
+      c.title = "High = the question copies the law's wording, which makes search too easy.";
+      chips.append(c);
+    }
+    (it.problems || []).forEach(p => chips.append(el("span", "chip warn", p)));
+    box.append(chips);
+
+    const qc = el("div", "card");
+    qc.append(el("p", "label", "Situation"), el("p", "situation", it.situation));
+    qc.append(el("p", "label", "Question"));
+    const q = cur.question || it.question, ans = cur.answer || it.answer;
+    if (editing) { const t = el("textarea", "edit q"); t.id = "eq"; t.value = q; qc.append(t); }
+    else qc.append(el("p", "question", q));
+    box.append(qc);
+
+    const ac = el("div", "card");
+    ac.append(el("p", "label", it.kind === "not_covered" ? "Expected answer" : "Correct answer (should follow from the article)"));
+    if (editing && it.kind !== "not_covered") { const t = el("textarea", "edit a"); t.id = "ea"; t.value = ans; ac.append(t); }
+    else ac.append(el("p", "answer", ans));
+    if (it.where_answered) { ac.append(el("p", "label", "Where the answer actually is")); ac.append(el("p", "where", it.where_answered)); }
+    box.append(ac);
+
+    if (it.gold.length) {
+      box.append(el("p", "label", it.gold.length > 1 ? `Correct articles (${it.gold.length}) · quoted evidence highlighted` : "Correct article · quoted evidence highlighted"));
+      it.gold.forEach(a => box.append(articleCard(a, true)));
+    }
+    if (it.search_hits.length) {
+      box.append(el("p", "label", "Top results from our 7 laws: none of these should answer the question"));
+      it.search_hits.forEach(a => box.append(articleCard(a, false, el("span", "score", a.score.toFixed(3)))));
+    }
+
+    const guide = el("div", "guide");
+    guide.append(el("b", null, "Check: "));
+    const ol = el("ol");
+    (it.kind === "not_covered"
+      ? ["Would a real person ask this, in these words?", "Is it really NOT answered by our 7 laws? Glance at the top results below the question.", "Reject if any of our laws answers it (reason: actually covered)."]
+      : ["Would a real person ask this, in these words? Natural Georgian?", "Is the answer correct according to the highlighted text?", "Is the article right, and does it fully answer the question? If another article is needed too, say which in the note."]
+    ).forEach(t => ol.append(el("li", null, t)));
+    guide.append(ol);
+    box.append(guide);
+
+    const bar = el("div", "verdict");
+    const row = el("div", "vrow");
+    const mk = (cls, label, key, verdict) => { const b = el("button", "btn " + cls); b.append(label, el("kbd", null, key)); b.setAttribute("aria-pressed", String(cur.verdict === verdict)); return b; };
+    const ok = mk("approve", "✓ Approve", "A", "approve");
+    const fix = mk("fix", editing ? "✓ Save fix" : "✎ Fix", "F", "fix");
+    const rej = mk("reject", "✗ Reject", "R", "reject");
+    const prev = el("button", "btn"); prev.append("←", el("kbd", null, "K"));
+    const next = el("button", "btn"); next.append("→", el("kbd", null, "J"));
+    row.append(ok, fix, rej, el("span", "spacer"), el("span", "saved", cur.at ? `Saved ${new Date(cur.at).toLocaleString()}` : ""), prev, next);
+    bar.append(row);
+
+    const chosen = new Set(cur.reasons || []);
+    const rs = el("div", "reasons");
+    REASONS.forEach(r => { const b = el("button", "reason", r); b.setAttribute("aria-pressed", String(chosen.has(r))); b.onclick = () => { chosen.has(r) ? chosen.delete(r) : chosen.add(r); b.setAttribute("aria-pressed", String(chosen.has(r))); }; rs.append(b); });
+    bar.append(rs);
+    const note = el("textarea", "note"); note.id = "note"; note.placeholder = "Note (optional for approve): what's wrong, what you changed, or another article that also answers it."; note.value = cur.note || "";
+    bar.append(note);
+    if (!db) { [ok, fix, rej].forEach(b => b.disabled = true); bar.prepend(el("div", "notice", "Saving isn't available in this view. Open the page on claude.ai while signed in.")); }
+    else if (!canWrite) { [ok, fix, rej].forEach(b => b.disabled = true); bar.prepend(el("div", "notice", "You can read this page but not record verdicts.")); }
+    bar.append(el("div", "help", "Keys: A approve · F fix (edit, then F again to save) · R reject · J next · K previous · 1–8 switch group"));
+    box.append(bar);
+
+    const body = (verdict) => {
+      const b = { verdict, reasons: [...chosen], note: note.value.trim(), at: new Date().toISOString(), kind: it.kind, law_id: it.law_id };
+      if (verdict === "fix") { b.question = ($("#eq")?.value ?? q).trim(); if (it.kind !== "not_covered") b.answer = ($("#ea")?.value ?? ans).trim(); }
+      return b;
+    };
+    ok.onclick = () => save(it, body("approve"));
+    fix.onclick = () => { if (!editing) { editing = true; renderReview(); $("#eq")?.focus(); } else { editing = false; save(it, body("fix")); } };
+    rej.onclick = () => { if (!chosen.size && !note.value.trim()) { note.focus(); note.placeholder = "Pick a reason above or write one here, then press Reject again."; return; } save(it, body("reject")); };
+    let t; note.oninput = () => { clearTimeout(t); t = setTimeout(() => { const c = verdicts[it.id]; if (c?.verdict) save(it, { ...c, note: note.value.trim() }, true); }, 900); };
+    prev.onclick = () => move(-1); next.onclick = () => move(1);
+  }
+
+  function render() { renderTabs(); renderList(); renderReview(); }
+  function move(d) { const n = inGroup().length; idx = (idx + d + n) % n; editing = false; render(); window.scrollTo({ top: 0 }); }
+
+  const writing = {};
+  async function save(it, body, quiet) {
+    if (!db || !canWrite) return;
+    verdicts[it.id] = body;
+    if (!quiet) render();
+    while (writing[it.id]) await writing[it.id];
+    writing[it.id] = db.collection("qverdicts").doc(it.id).set(body).catch(e => {
+      if (e && e.code === "invalid_argument") { canWrite = false; render(); }
+      else $("#status").textContent = "Couldn't save the last verdict. Check your connection and press it again.";
+    }).finally(() => { writing[it.id] = null; });
+    await writing[it.id];
+    if (!quiet) { const xs = inGroup(); const nxt = xs.findIndex((x, n) => n > idx && !v(x.id)); if (nxt >= 0) { idx = nxt; render(); window.scrollTo({ top: 0 }); } }
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.target.tagName === "TEXTAREA" || e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key.toLowerCase();
+    if (k === "a") $(".btn.approve")?.click();
+    else if (k === "f") { e.preventDefault(); $(".btn.fix")?.click(); }
+    else if (k === "r") $(".btn.reject")?.click();
+    else if (k === "j" || e.key === "ArrowDown") move(1);
+    else if (k === "k" || e.key === "ArrowUp") move(-1);
+    else if (/^[1-9]$/.test(e.key) && groups[+e.key - 1]) { group = groups[+e.key - 1]; idx = firstOpen(); editing = false; render(); }
+  });
+
+  async function start() {
+    try { items = await (await fetch("questions.json")).json(); }
+    catch (e) { $("#review").replaceChildren(el("p", "notice", "The questions couldn't be loaded. Reload the page.")); $("#status").textContent = ""; return; }
+    groups = [...new Set(items.map(groupOf))];
+    group = groups[0]; idx = 0;
+    render();
+    db = window.claude?.use ? await window.claude.use("db").catch(() => null) : null;
+    if (!db) { $("#status").textContent = "Read-only: saving isn't available here"; render(); return; }
+    $("#status").textContent = "Connecting…";
+    const timer = setTimeout(() => { $("#status").textContent = "Saved verdicts can't be reached yet; new ones may not save."; }, 10000);
+    db.collection("qverdicts").onSnapshot((snap) => {
+      if (!snap.metadata.fromCache) clearTimeout(timer);
+      const next = {}; snap.docs.forEach(d => { if (d.exists) next[d.id] = d.data(); });
+      verdicts = next;
+      if (idx === 0) idx = firstOpen();
+      renderTabs(); renderList();
+      if (!editing && !["note", "eq", "ea"].includes(document.activeElement?.id)) renderReview();
+    }, () => { clearTimeout(timer); $("#status").textContent = "Saved verdicts are unavailable right now."; });
+  }
+  start();
+})();
+</script>

@@ -306,6 +306,35 @@ statement that **matsne.gov.ge is the authoritative source**, and the copyright 
   final numbers).
 - **Frozen:** the benchmark's corpus is a fixed snapshot of dataset v1; the labels refer to it.
 - **Deliverable:** a verified test set (question, correct article(s), short correct answer, split, type).
+- **Progress (2026-11-25):** drafting by API script (`src/legal_ai/qgen.py`, Claude Opus 5.5, effort high,
+  prompts in `prompts/`, drafts with provenance and cost in `testset/drafts.jsonl`). Pilot: 22 questions
+  (14 one-article, 4 several-article, 4 not covered) for $0.71, all evidence quotes found in the articles.
+  Review page: https://claude.ai/artifact/57AGNN4NAtEHctmm9B21a1 (approve / fix / reject; verdicts in its
+  `qverdicts` store). Seen before review, to fix with Nika's feedback: one question nobody would ask
+  (Personal Data 56), multi-article questions repeating a single-article topic, "not covered" situations
+  written in English. Full run (~300) estimated at ~$10.
+  Pilot reviewed by Nika: 21 approved, 1 fixed (verdicts in `testset/verdicts.jsonl`). Full run: 179 of 300
+  drafted ($5.64 total so far, 0 skipped, 0 evidence problems) when the API credit ran out; resumes with
+  `uv run python -m legal_ai.qgen --plan full --limit-usd 10`. Still to draft: 121 (Admin Offences,
+  Consumer Rights, Personal Data, Entrepreneurs, part of Civil Code). After review:
+  `legal_ai.qfinalize` builds `testset/questions.jsonl` with the dev/test split.
+  **Billing mix-up (2026-11-25):** the $5.64 was paid by an API key set globally in VS Code that belongs to
+  neither of Nika's accounts (likely a company account); Nika is checking with its owner. The script now uses
+  only `LEGAL_AI_ANTHROPIC_API_KEY` from the project's git-ignored `.env` (Nika's own key).
+  **All 300 drafted (2026-11-25):** the remaining 121 were drafted in Claude Code (Team seat, no API bill) by 8
+  helper agents from the same prompt and inputs (`src/legal_ai/qgen_session.py`; drafts marked
+  `via: claude-code-session`), checked by the same code. 161 one-article, 79 several-article, 60 not covered.
+  **Dataset fixes found by the drafting agents:** 678 old-format footnote lines in Admin Offences text (87
+  repealed articles had text), footnotes in future text and in headings, a Constitutional Court note in Civil
+  185 (now `court_notes`), and 3 Civil Code articles wrongly marked repealed (289⁵, 918, 1402: titles contain
+  "ძალადაკარგულად"). All fixed with new checks; all 7 laws pass 10/10; Admin and Civil re-embedded; all
+  238 evidence-backed drafts still verified against the fixed texts.
+  **Reviewed (2026-11-25 to 29):** Nika reviewed all 300: 270 approved, 28 fixed (all Georgian grammar in the
+  question: case endings, verb forms; ~1 in 10 drafts), 2 rejected (unnatural Georgian). Verified set:
+  `testset/questions.jsonl`, 298 questions (159 one-article, 79 several-article, 60 not covered; every law ≥20),
+  split 107 dev / 191 test (stratified, fixed seed). Still to do in Phase 2: the robustness subsets (~30
+  Latin-script, ~20 with typos, derived from verified questions and reviewed too). Pooled labels come after the
+  first Phase 3 runs.
 
 ### Phase 3: Search, measured one change at a time
 - All experiments run offline in Python on the frozen snapshot (fast, free, and doesn't use up Atlas's 3
