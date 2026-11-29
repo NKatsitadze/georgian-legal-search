@@ -3,7 +3,7 @@
     uv run python -m legal_ai.llmrerank export --base hybrid-e5-bm25-prefix6 --n 25 --batches 8
     (helper agents write one JSON answer per task into experiments/llmrerank/outputs/)
     uv run python -m legal_ai.llmrerank check experiments/llmrerank/batch_1.txt
-    uv run python -m legal_ai.llmrerank score
+    uv run python -m legal_ai.llmrerank score [--name llm-rerank-opus-session-n50]
 
 Each task holds one dev question and the base method's top `n` chunks, in the base method's order, and never
 the correct articles. The answer is a ranked list of article IDs (prompts/rerank.md). Scoring puts Claude's
@@ -63,7 +63,7 @@ def export(base: str, n: int, batches: int, split: str) -> None:
                 "user_message": "\n\n".join(lines)}
         (TASKS / f"{name}.json").write_text(json.dumps(task, ensure_ascii=False, indent=1), encoding="utf-8")
         names.append(name)
-        key[name] = {"id": q["id"], "base": base}
+        key[name] = {"id": q["id"], "base": base, "n": n}
     (DIR / "key.json").write_text(json.dumps(key, ensure_ascii=False, indent=1), encoding="utf-8")
     for b in range(batches):
         (DIR / f"batch_{b + 1}.txt").write_text(
@@ -107,12 +107,12 @@ def check(batch: str) -> None:
 def score(split: str, name: str = "llm-rerank-opus-session") -> None:
     qs = {q["id"]: q for q in E.load_questions(split)}
     per, missing = [], []
-    base = None
+    base, n = None, None
     key = json.loads((DIR / "key.json").read_text(encoding="utf-8"))
     for tp in sorted(TASKS.glob("*.json")):
         task = json.loads(tp.read_text(encoding="utf-8"))
         task |= key[task["task"]]
-        base = task["base"]
+        base, n = task["base"], task.get("n", 25)
         op = OUTPUTS / tp.name
         if not op.exists() or _problems(task, out := json.loads(op.read_text(encoding="utf-8"))):
             missing.append(tp.name)
@@ -124,7 +124,7 @@ def score(split: str, name: str = "llm-rerank-opus-session") -> None:
     if missing:
         print(f"not scored (missing or invalid): {missing}")
     summary = {m: float(np.mean([p[m] for p in per])) for m in E.METRICS}
-    entry = {"system": name, "description": f"Claude Opus (Claude Code session) reranking top-25 of {base}; "
+    entry = {"system": name, "description": f"Claude Opus (Claude Code session) reranking top-{n} of {base}; "
              f"prompt {PROMPT.name}", "split": split, "questions": len(per),
              "at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "seconds": None,
              "metrics": summary, "ci95": {m: E.bootstrap([p[m] for p in per]) for m in E.METRICS}}
@@ -151,13 +151,14 @@ def main() -> None:
     c.add_argument("batch")
     s = sub.add_parser("score")
     s.add_argument("--split", default="dev")
+    s.add_argument("--name", default="llm-rerank-opus-session")
     args = ap.parse_args()
     if args.cmd == "export":
         export(args.base, args.n, args.batches, args.split)
     elif args.cmd == "check":
         check(args.batch)
     else:
-        score(args.split)
+        score(args.split, args.name)
 
 
 if __name__ == "__main__":

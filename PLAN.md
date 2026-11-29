@@ -378,9 +378,17 @@ statement that **matsne.gov.ge is the authoritative source**, and the copyright 
     candidates, and Claude found it every time. The remaining misses are first-stage misses.
   - Seen by the reranking agents: chunks that split an article's note ("შენიშვნა:") leave the label in the previous
     chunk (Admin Offences 151); a possible chunking improvement, not a data error.
-  - Next: measure the model the app would really use (Claude Haiku 5.5 via the API, ~$0.10 for dev; needs Nika's
-    own key), try a larger candidate list or bge-m3 as first stage to lift the 91% ceiling, then the final test run
-    and pooled labels.
+  - **50 candidates instead of 25** (2026-11-29, one change: list size; same e5+BM25 first stage and prompt).
+    Ceilings measured first for free: e5+BM25 hit ceiling 77 → 79 of 85 at 50 (82 at 80); bge-m3+BM25 would reach
+    81 at 40, 82 at 50. Result `llm-rerank-opus-session-n50`: nDCG@10 **0.878**, hit@5 **0.929** (= the new ceiling
+    again), recall@5 0.890; vs 25 candidates +0.039 nDCG (CI +0.015…+0.068) and +0.051 recall@5, both significant.
+    A longer list did not distract Claude. Cost: prompts twice as long (~54k chars per question), ~1.5M Team tokens.
+  - Seen by the reranking agents (not fixed): long articles split into chunks sometimes reach the reranker only as
+    a later part (Civil 245 ¶6–7), so the rule's paragraph can be missing; some questions' key article is absent
+    from all 50 candidates (e.g. personal-data:33, civil-code:395, consumer-rights:25).
+  - Next: measure the model the app would really use (Claude Haiku 5.5 via the API, ~$0.10–0.20 for dev at 50
+    candidates; needs Nika's own key); optionally bge-m3 as first stage (+3 ceiling, but a server model); then the
+    final test run and pooled labels.
 - **Deliverable:** a results table (including failures), and the test set packaged as an MTEB-style
   retrieval task.
 
