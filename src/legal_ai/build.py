@@ -71,6 +71,7 @@ def article_records(law: Law, doc: ParsedDoc) -> list[dict]:
             "text": text,
             "removed_parts": [display_text(x) for x in a.removed_parts],
             "amendment_refs": a.amendment_refs,
+            "court_notes": [display_text(x) for x in a.court_notes],
             "annotations": a.annotations,
             "pending": [{
                 "text": "\n".join(display_text(t) for t in p.text),

@@ -5,18 +5,18 @@ Generated 2026-11-25 by `uv run python -m legal_ai.quality_report` from the buil
 
 ## Result
 
-**All 10 checks pass for all 7 laws.** 3,294 articles (2,833 in force, 445 repealed, 16 that exist only as future text), 61 blocks of text not yet in force, 3,782 search chunks.
+**All 10 checks pass for all 7 laws.** 3,294 articles (2,836 in force, 442 repealed, 16 that exist only as future text), 61 blocks of text not yet in force, 3,756 search chunks.
 
 | law | matsne ID | version used | consolidated | articles | in force | repealed | future only | pending blocks | removed parts | footnotes | chunks | checks |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | labor-code | 1155567 | 29 of 0–29 | 16/09/2026 | 93 | 88 | 5 | 0 | 0 | 5 | 120 | 111 | 10/10 |
 | tax-code | 1043717 | 248 of 0–248 | 28/10/2026 | 368 | 305 | 63 | 0 | 3 | 168 | 1,428 | 637 | 10/10 |
-| civil-code | 31702 | 140 of 0–140 | 25/06/2026 | 1,598 | 1,410 | 188 | 0 | 20 | 18 | 869 | 1,464 | 10/10 |
-| admin-offences-code | 28216 | 642 of 0–642 | 13/10/2026 | 850 | 653 | 181 | 16 | 38 | 117 | 3,148 | 1,049 | 10/10 |
+| civil-code | 31702 | 140 of 0–140 | 25/06/2026 | 1,598 | 1,413 | 185 | 0 | 20 | 18 | 871 | 1,467 | 10/10 |
+| admin-offences-code | 28216 | 642 of 0–642 | 13/10/2026 | 850 | 653 | 181 | 16 | 38 | 117 | 3,826 | 1,020 | 10/10 |
 | consumer-rights | 5420598 | 3 of 0–3 | 15/12/2023 | 39 | 39 | 0 | 0 | 0 | 0 | 8 | 64 | 10/10 |
 | personal-data | 5827307 | 9 of 0–9 | 10/06/2026 | 90 | 82 | 8 | 0 | 0 | 0 | 49 | 134 | 10/10 |
 | entrepreneurs | 5230186 | 13 of 0–13 | 26/11/2025 | 256 | 256 | 0 | 0 | 0 | 0 | 26 | 323 | 10/10 |
-| **total** | | | | **3,294** | **2,833** | **445** | **16** | **61** | **308** | **5,648** | **3,782** | |
+| **total** | | | | **3,294** | **2,836** | **442** | **16** | **61** | **308** | **6,328** | **3,756** | |
 
 All files were downloaded from matsne.gov.ge on 2026-11-24. "Future only" articles have no text in force yet; their future text is in `pending`. "Footnotes" are the notes naming the amending laws, kept out of the article text.
 
@@ -80,6 +80,8 @@ Automatic checks compare our text with matsne's own HTML and PDF, so they cannot
 
 **What the eye check did not cover:** reviewers were told to ignore spacing, so it could not catch the spacing problems fixed after it (see below). 12 reviewed articles changed in that fix (Tax 7, Administrative Offences 4, Civil 1), in whitespace only; letters, numbers, structure and status, which the verdicts were about, are unchanged.
 
+**What the eye check missed:** old-format footnote lines at the end of Administrative Offences articles (see below). Reviewers approved sampled articles that ended with such a line, including a repealed article (Art. 3) whose only text was a 1992 citation: a citation at the end of an article is easy to read as part of it. They were found later, by the agents drafting test questions, and are fixed. Lesson: the sample review checks what it is asked to check; footnote and status rules need automatic checks.
+
 ## Errors in the official text
 
 Kept exactly as published, not corrected (listed in `quality/source-typos.json`):
@@ -99,6 +101,7 @@ Most checks failed at first on some law. The main problems, and what each would 
 - Small "#" link marks (matsne's annotations) were inside the text in both HTML and PDF, so the letter-only comparison missed them: 20 in the Labor Code. Now removed and kept as metadata, and a character whitelist check fails on any unexpected symbol.
 - Word-made HTML puts line breaks inside numbers and words ("№1 58 8"). Each such spot is decided with the PDF.
 - Found while writing this report (all fixed, all laws rebuilt and re-embedded): (a) a source-code line break right before punctuation was given a space ("57⁴ , 63"), because the PDF lookup sees only letters and digits and found the space after the comma; (b) table cells joined every styled piece with a space ("ცოცხალი , ანუ", "(G allus") and kept line breaks inside rows. The table check compares characters without spaces, so it could not see either; (c) a line break at the edge of a text piece ("ა )") was not treated as doubtful. Together 1,081 wrong spaces (Tax 759, Administrative Offences 214, Civil 105, Labor 3): 889 next to punctuation, 192 elsewhere (inside words such as "G allus" and "ხე ლშეკრულების", around hyphens, line breaks inside table rows). Every change was verified to be whitespace only. Check 7 now fails on any space next to punctuation that is not matsne's own.
+- Found while drafting test questions (2026-11-25; the drafting agents flagged odd lines in the articles they read; all fixed, all laws rebuilt and re-embedded): (a) 678 footnote lines in older formats (Soviet-era Presidium decrees, the 1992 State Council decree, 1991–1995 laws in the Parliament gazette) were left in the Administrative Offences text, in 327 articles; 87 of them were repealed articles whose text should be empty; (b) footnotes inside future text, and 27 footnotes filed as chapter headings (Personal Data, Entrepreneurs); (c) a Constitutional Court note inside Civil Code Art. 185, now kept in `court_notes`; (d) **three Civil Code articles in force were marked repealed** (289⁵, 918, 1402), because their titles contain the word "ძალადაკარგულად" (declaring something invalid), so they had no search chunks. New checks: footnote-like lines anywhere outside the footnote list fail check 6, and a repealed article with text fails check 5 (which is how (d) was found).
 - Footnotes in a dozen formats, and removed items in many shapes, were left in the article text (166 removed items in the Tax Code at first). Wider patterns, plus a check that fails if anything footnote-like or removal-like remains.
 - Text not yet in force: one bracket holding several new articles; a new article whose opening "[" matsne left out (found by its yellow highlight); an article that will be repealed in 2030.
 - The PDF reader lost or misplaced superscripts (fixed distance, page breaks, footnote-dense pages) and read lines repeated across page breaks twice.

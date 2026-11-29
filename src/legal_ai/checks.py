@@ -146,7 +146,7 @@ def nothing_lost(doc: ParsedDoc) -> Check:
     if Counter(letters_digits(doc.body_text).replace("^", "")) != Counter(letters_digits(filed).replace("^", "")):
         problems.append("document body and the filed lines contain different characters")
     for a in doc.articles:
-        parts = a.paragraphs + a.removed_parts + a.amendment_refs + a.other_lines
+        parts = a.paragraphs + a.removed_parts + a.amendment_refs + a.court_notes + a.other_lines
         parts += [t for p in a.pending for t in p.text] + [p.raw_date for p in a.pending if p.closes_bracket]
         if a.status != "pending":
             parts.append(a.span_lines[0])  # the heading
@@ -167,6 +167,9 @@ def status_markers(doc: ParsedDoc) -> Check:
     for a, p in pend:
         if p.effective_from is None:
             problems.append(f"Art. {article_display(a.key)}: pending text without a readable date")
+    for a in arts:  # a repealed article has only its heading; any text means something was misfiled
+        if a.status == "repealed" and a.paragraphs:
+            problems.append(f"Art. {article_display(a.key)}: repealed but has text: {a.paragraphs[0][:90]}")
     counts = Counter(a.status for a in arts)
     details = [f"repealed: {', '.join(article_display(a.key) for a in arts if a.status == 'repealed')}"]
     details += [f"pending: Art. {article_display(a.key)} from {p.effective_from}" for a, p in pend]
@@ -177,13 +180,19 @@ def status_markers(doc: ParsedDoc) -> Check:
 
 
 def footnotes_separated(doc: ParsedDoc) -> Check:
-    left = [f"Art. {article_display(a.key)}: footnote left in text: {p[:90]}"
-            for a in doc.articles for p in a.paragraphs if FOOTNOTE_LIKE.match(p)]
+    # Footnote-like lines anywhere but the footnote list: text, future text, removed parts, headings.
+    left = []
+    for a in doc.articles:
+        places = [("text", p) for p in a.paragraphs] + [("future text", t) for x in a.pending for t in x.text] \
+            + [("removed part", r) for r in a.removed_parts] + [("heading", h) for h in a.hierarchy]
+        left += [f"Art. {article_display(a.key)}: footnote left in {where}: {s[:90]}"
+                 for where, s in places if FOOTNOTE_LIKE.search(s)]
     left += [f"Art. {article_display(a.key)}: removed item left in text: {p[:90]}"
              for a in doc.articles for p in a.paragraphs if REMOVED_LIKE.match(p)]
     return Check(6, "Footnotes and removed items separated", not left,
                  f"{sum(len(a.amendment_refs) for a in doc.articles)} footnotes and "
-                 f"{sum(len(a.removed_parts) for a in doc.articles)} removed items moved out of the article text", left)
+                 f"{sum(len(a.removed_parts) for a in doc.articles)} removed items moved out of the article text; "
+                 f"{sum(len(a.court_notes) for a in doc.articles)} Constitutional Court notes kept apart", left)
 
 
 def clean_characters(doc: ParsedDoc, known_typos: list[dict] | None = None) -> Check:

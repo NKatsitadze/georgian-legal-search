@@ -28,12 +28,12 @@ A non-commercial open project.
 |---|---|---|---|---|---|---|---|---|---|
 | labor-code | საქართველოს შრომის კოდექსი | 1155567 | 29 | 16/09/2026 | 93 | 88 | 5 | 0 | 111 |
 | tax-code | საქართველოს საგადასახადო კოდექსი | 1043717 | 248 | 28/10/2026 | 368 | 305 | 63 | 0 | 637 |
-| civil-code | საქართველოს სამოქალაქო კოდექსი | 31702 | 140 | 25/06/2026 | 1,598 | 1,410 | 188 | 0 | 1,464 |
-| admin-offences-code | საქართველოს ადმინისტრაციულ სამართალდარღვევათა კოდექსი | 28216 | 642 | 13/10/2026 | 850 | 653 | 181 | 16 | 1,049 |
+| civil-code | საქართველოს სამოქალაქო კოდექსი | 31702 | 140 | 25/06/2026 | 1,598 | 1,413 | 185 | 0 | 1,467 |
+| admin-offences-code | საქართველოს ადმინისტრაციულ სამართალდარღვევათა კოდექსი | 28216 | 642 | 13/10/2026 | 850 | 653 | 181 | 16 | 1,020 |
 | consumer-rights | მომხმარებლის უფლებების დაცვის შესახებ | 5420598 | 3 | 15/12/2023 | 39 | 39 | 0 | 0 | 64 |
 | personal-data | პერსონალურ მონაცემთა დაცვის შესახებ | 5827307 | 9 | 10/06/2026 | 90 | 82 | 8 | 0 | 134 |
 | entrepreneurs | მეწარმეთა შესახებ | 5230186 | 13 | 26/11/2025 | 256 | 256 | 0 | 0 | 323 |
-| **total** | | | | | **3,294** | **2,833** | **445** | **16** | **3,782** |
+| **total** | | | | | **3,294** | **2,836** | **442** | **16** | **3,756** |
 
 - **Version** is matsne's number for the consolidated version (0 = oldest). Each law is the newest
   consolidated version available when downloaded (2026-11-24).
@@ -79,7 +79,8 @@ data/processed/<law_id>/v<version>/
 | `text` | the text in force, one numbered part or item per line; footnotes and removed parts are kept out |
 | `pending` | future text: `[{text, effective_from (YYYY-MM-DD), replaces_article}]`. `replaces_article: true` means the whole article will be replaced |
 | `removed_parts` | lines like "3. (ამოღებულია - 11.12.2015, №4625)." for parts that were removed |
-| `amendment_refs` | matsne's footnotes naming the laws that amended this article |
+| `amendment_refs` | matsne's footnotes naming the laws that amended this article (all formats, from Soviet-era decrees to today's) |
+| `court_notes` | Constitutional Court notes matsne adds to the text in brackets (e.g. a part declared unconstitutional); not law text, but important when reading the article |
 | `annotations` | matsne's "#" links to related material (e.g. EU case law): `[{label, url}]` |
 | `publication_index`, `publication_date`, `first_seen_publication`, `last_seen_publication` | which version the text comes from, and the range of versions in our history where it appears (one version so far) |
 | `text_sha256`, `source_url` | fingerprint of `text`; link to this version on matsne |

@@ -191,6 +191,12 @@ def render(rows: list[dict]) -> str:
         "Administrative Offences 4, Civil 1), in whitespace only; letters, numbers, structure and status, "
         "which the verdicts were about, are unchanged.",
         "",
+        "**What the eye check missed:** old-format footnote lines at the end of Administrative Offences articles "
+        "(see below). Reviewers approved sampled articles that ended with such a line, including a repealed article "
+        "(Art. 3) whose only text was a 1992 citation: a citation at the end of an article is easy to read as part "
+        "of it. They were found later, by the agents drafting test questions, and are fixed. Lesson: the sample "
+        "review checks what it is asked to check; footnote and status rules need automatic checks.",
+        "",
         "## Errors in the official text",
         "",
         "Kept exactly as published, not corrected (listed in `quality/source-typos.json`):",
@@ -222,6 +228,16 @@ def render(rows: list[dict]) -> str:
         "\"G allus\" and \"ხე ლშეკრულების\", around hyphens, line breaks inside table rows). Every change was "
         "verified to be whitespace only. Check 7 now fails on any space next to punctuation that is not "
         "matsne's own.",
+        "- Found while drafting test questions (2026-11-25; the drafting agents flagged odd lines in the articles "
+        "they read; all fixed, all laws rebuilt and re-embedded): (a) 678 footnote lines in older formats (Soviet-era "
+        "Presidium decrees, the 1992 State Council decree, 1991–1995 laws in the Parliament gazette) were left in the "
+        "Administrative Offences text, in 327 articles; 87 of them were repealed articles whose text should be empty; "
+        "(b) footnotes inside future text, and 27 footnotes filed as chapter headings (Personal Data, Entrepreneurs); "
+        "(c) a Constitutional Court note inside Civil Code Art. 185, now kept in `court_notes`; (d) **three Civil Code "
+        "articles in force were marked repealed** (289⁵, 918, 1402), because their titles contain the word "
+        "\"ძალადაკარგულად\" (declaring something invalid), so they had no search chunks. New checks: footnote-like "
+        "lines anywhere outside the footnote list fail check 6, and a repealed article with text fails check 5 (which "
+        "is how (d) was found).",
         "- Footnotes in a dozen formats, and removed items in many shapes, were left in the article text "
         "(166 removed items in the Tax Code at first). Wider patterns, plus a check that fails if anything "
         "footnote-like or removal-like remains.",

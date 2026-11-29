@@ -18,8 +18,8 @@ from collections import Counter
 
 from .spacing import MARK, PdfSpacing, resolve
 from .textnorm import (
-    ARTICLE_HEAD, CLOSING_START, FOOTNOTE_LIKE, compact_numbers, is_footnote, HIERARCHY_HEAD, HIERARCHY_LEVELS, PENDING_END,
-    REMOVED_PART, REPEALED_WORDS, article_display, article_key, clean, parse_georgian_date,
+    ARTICLE_HEAD, CLOSING_START, COURT_NOTE, FOOTNOTE_LIKE, compact_numbers, is_footnote, HIERARCHY_HEAD, HIERARCHY_LEVELS, PENDING_END,
+    REMOVED_PART, REPEALED_TITLE, REPEALED_WORDS, article_display, article_key, clean, parse_georgian_date,
 )
 
 BARE_LEVEL = re.compile(r"^(?:წიგნი|ნაწილი|კარი|თავი|ქვეთავი|განყოფილება)\s+[^\s.]+\.?$")
@@ -45,6 +45,7 @@ class Article:
     paragraphs: list[str] = field(default_factory=list)
     removed_parts: list[str] = field(default_factory=list)
     amendment_refs: list[str] = field(default_factory=list)
+    court_notes: list[str] = field(default_factory=list)  # Constitutional Court notes (not law text)
     pending: list[Pending] = field(default_factory=list)
     span_lines: list[str] = field(default_factory=list)  # everything from this heading to the next one
     sources: list[str] = field(default_factory=list)  # paths of its blocks in matsne's page (for the review page)
@@ -374,7 +375,10 @@ def parse_old_style(raw_html: str, matsne_id: int, spacing: PdfSpacing | None = 
         looks_like_heading = len(text) < 300 and bool(ARTICLE_HEAD.match(text) or HIERARCHY_HEAD.match(text))
         # Inside an open bracket only an article heading counts: one bracket can hold several new articles
         # ("[მუხლი 103³ … მუხლი 103⁴ … (ამოქმედდეს …)]", Admin Offences Code).
-        if (anchored or looks_like_heading) and not in_closing and (pending is None or ARTICLE_HEAD.match(text)):
+        # A footnote is never a heading, even inside a heading table (structured laws put the amendment
+        # footnote of a chapter title there: Personal Data, Entrepreneurs).
+        if (anchored or looks_like_heading) and not in_closing and (pending is None or ARTICLE_HEAD.match(text)) \
+                and not is_footnote(text):
             if not anchored:
                 unanchored_headings.append(text[:80])
             m = ARTICLE_HEAD.match(text)
@@ -409,7 +413,7 @@ def parse_old_style(raw_html: str, matsne_id: int, spacing: PdfSpacing | None = 
                 if key in by_key:
                     anomalies.append(f"duplicate article heading {key}: {text[:80]}")
                 current = Article(key, title, hier)
-                if REPEALED_WORDS.search(title) and len(title) < 80:
+                if REPEALED_TITLE.match(title):
                     current.status = "repealed"
                 articles.append(current)
                 by_key[key] = current
@@ -486,9 +490,12 @@ def parse_old_style(raw_html: str, matsne_id: int, spacing: PdfSpacing | None = 
                     pending = Pending(text=[])
                     pending_target = target
             if pending is not None:
-                pending.text.append(line.lstrip("[ ") if not pending.text else line)
                 (pending_target.span_lines if pending_target else preamble_span).append(line)
                 own(pending_target, block)
+                if pending.text and pending_target and is_footnote(line) and not PENDING_END.search(line):
+                    pending_target.amendment_refs.append(compact_numbers(line))  # footnote inside future text
+                    continue
+                pending.text.append(line.lstrip("[ ") if not pending.text else line)
                 pending = _maybe_close(pending, line, pending_target, anomalies, open_group)
                 continue
             if yellow and not is_footnote(line):  # a highlighted footnote is still just a footnote
@@ -515,9 +522,14 @@ def parse_old_style(raw_html: str, matsne_id: int, spacing: PdfSpacing | None = 
             elif REMOVED_PART.match(line):
                 current.removed_parts.append(line)
             else:
-                if FOOTNOTE_LIKE.match(line):
+                if FOOTNOTE_LIKE.search(line):
                     anomalies.append(f"footnote-like line kept as text in {current.key}: {line[:100]}")
-                current.paragraphs.append(line)
+                note = COURT_NOTE.search(line)
+                if note:
+                    current.court_notes.append(note.group(1).strip())
+                    line = line[:note.start()].rstrip()
+                if line:
+                    current.paragraphs.append(line)
 
     if pending is not None:
         anomalies.append(f"pending block never closed in {pending_target.key if pending_target else None}")

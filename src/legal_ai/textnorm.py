@@ -40,6 +40,9 @@ def letters_digits(s: str) -> str:
 # (or a "(" right after the number: "[მუხლი 159^9 (ამოღებულია) (ამოქმედდეს 2030 …)]")
 ARTICLE_HEAD = re.compile(r"^\[?\s*მუხლი\s*(\d+)(?:\s*\^\s*(\d+))?\s*(?:\.\s*|(?=\()|$)(.*)$", re.S)
 REPEALED_WORDS = re.compile(r"ამოღებულია|ძალადაკარგულია|ძალადაკარგულად")
+# A repealed article's title IS the marker: "(ამოღებულია)", "( ამოღებულია )", "(ძალადაკარგულია - …)". A real title
+# can contain the word: "ანდერძის ძალადაკარგულად გამოცხადების საფუძვლები" (Civil Code 1402, in force).
+REPEALED_TITLE = re.compile(r"^\(?\s*(?:ამოღებულია|ძალადაკარგულია)\b")
 
 
 def article_key(base: str | int, sup: str | int | None) -> tuple[int, int]:
@@ -93,13 +96,40 @@ FOOTNOTE_1991 = re.compile(
 )
 
 
+# Older footnotes (Admin Offences Code): the issuer is a Soviet-era or early-1990s body and the source is a
+# printed gazette, e.g.
+#   "საქართველოს სსრ უმაღლესი საბჭოს პრეზიდიუმის 1985 წლის 16 ოქტომბრის ბრძანებულება №408 – საქართველოს სსრ
+#    უმაღლესი საბჭოს უწყებები, №10-ის დანართი, ოქტომბერი, 1985 წ., მუხ.370"
+#   "საქართველოს რესპუბლიკის სახელმწიფო საბჭოს 1992 წლის 3 აგვისტოს დეკრეტი – … კრებული, ტ.I, 1992 წ., მუხ.128"
+#   "საქართველოს რესპუბლიკის 1994 წლის 17 მარტის კანონი №436 – საქართველოს პარლამენტის უწყებები, №16, …"
+#   "საქართველოს საკონსტიტუციო სასამართლოს პლენუმის 2016 წლის 22 დეკემბრის განჩინება №1/16/770 – ვებგვერდი, …"
+_ISSUER = (r"საქართველოს\s*(?:სსრ\s*|რესპუბლიკის\s*)?"
+           r"(?:(?:უმაღლესი|უზენაესი)\s*საბჭოს\s*(?:პრეზიდიუმის\s*)?|სახელმწიფო\s*საბჭოს\s*|"
+           r"საკონსტიტუციო\s*სასამართლოს\s*(?:პლენუმის\s*)?)?")
+_ACT = r"(?:ორგანული\s*)?(?:კანონი|ბრძანებულება|დეკრეტი|დადგენილება|გადაწყვეტილება|განჩინება)"
+_SOURCE = r"(?:უწყებ|კრებულ|ვებგვერდი|სსმ|მაცნე|გაზეთ|ბიულეტენ)"
+# (it must end the way citations end, with a year, a date or an article/page number, so a removed part that
+# quotes a decision inside brackets, "4. (ძალადაკარგულია - … ვებგვერდი, 09.01.2018წ.)", is not taken for one)
+FOOTNOTE_OLD = re.compile(rf"^{_ISSUER}\d{{4}}\s*წლის\s*\d{{1,2}}\s*\S+\s*{_ACT}\s*(?:№\s*\S+\s*)?[–-]\s*.{{0,120}}?{_SOURCE}"
+                          rf".{{0,160}}?(?:\d{{4}}\s*(?:წწ?\s*\.?)?|(?:მუხ|გვ)\s*\.?\s*[\d\-–]+)\s*[.;]?$")
+# The same without a source, as matsne prints it in a few places ("საქართველოს რესპუბლიკის 1994 წლის 14 ივნისის
+# კანონი №519", Admin Offences 157, 209, 295): the whole line is only issuer, date, act and number.
+FOOTNOTE_BARE = re.compile(rf"^{_ISSUER}\d{{4}}\s*წლის\s*\d{{1,2}}\s*\S+\s*{_ACT}\s*№\s*[\d/\-–]+\s*\.?$")
+# A correction note: "შეცდომის გასწორება - სსმ I, №5, 21.03.2002 წ., გვ.11" (Civil Code 597)
+ERRATUM = re.compile(rf"^შეცდომის\s+გასწორება\s*[–-]\s*.{{0,40}}{_SOURCE}.{{0,80}}$")
+
+
 def is_footnote(line: str) -> bool:
     line = compact_numbers(line)
-    return bool(FOOTNOTE.match(line) or FOOTNOTE_1991.match(line))
+    return bool(FOOTNOTE.match(line) or FOOTNOTE_1991.match(line) or FOOTNOTE_OLD.match(line)
+                or FOOTNOTE_BARE.match(line) or ERRATUM.match(line))
 
 
-# Anything that *starts* like a footnote; used by the check that no footnote is left unrecognized.
-FOOTNOTE_LIKE = re.compile(r"^საქართველოს\s+(?:საკონსტიტუციო\s+სასამართლოს\s+)?\d{4}\s*წლის\s")
+# Anything that *starts* like a footnote, or cites a publication with a year; used by the check that no
+# footnote is left unrecognized (in the text, pending text, removed parts and headings).
+FOOTNOTE_LIKE = re.compile(
+    rf"^(?:{_ISSUER}\d{{4}}\s*წლის\s|შეცდომის\s+გასწორება)"
+    rf"|[–-]\s*{_SOURCE}\S*\s*(?:I\s*,|,|\d).{{0,60}}(?:\d{{4}}\s*წ\s*\.?|მუხ\s*\.?\s*\d+)\s*\.?$")
 
 # A removed part or item, e.g.
 #   "4. (ამოღებულია - 29.09.2020, №7177) ."   "4^1. (ამოღებულია)"   "ბ) (ამოღებულია - 06.03.2024, №4056);"
@@ -126,3 +156,9 @@ def parse_georgian_date(year: str, day: str, month_word: str) -> date | None:
         if month_word.startswith(prefix):
             return date(int(year), month, int(day))
     return None
+
+
+# A Constitutional Court note matsne appends in brackets to the article text (shown in purple on the site),
+# e.g. Civil Code 185: "… (არაკონსტიტუციურად იქნა ცნობილი 185-ე მუხლის ის ნორმატიული შინაარსი, … ) -".
+# It is not law text: it is kept in `court_notes`.
+COURT_NOTE = re.compile(r"\s*\(((?:არაკონსტიტუციურად|საკონსტიტუციო\s+სასამართლოს)[^()]*(?:\([^()]*\)[^()]*)*)\)\s*[-–]?\s*$")

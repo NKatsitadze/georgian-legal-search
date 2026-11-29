@@ -156,6 +156,21 @@ lost force 01/03/2024), entrepreneurs 1994 law (28408).
 - Check 7 now also covers pending text and removed parts, and fails on a space before closing or after
   opening punctuation. matsne's own odd spacing (in the PDF too) is listed in `quality/source-typos.json`.
 
+## Learned while drafting test questions (Phase 2, 2026-11-25)
+The agents drafting questions read hundreds of articles closely and flagged odd lines. All were parser gaps:
+- **Older footnote formats** (Admin Offences, 678 lines in 327 articles): the issuer is "საქართველოს სსრ
+  უმაღლესი საბჭოს პრეზიდიუმის", "საქართველოს რესპუბლიკის სახელმწიფო საბჭოს", "საქართველოს რესპუბლიკის" (1991–95
+  laws) or "საქართველოს საკონსტიტუციო სასამართლოს პლენუმის", and the source a printed gazette ("…უწყებები, №16,
+  მარტი, 1994 წ., მუხ.308"). A few are cut short by matsne itself ("…1994 წლის 14 ივნისის კანონი №519", no
+  source). Also an erratum note: "შეცდომის გასწორება - სსმ I, №5, 21.03.2002 წ., გვ.11" (Civil 597).
+- **Footnotes inside bracketed future text** and **inside heading tables** of the structured laws (the footnote of
+  a chapter title sits in the `_Title` table).
+- **Constitutional Court notes** in brackets at the end of the text: "(არაკონსტიტუციურად იქნა ცნობილი … ) -"
+  (Civil 185). Kept in `court_notes`.
+- **Repealed titles are the marker itself** ("(ამოღებულია)", "(ძალადაკარგულია)"). A real title can contain
+  "ძალადაკარგულად" ("ანდერძის ძალადაკარგულად გამოცხადების საფუძვლები", Civil 1402): matching the word anywhere
+  wrongly repealed 3 Civil Code articles.
+
 ## Still to look at (when the parser meets them)
 - Tables (Tax Code has 406 table rows).
 - Repealed articles (ძალადაკარგულია) and removed parts (ამოღებულია): exact wording and layout.
