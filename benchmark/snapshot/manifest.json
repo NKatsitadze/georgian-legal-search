@@ -1,0 +1,86 @@
+{
+ "created": "2026-11-29",
+ "laws": [
+  {
+   "law_id": "labor-code",
+   "title": "საქართველოს შრომის კოდექსი",
+   "matsne_id": 1155567,
+   "version": 29,
+   "consolidated": "16/09/2026",
+   "raw_html_sha256": "18d6373a46a16f9033ee14618817a31003920f9813a02845a230df06cedba504",
+   "raw_pdf_sha256": "5c011875ca43124fab3806a24c7d1867f90cfadad85033dca645bd9d154d72be",
+   "articles_sha256": "0697a816e14a963d8fef8f6ee3c7d75330f1ad0d4aed9ec0811c88974fa71a18",
+   "chunks_sha256": "c8a8c6214817189b7ae67ac314b7de4a53427468bbe2bb06c5fd724ca7e0aa95"
+  },
+  {
+   "law_id": "tax-code",
+   "title": "საქართველოს საგადასახადო კოდექსი",
+   "matsne_id": 1043717,
+   "version": 248,
+   "consolidated": "28/10/2026",
+   "raw_html_sha256": "3a04bcf9bb028a291c40e47549c6fe3fad6ea3e9ebf441aee053bb027e05c528",
+   "raw_pdf_sha256": "34616c5df91ac8154081b1c4ec3984405a62cca50d38fe8f462727074f2dea9a",
+   "articles_sha256": "e3036d4c3079ec54da5430f0e2c0414119e4201dbcbefab796f9abe3ae217590",
+   "chunks_sha256": "31a8b4c94f32ac896861718836ef7570250de4cb3fb143b079ddc63a93b3fe89"
+  },
+  {
+   "law_id": "civil-code",
+   "title": "საქართველოს სამოქალაქო კოდექსი",
+   "matsne_id": 31702,
+   "version": 140,
+   "consolidated": "25/06/2026",
+   "raw_html_sha256": "34f8c03db72209c8b261c06e8ae7424cd00dd27167b65f0179a5f94fb8f1f904",
+   "raw_pdf_sha256": "d9fa2d36a85eecc0cb06b0f1a09fa8d30d91ee166e00080d222d13b2220fb9be",
+   "articles_sha256": "020d2d92e78fdc7321e4e1857e91829e47265f70ca11442a95453579d41714bd",
+   "chunks_sha256": "472e32c83e86095be30d531a06987f4769c741dc7af0b155c51e41f7e66f045a"
+  },
+  {
+   "law_id": "admin-offences-code",
+   "title": "საქართველოს ადმინისტრაციულ სამართალდარღვევათა კოდექსი",
+   "matsne_id": 28216,
+   "version": 642,
+   "consolidated": "13/10/2026",
+   "raw_html_sha256": "70434a8dadfd58ff1b02f0a01bb41b522948468644373a6443db95d5ea1750c7",
+   "raw_pdf_sha256": "9d6411d99a0c1e712e98ec7f6ed8351aa3754a3430e9f25987512877b25138a6",
+   "articles_sha256": "849eb6ed2abf01e91b0f7bd9b2ac6236f956c271cd36df46d70291d7f5789dbb",
+   "chunks_sha256": "95130bebfa767b981cc93c90abc1f2c6e553a69dc957bb66f908a2392a87fb16"
+  },
+  {
+   "law_id": "consumer-rights",
+   "title": "მომხმარებლის უფლებების დაცვის შესახებ",
+   "matsne_id": 5420598,
+   "version": 3,
+   "consolidated": "15/12/2023",
+   "raw_html_sha256": "0815edcf62661c7729424f288604c436c2e855070c91849891784fb48a7073a0",
+   "raw_pdf_sha256": "f9827fe30a98c739112d3a4202a87b03ecbe65f817febc8f694c8b4ec151264c",
+   "articles_sha256": "b88eb35576ecbc1ca5de4f249713d31330080d9da08fd316f0a0e083886ee639",
+   "chunks_sha256": "8da58bd6cc937d598479bea1d788469148619bff5093c9e99fd93395e655670d"
+  },
+  {
+   "law_id": "personal-data",
+   "title": "პერსონალურ მონაცემთა დაცვის შესახებ",
+   "matsne_id": 5827307,
+   "version": 9,
+   "consolidated": "10/06/2026",
+   "raw_html_sha256": "8f433a2317240e2f8dc3f9502b7ff310144d98853adaf13cec364c3807f108b6",
+   "raw_pdf_sha256": "6dbfdc34ca990102e35dfb5fc6f87795be1757ceb63f2b6b7b74e4081c857eb2",
+   "articles_sha256": "094ef7960277d4a130b3fae1a239d85e40c05b7415d9dd541b6bb9d80c481ef4",
+   "chunks_sha256": "7897e42a16a5ccc3656ea0d3db6e2d61ac93291d71ad913b044c14b904cd4155"
+  },
+  {
+   "law_id": "entrepreneurs",
+   "title": "მეწარმეთა შესახებ",
+   "matsne_id": 5230186,
+   "version": 13,
+   "consolidated": "26/11/2025",
+   "raw_html_sha256": "9fa8dcdeaae1b6e135a1d288d216d83d365c2bf41011e549917e900b2246ee27",
+   "raw_pdf_sha256": "8c6ae2ab9ea6f014ffb5fb06aa0826f3c4a799a32d3f7dfbbc8c805c0928141d",
+   "articles_sha256": "3aa5737d01331f7092b9467e6035ac79e9daf3c7a6998b3dc78a59c7f9c372e3",
+   "chunks_sha256": "29567cf288cb4fa162f3afeafd30f1ec89ed2ee7834ffd60616b2aa73884e18e"
+  }
+ ],
+ "chunks": 3756,
+ "articles": 3294,
+ "chunks_sha256": "b4eaf13b4b61b97808301d79343a0d149cf0604ac6a71e4c0733d582ca6eba0b",
+ "note": "Benchmark corpus. Test-question labels (testset/questions.jsonl) refer to these article IDs."
+}

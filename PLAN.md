@@ -360,6 +360,27 @@ statement that **matsne.gov.ge is the authoritative source**, and the copyright 
   - Keyword search in Atlas needs a custom analyzer (no Georgian one). If it does poorly, an in-app BM25
     over our ~10k chunks is a fallback.
 - ~~Latin-script questions~~: out of scope for v1 (decision 2026-11-29); no test subset.
+- **Progress (2026-11-29), dev split (85 answerable questions); full table in `experiments/RESULTS.md`:**
+  - Corpus frozen in `benchmark/snapshot/` (3,756 chunks, manifest with versions and hashes). Harness:
+    `src/legal_ai/retrieval.py` + `src/legal_ai/evalret.py` (per-article scoring, bootstrap CIs, paired tests).
+  - nDCG@10: georgian-e5-small 0.52; with prefixes 0.51 (no gain, as on its original benchmark); without the
+    chunk header 0.44 (the header matters). bge-m3 0.66 (clearly better, +0.14, CI +0.07…+0.22).
+  - BM25: plain words 0.34; ending-stripping 0.39 (0.41 with final-vowel fix); first 5 letters 0.45; first 6
+    letters 0.46 (best). Hybrid with e5 0.57 (+0.06, not significant); with bge-m3 0.62 (−0.04, n.s.).
+  - Reranker (bge-reranker-v2-m3, Apache-2.0, top 30): e5 0.69, e5+BM25 0.72 (hit@5 0.86), bge-m3 0.72
+    (hit@5 0.89), bge-m3+BM25 0.73. **After reranking, e5 and bge-m3 are not distinguishable** (e5+BM25 vs
+    bge-m3: +0.004, CI −0.04…+0.05). The reranker is the big gain (+0.20 over e5 alone, significant).
+  - Licenses: bge-m3 MIT, bge-reranker-v2-m3 Apache-2.0.
+  - **Claude as reranker** (`src/legal_ai/llmrerank.py`, prompt `prompts/rerank.md`; measured in Claude Code with
+    Opus, no API bill; a first run leaked the answer through task file names and was discarded): on the top 25 of
+    e5+BM25, nDCG@10 **0.84**, hit@5 **0.91**, vs 0.72 / 0.86 for bge-reranker on the same candidates (+0.12,
+    CI +0.07…+0.18). hit@5 equals the ceiling: in 77 of 85 questions a correct article was among the 25
+    candidates, and Claude found it every time. The remaining misses are first-stage misses.
+  - Seen by the reranking agents: chunks that split an article's note ("შენიშვნა:") leave the label in the previous
+    chunk (Admin Offences 151); a possible chunking improvement, not a data error.
+  - Next: measure the model the app would really use (Claude Haiku 5.5 via the API, ~$0.10 for dev; needs Nika's
+    own key), try a larger candidate list or bge-m3 as first stage to lift the 91% ceiling, then the final test run
+    and pooled labels.
 - **Deliverable:** a results table (including failures), and the test set packaged as an MTEB-style
   retrieval task.
 
