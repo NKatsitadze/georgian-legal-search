@@ -297,7 +297,8 @@ statement that **matsne.gov.ge is the authoritative source**, and the copyright 
 - **Avoid copying the article's words:** Claude first writes a short real-life situation from the article,
   then the question from the situation. An automatic check measures how many of the question's words
   appear in the gold article; the most copied questions are rewritten.
-- **Robustness subsets**, reported separately: ~30 questions in Latin-script Georgian, ~20 with typos.
+- ~~Robustness subsets (~30 Latin-script, ~20 with typos)~~ **dropped (2026-11-29, Nika):** v1 expects questions
+  in Georgian script; Latin input can be handled in the app later (detect it and ask to retype).
 - **Review:** Nika approves / fixes / rejects each one on the review page, with a reason for rejections
   (about 1 minute each, several sittings).
 - **Pooled labels:** after the first Phase 3 runs, Nika also judges the top 5 results of every system
@@ -332,9 +333,8 @@ statement that **matsne.gov.ge is the authoritative source**, and the copyright 
   **Reviewed (2026-11-25 to 29):** Nika reviewed all 300: 270 approved, 28 fixed (all Georgian grammar in the
   question: case endings, verb forms; ~1 in 10 drafts), 2 rejected (unnatural Georgian). Verified set:
   `testset/questions.jsonl`, 298 questions (159 one-article, 79 several-article, 60 not covered; every law ≥20),
-  split 107 dev / 191 test (stratified, fixed seed). Still to do in Phase 2: the robustness subsets (~30
-  Latin-script, ~20 with typos, derived from verified questions and reviewed too). Pooled labels come after the
-  first Phase 3 runs.
+  split 107 dev / 191 test (stratified, fixed seed). Robustness subsets dropped (see above). Pooled labels
+  come after the first Phase 3 runs. **Phase 2 done 2026-11-29.**
 
 ### Phase 3: Search, measured one change at a time
 - All experiments run offline in Python on the frozen snapshot (fast, free, and doesn't use up Atlas's 3
@@ -359,8 +359,7 @@ statement that **matsne.gov.ge is the authoritative source**, and the copyright 
     Price this before choosing them.
   - Keyword search in Atlas needs a custom analyzer (no Georgian one). If it does poorly, an in-app BM25
     over our ~10k chunks is a fallback.
-- **Latin-script questions:** measure them; if they fail, add a Latin → Georgian conversion step (a fixed
-  letter mapping, no LLM needed) and measure again.
+- ~~Latin-script questions~~: out of scope for v1 (decision 2026-11-29); no test subset.
 - **Deliverable:** a results table (including failures), and the test set packaged as an MTEB-style
   retrieval task.
 
@@ -464,7 +463,7 @@ A separate script runs daily on GitHub Actions:
 | Search model weak on legal text | poor retrieval | compare with bge-m3, keyword and hybrid; report honestly | 3 |
 | Georgian keyword search weak (no analyzer) | hybrid gives little | measure; ending-stripping or in-app BM25 | 3 |
 | Can't afford to run the best search setup | demo slower or costly | "can we afford it" check before choosing | 3 |
-| Latin-script questions fail | many real users get bad answers | test subset; Latin → Georgian conversion | 2, 3 |
+| Latin-script questions fail | users typing in Latin letters get bad answers | out of scope for v1 (Nika, 2026-11-29); later: detect Latin input in the app and ask to retype | 6 |
 | Update job stops silently | outdated law shown as current | dead man's switch, "last checked" date and banner | 5 |
 | Half-applied update | mixed old/new text | write new version first, switch pointer after indexing | 5 |
 | matsne changes its page layout | parser breaks | checks fail closed, alert, nothing changes | 5 |
