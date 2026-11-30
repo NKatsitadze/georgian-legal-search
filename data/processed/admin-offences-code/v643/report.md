@@ -1,24 +1,24 @@
 # Quality report: საქართველოს ადმინისტრაციულ სამართალდარღვევათა კოდექსი
 
-- Source: matsne.gov.ge document 28216, version 642 (consolidated 13/10/2026), parser 0.1.0
-- **Automatic checks: ALL PASSED**; eye check: passed
+- Source: matsne.gov.ge document 28216, version 643 (consolidated 25/11/2026), parser 0.1.0
+- **Automatic checks: ALL PASSED**; eye check: not done yet
 
 | # | check | result | summary |
 |---|---|---|---|
-| 1 | Right document | ✅ pass | საქართველოს კანონი №161, version 642 of 643 (13/10/2026) |
-| 2 | HTML and PDF copies agree | ✅ pass | 850 articles in HTML, 846 in PDF; 0 with different text (PDF: 303 pages, 17 page-break repeats removed) |
-| 3 | No gaps in numbering | ✅ pass | articles 1–314, 536 inserted (superscript) |
-| 4 | Nothing lost | ✅ pass | 1,281,860 characters in the body; every line filed in one field; 0 anomalies |
-| 5 | Status markers | ✅ pass | 653 in force, 181 repealed, 16 not yet in force; 117 removed parts; 38 pending blocks |
-| 6 | Footnotes and removed items separated | ✅ pass | 3826 footnotes and 117 removed items moved out of the article text; 0 Constitutional Court notes kept apart |
+| 1 | Right document | ✅ pass | საქართველოს კანონი №161, version 643 of 644 (25/11/2026) |
+| 2 | HTML and PDF copies agree | ✅ pass | 853 articles in HTML, 846 in PDF; 0 with different text (PDF: 305 pages, 18 page-break repeats removed) |
+| 3 | No gaps in numbering | ✅ pass | articles 1–314, 539 inserted (superscript) |
+| 4 | Nothing lost | ✅ pass | 1,287,873 characters in the body; every line filed in one field; 0 anomalies |
+| 5 | Status markers | ✅ pass | 653 in force, 181 repealed, 19 not yet in force; 117 removed parts; 49 pending blocks |
+| 6 | Footnotes and removed items separated | ✅ pass | 3835 footnotes and 117 removed items moved out of the article text; 0 Constitutional Court notes kept apart |
 | 7 | Clean characters | ✅ pass | NFC, no control/zero-width characters, no mixed-script words, no stray brackets, only expected punctuation, no spaces next to punctuation (text, titles, pending text, removed parts); 7 known source typos |
-| 8 | Chunks fit the search model | ✅ pass | 1020 chunks; tokens median 316, max 508 (limit 512); 158 articles split into several chunks |
-| 9 | Changes since the previous version explained | ✅ pass | first version: nothing to compare |
-| 10 | Checked by eye (manual) | ✅ pass | 10 sample articles listed in quality/eye-check/admin-offences-code-v642.md; done |
+| 8 | Chunks fit the search model | ✅ pass | 1031 chunks; tokens median 315, max 508 (limit 512); 160 articles split into several chunks |
+| 9 | Changes since the previous version explained | ✅ pass | 3 added, 2 changed, 0 removed |
+| 10 | Checked by eye (manual) | ⏳ waiting | 10 sample articles listed in quality/eye-check/admin-offences-code-v643.md; waiting for a person to check |
 
 ## 2. HTML and PDF copies agree
 
-- same letters and digits, superscript placement differs in the PDF (allowed, added to the eye check): ['125', '125⁴', '239', '242', '261']
+- same letters and digits, superscript placement differs in the PDF (allowed, added to the eye check): ['125', '125⁴', '208', '220', '239', '242', '261']
 
 ## 5. Status markers
 
@@ -52,13 +52,24 @@
 - pending: Art. 165²¹ from 2030-01-01
 - pending: Art. 165²² from 2030-01-01
 - pending: Art. 165²³ from 2032-01-01
+- pending: Art. 179¹⁰ from 2027-06-01
+- pending: Art. 179¹¹ from 2027-06-01
+- pending: Art. 179¹² from 2027-06-01
 - pending: Art. 208 from 2028-04-01
 - pending: Art. 208 from 2030-01-01
+- pending: Art. 223 from 2027-06-01
+- pending: Art. 229⁴ from 2027-06-01
 - pending: Art. 239 from 2028-04-01
 - pending: Art. 239 from 2027-01-01
 - pending: Art. 239 from 2027-01-02
 - pending: Art. 239 from 2030-01-01
+- pending: Art. 239 from 2027-06-01
 - pending: Art. 239 from 2028-04-01
+- pending: Art. 242 from 2027-06-01
+- pending: Art. 242 from 2027-06-01
+- pending: Art. 242 from 2027-06-01
+- pending: Art. 242 from 2027-06-01
+- pending: Art. 242 from 2027-06-01
 - pending: Art. 261 from 2030-01-01
 - pending: Art. 262 from 2030-01-01
 
@@ -72,13 +83,18 @@
 - Art. 239: known source spacing kept as published: «13² .»
 - Art. 239: known source spacing kept as published: «პირები .»
 
+## 9. Changes since the previous version explained
+
+- added: ['admin-offences-code:179.10', 'admin-offences-code:179.11', 'admin-offences-code:179.12']
+- changed: ['admin-offences-code:105.2', 'admin-offences-code:179.5']
+
 ## Doubtful spaces (decided with the PDF)
 
-- dropped at edge: 9400
-- already spaced: 1153
-- removed (no space in PDF): 526
-- removed (next to punctuation): 211
-- kept (PDF can't tell): 13
+- dropped at edge: 9453
+- already spaced: 1201
+- removed (no space in PDF): 577
+- removed (next to punctuation): 227
+- kept (PDF can't tell): 15
 - kept (space in PDF): 1
 
 ## Notes

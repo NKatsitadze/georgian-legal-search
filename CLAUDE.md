@@ -6,7 +6,10 @@ and the plan was reviewed (2026-11-24). Phase 1 (the dataset) is done
 [quality/REPORT.md](quality/REPORT.md) and [docs/matsne-structure.md](docs/matsne-structure.md). Phase 2: 298 verified test questions in `testset/questions.jsonl` (107 dev / 191 test); Phase 2 is done
 (Latin-script/typo subsets dropped: v1 expects Georgian script). Phase 3 (search) is done (2026-11-30): see
 `experiments/RESULTS-pooled.md`. v1 is option A: a free static search site (e5 + BM25 in the browser), no LLM;
-the assistant (Phase 4) is deferred. Build a law with
+the assistant (Phase 4) is deferred. Site: https://georgian-legal-ai-web.vercel.app (Vercel, root `web`), with a
+Claude Haiku query rewrite (`web/api/rewrite.js`). Daily updates: `.github/workflows/daily-update.yml` runs
+`legal_ai.update` (new versions go live when checks 1–9 pass; an issue asks Nika for the eye check).
+After any parser change, rebuild all laws and diff `data/processed` against git before committing. Build a law with
 `uv run python -m legal_ai.build <law_id>`; embed with `uv run python -m legal_ai.embed <law_id>`.
 All matsne requests go through `src/legal_ai/matsne.py`; raw files are archived in `data/raw/`.
 

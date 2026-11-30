@@ -357,8 +357,8 @@ def parse_old_style(raw_html: str, matsne_id: int, spacing: PdfSpacing | None = 
                 article.sources.append(src)
 
     for block in _blocks(container):
-        lines = _block_lines(block, fix)
-        if not lines:
+        all_lines = _block_lines(block, fix)
+        if not all_lines:
             continue
         yellow = _has_yellow(block)
         notes = [{"label": clean(a.get("data-annotation") or ""), "url": a.get("href") or a.get("data-url") or ""}
@@ -368,168 +368,171 @@ def parse_old_style(raw_html: str, matsne_id: int, spacing: PdfSpacing | None = 
         elif notes:
             anomalies.append(f"annotation link outside any article: {notes[0]['url']}")
 
-        text = clean(" ".join(lines))
-        anchored = _is_heading(block)
-        # Some headings have no heading link (Labor Code Art. 75 and 76), so a short block that reads
-        # exactly like an article or chapter heading counts as one too.
-        looks_like_heading = len(text) < 300 and bool(ARTICLE_HEAD.match(text) or HIERARCHY_HEAD.match(text))
-        # Inside an open bracket only an article heading counts: one bracket can hold several new articles
-        # ("[მუხლი 103³ … მუხლი 103⁴ … (ამოქმედდეს …)]", Admin Offences Code).
-        # A footnote is never a heading, even inside a heading table (structured laws put the amendment
-        # footnote of a chapter title there: Personal Data, Entrepreneurs).
-        if (anchored or looks_like_heading) and not in_closing and (pending is None or ARTICLE_HEAD.match(text)) \
-                and not is_footnote(text):
-            if not anchored:
-                unanchored_headings.append(text[:80])
-            m = ARTICLE_HEAD.match(text)
-            if m:
-                seen_structure = True
-                awaiting_title = False
-                key = article_key(m.group(1), m.group(2))
-                title = (m.group(3) or "").strip()
-                hier = [h for _, h in hierarchy]
-                # Article restated / added in brackets: not in force yet. matsne sometimes leaves out the
-                # opening "[" (Admin Offences Art. 165²²: highlighted, ends "(ამოქმედდეს 2030 …)]"), so a fully
-                # highlighted heading opens a pending block too; if no closing date follows, it's an anomaly.
-                inside_open_bracket = pending is not None
-                if not text.startswith("[") and not inside_open_bracket and yellow and _all_yellow(block):
-                    missing_open_bracket.append(text[:80])
-                if text.startswith("[") or inside_open_bracket or (yellow and _all_yellow(block)):
-                    if inside_open_bracket:  # the previous article in this bracket gets its date at the close
-                        open_group.append((pending, pending_target))
-                    pending = Pending(text=[text.lstrip("[ ")], replaces_article=key in by_key)
+        # A heading link can share its paragraph with the article's text, separated by line breaks (Admin
+        # Offences Art. 179¹⁰–179¹², version 643): the heading and the text are then handled as two parts.
+        for part, lines in enumerate(_split_heading(block, all_lines, fix)):
+            text = clean(" ".join(lines))
+            anchored = _is_heading(block) and part == 0  # the text after a heading link is never a heading
+            # Some headings have no heading link (Labor Code Art. 75 and 76), so a short block that reads
+            # exactly like an article or chapter heading counts as one too.
+            looks_like_heading = part == 0 and len(text) < 300 and bool(ARTICLE_HEAD.match(text) or HIERARCHY_HEAD.match(text))
+            # Inside an open bracket only an article heading counts: one bracket can hold several new articles
+            # ("[მუხლი 103³ … მუხლი 103⁴ … (ამოქმედდეს …)]", Admin Offences Code).
+            # A footnote is never a heading, even inside a heading table (structured laws put the amendment
+            # footnote of a chapter title there: Personal Data, Entrepreneurs).
+            if (anchored or looks_like_heading) and not in_closing and (pending is None or ARTICLE_HEAD.match(text)) \
+                    and not is_footnote(text):
+                if not anchored:
+                    unanchored_headings.append(text[:80])
+                m = ARTICLE_HEAD.match(text)
+                if m:
+                    seen_structure = True
+                    awaiting_title = False
+                    key = article_key(m.group(1), m.group(2))
+                    title = (m.group(3) or "").strip()
+                    hier = [h for _, h in hierarchy]
+                    # Article restated / added in brackets: not in force yet. matsne sometimes leaves out the
+                    # opening "[" (Admin Offences Art. 165²²: highlighted, ends "(ამოქმედდეს 2030 …)]"), so a fully
+                    # highlighted heading opens a pending block too; if no closing date follows, it's an anomaly.
+                    inside_open_bracket = pending is not None
+                    if not text.startswith("[") and not inside_open_bracket and yellow and _all_yellow(block):
+                        missing_open_bracket.append(text[:80])
+                    if text.startswith("[") or inside_open_bracket or (yellow and _all_yellow(block)):
+                        if inside_open_bracket:  # the previous article in this bracket gets its date at the close
+                            open_group.append((pending, pending_target))
+                        pending = Pending(text=[text.lstrip("[ ")], replaces_article=key in by_key)
+                        if key in by_key:
+                            pending_target = by_key[key]
+                        else:
+                            art = Article(key, title, hier, status="pending", heading_bracketed=text.startswith("["))
+                            articles.append(art)
+                            by_key[key] = art
+                            pending_target = art
+                        current = pending_target
+                        current.span_lines.append(text)
+                        own(current, block)
+                        pending = _maybe_close(pending, text, pending_target, anomalies, open_group)
+                        continue
                     if key in by_key:
-                        pending_target = by_key[key]
-                    else:
-                        art = Article(key, title, hier, status="pending", heading_bracketed=text.startswith("["))
-                        articles.append(art)
-                        by_key[key] = art
-                        pending_target = art
-                    current = pending_target
+                        anomalies.append(f"duplicate article heading {key}: {text[:80]}")
+                    current = Article(key, title, hier)
+                    if REPEALED_TITLE.match(title):
+                        current.status = "repealed"
+                    articles.append(current)
+                    by_key[key] = current
                     current.span_lines.append(text)
                     own(current, block)
-                    pending = _maybe_close(pending, text, pending_target, anomalies, open_group)
                     continue
-                if key in by_key:
-                    anomalies.append(f"duplicate article heading {key}: {text[:80]}")
-                current = Article(key, title, hier)
-                if REPEALED_TITLE.match(title):
-                    current.status = "repealed"
-                articles.append(current)
-                by_key[key] = current
-                current.span_lines.append(text)
-                own(current, block)
-                continue
-            h = HIERARCHY_HEAD.match(text)
-            if h:
-                seen_structure = True
-                level = HIERARCHY_LEVELS[h.group(1)]
-                # Unnamed headings (no level word) end when a named heading skips a level below them:
-                # "შესავალი დებულებანი" under Book 1 ends at "კარი პირველი" (Civil Code), but "I. ზოგადი
-                # ნაწილი" under "კარი II" continues across the chapters "თავი II–IV" (Admin Offences Code).
-                hierarchy = [x for x in hierarchy if x[0] < level and not (x[0] in unnamed_levels and x[0] < level - 0.5)]
-                hierarchy.append((level, text))
-                # "წიგნი პირველი" / "კარი I" with its title in the next heading (Civil Code)
-                awaiting_title = bool(BARE_LEVEL.match(text))
-                # A chapter heading is part of the text between two article headings, so it goes into
-                # the previous article's span (the PDF reader cuts spans the same way).
-                to_tail(text)
-                current = None
-                continue
-            if not seen_structure:
-                title_lines.append(text)
-                preamble_span.append(text)
-                continue
-            if text.lstrip("[ ").startswith("მუხლი"):
-                anomalies.append(f"article-like heading not understood: {text[:100]}")
-                to_tail(text)
-                continue
-            if awaiting_title and hierarchy:  # the title of the bare level heading just above
-                level, head = hierarchy[-1]
-                hierarchy[-1] = (level, f"{head}. {text}")
-                awaiting_title = False
-                to_tail(text)
-                current = None
-                continue
-            # A heading without a level word ("I. ზოგადი დებულებანი", "შესავალი დებულებანი"): one level
-            # below the heading above it; consecutive ones ("I.", "II.") are siblings.
-            if hierarchy and hierarchy[-1][0] in unnamed_levels:
-                level = hierarchy[-1][0]
-            else:
-                level = (hierarchy[-1][0] if hierarchy else 0) + 0.5
-            unnamed_levels.add(level)
-            hierarchy = [x for x in hierarchy if x[0] < level] + [(level, text)]
-            to_tail(text)
-            current = None
-            continue
-
-        cls = block.get("class") or ""
-        if (current is None and hierarchy and "sataurixml" in cls and not in_closing and pending is None
-                and not is_footnote(text)):
-            # the title of the chapter heading just above it ("თავი I" + "ზოგადი დებულებანი")
-            level, head = hierarchy[-1]
-            hierarchy[-1] = (level, f"{head}. {text}" if not head.endswith(".") else f"{head} {text}")
-            to_tail(text)
-            continue
-
-        if _is_closing(block) and articles:
-            in_closing = True
-        for line in lines:
-            if in_closing or (CLOSING_START.match(line) and articles):
-                in_closing = True
-                closing.append(line)
-                to_tail(line)
-                continue
-
-            # pending blocks
-            if pending is None and line.startswith("["):
-                target = current
-                if target is None:
-                    anomalies.append(f"pending text outside any article: {line[:80]}")
-                else:
-                    pending = Pending(text=[])
-                    pending_target = target
-            if pending is not None:
-                (pending_target.span_lines if pending_target else preamble_span).append(line)
-                own(pending_target, block)
-                if pending.text and pending_target and is_footnote(line) and not PENDING_END.search(line):
-                    pending_target.amendment_refs.append(compact_numbers(line))  # footnote inside future text
-                    continue
-                pending.text.append(line.lstrip("[ ") if not pending.text else line)
-                pending = _maybe_close(pending, line, pending_target, anomalies, open_group)
-                continue
-            if yellow and not is_footnote(line):  # a highlighted footnote is still just a footnote
-                yellow_outside.append((article_display(current.key) if current else "-", line))
-
-            if current is None:
-                if is_footnote(line):  # footnote under a chapter heading: belongs to the structure
-                    to_tail(line)
+                h = HIERARCHY_HEAD.match(text)
+                if h:
+                    seen_structure = True
+                    level = HIERARCHY_LEVELS[h.group(1)]
+                    # Unnamed headings (no level word) end when a named heading skips a level below them:
+                    # "შესავალი დებულებანი" under Book 1 ends at "კარი პირველი" (Civil Code), but "I. ზოგადი
+                    # ნაწილი" under "კარი II" continues across the chapters "თავი II–IV" (Admin Offences Code).
+                    hierarchy = [x for x in hierarchy if x[0] < level and not (x[0] in unnamed_levels and x[0] < level - 0.5)]
+                    hierarchy.append((level, text))
+                    # "წიგნი პირველი" / "კარი I" with its title in the next heading (Civil Code)
+                    awaiting_title = bool(BARE_LEVEL.match(text))
+                    # A chapter heading is part of the text between two article headings, so it goes into
+                    # the previous article's span (the PDF reader cuts spans the same way).
+                    to_tail(text)
+                    current = None
                     continue
                 if not seen_structure:
-                    title_lines.append(line)
-                    preamble_span.append(line)
+                    title_lines.append(text)
+                    preamble_span.append(text)
                     continue
-                anomalies.append(f"text outside any article: {line[:100]}")
-                to_tail(line)
+                if text.lstrip("[ ").startswith("მუხლი"):
+                    anomalies.append(f"article-like heading not understood: {text[:100]}")
+                    to_tail(text)
+                    continue
+                if awaiting_title and hierarchy:  # the title of the bare level heading just above
+                    level, head = hierarchy[-1]
+                    hierarchy[-1] = (level, f"{head}. {text}")
+                    awaiting_title = False
+                    to_tail(text)
+                    current = None
+                    continue
+                # A heading without a level word ("I. ზოგადი დებულებანი", "შესავალი დებულებანი"): one level
+                # below the heading above it; consecutive ones ("I.", "II.") are siblings.
+                if hierarchy and hierarchy[-1][0] in unnamed_levels:
+                    level = hierarchy[-1][0]
+                else:
+                    level = (hierarchy[-1][0] if hierarchy else 0) + 0.5
+                unnamed_levels.add(level)
+                hierarchy = [x for x in hierarchy if x[0] < level] + [(level, text)]
+                to_tail(text)
+                current = None
                 continue
 
-            current.span_lines.append(line)
-            own(current, block)
-            if block.tag == "tr":
-                current.has_table = True
-            if is_footnote(line):
-                current.amendment_refs.append(compact_numbers(line))
-            elif REMOVED_PART.match(line):
-                current.removed_parts.append(line)
-            else:
-                if FOOTNOTE_LIKE.search(line):
-                    anomalies.append(f"footnote-like line kept as text in {current.key}: {line[:100]}")
-                note = COURT_NOTE.search(line)
-                if note:
-                    current.court_notes.append(note.group(1).strip())
-                    line = line[:note.start()].rstrip()
-                if line:
-                    current.paragraphs.append(line)
+            cls = block.get("class") or ""
+            if (current is None and hierarchy and "sataurixml" in cls and not in_closing and pending is None
+                    and not is_footnote(text)):
+                # the title of the chapter heading just above it ("თავი I" + "ზოგადი დებულებანი")
+                level, head = hierarchy[-1]
+                hierarchy[-1] = (level, f"{head}. {text}" if not head.endswith(".") else f"{head} {text}")
+                to_tail(text)
+                continue
+
+            if _is_closing(block) and articles:
+                in_closing = True
+            for line in lines:
+                if in_closing or (CLOSING_START.match(line) and articles):
+                    in_closing = True
+                    closing.append(line)
+                    to_tail(line)
+                    continue
+
+                # pending blocks
+                if pending is None and line.startswith("["):
+                    target = current
+                    if target is None:
+                        anomalies.append(f"pending text outside any article: {line[:80]}")
+                    else:
+                        pending = Pending(text=[])
+                        pending_target = target
+                if pending is not None:
+                    (pending_target.span_lines if pending_target else preamble_span).append(line)
+                    own(pending_target, block)
+                    if pending.text and pending_target and is_footnote(line) and not PENDING_END.search(line):
+                        pending_target.amendment_refs.append(compact_numbers(line))  # footnote inside future text
+                        continue
+                    pending.text.append(line.lstrip("[ ") if not pending.text else line)
+                    pending = _maybe_close(pending, line, pending_target, anomalies, open_group)
+                    continue
+                if yellow and not is_footnote(line):  # a highlighted footnote is still just a footnote
+                    yellow_outside.append((article_display(current.key) if current else "-", line))
+
+                if current is None:
+                    if is_footnote(line):  # footnote under a chapter heading: belongs to the structure
+                        to_tail(line)
+                        continue
+                    if not seen_structure:
+                        title_lines.append(line)
+                        preamble_span.append(line)
+                        continue
+                    anomalies.append(f"text outside any article: {line[:100]}")
+                    to_tail(line)
+                    continue
+
+                current.span_lines.append(line)
+                own(current, block)
+                if block.tag == "tr":
+                    current.has_table = True
+                if is_footnote(line):
+                    current.amendment_refs.append(compact_numbers(line))
+                elif REMOVED_PART.match(line):
+                    current.removed_parts.append(line)
+                else:
+                    if FOOTNOTE_LIKE.search(line):
+                        anomalies.append(f"footnote-like line kept as text in {current.key}: {line[:100]}")
+                    note = COURT_NOTE.search(line)
+                    if note:
+                        current.court_notes.append(note.group(1).strip())
+                        line = line[:note.start()].rstrip()
+                    if line:
+                        current.paragraphs.append(line)
 
     if pending is not None:
         anomalies.append(f"pending block never closed in {pending_target.key if pending_target else None}")
@@ -538,6 +541,39 @@ def parse_old_style(raw_html: str, matsne_id: int, spacing: PdfSpacing | None = 
     meta["doubtful_spaces"] = dict(space_stats)
     meta["pending_without_open_bracket"] = missing_open_bracket
     return ParsedDoc(meta, title_lines, articles, closing, anomalies, preamble_span, body_text, yellow_outside)
+
+
+
+def _split_heading(block, lines: list[str], fix) -> list[list[str]]:
+    """[[heading], text lines] when one paragraph holds an article's heading link and, after line breaks, its
+    text (Admin Offences Art. 179¹⁰–179¹², version 643, a future text: "[მუხლი 179¹⁰. …<br>1. …<br>…
+    (ამოქმედდეს …)]"); otherwise [lines]. The text after the link is split at its line breaks, like the separate
+    paragraphs of an ordinary article. Only splits when heading + text reproduce the block's text exactly."""
+    anchors = block.xpath('.//a[contains(@class,"oldStyleDocumentPart")]')
+    if len(anchors) != 1:
+        return [lines]
+    # Cheap test first, on the raw text: most heading blocks hold nothing but the link. (`fix` keeps statistics,
+    # so it must not run again on ordinary headings.) Only article headings are split, never chapter headings.
+    squash = lambda x: re.sub(r"\s+", "", x)
+    raw_block, raw_head = squash("".join(block.itertext())), squash("".join(anchors[0].itertext()))
+    if raw_block == raw_head or not raw_block.startswith(raw_head) or not ARTICLE_HEAD.match(lines[0]):
+        return [lines]
+    text = clean(" ".join(lines))
+    probe = _block_lines(anchors[0])  # without `fix`: no statistics for blocks that are not split
+    if len(probe) != 1 or not squash(text).startswith(squash(probe[0])) or len(squash(text)) <= len(squash(probe[0])):
+        return [lines]
+    head = _block_lines(anchors[0], fix)
+    if len(head) != 1 or not text.startswith(head[0]):
+        return [lines]
+    body = copy.deepcopy(block)
+    body.xpath('.//a[contains(@class,"oldStyleDocumentPart")]')[0].drop_tree()  # keeps the text after it
+    rest = [r for r in (clean(fix(clean(x))) for x in "".join(body.itertext()).split("\n")) if r]
+    # the text after the link must be real text: not just the heading's final "." outside the link (Art. 223),
+    # nor only the closing "(ამოქმედდეს …)]" note (Art. 44²)
+    if not rest or not re.search(r"[ა-ჰ]", PENDING_END.sub("", " ".join(rest))) \
+            or squash(head[0] + "".join(rest)) != squash(text):
+        return [lines]
+    return [head, rest]
 
 
 def _maybe_close(pending: Pending, line: str, target: Article | None, anomalies: list[str],

@@ -468,6 +468,19 @@ check changes nothing and opens a GitHub issue. Needs: a GitHub repo, the latest
 each law kept in the repo (~27 MB) so the job can compare versions, and a decision on check 10 (the eye check)
 for automatic updates. The section below is the original database-based design.
 
+**Built (2026-11-30).** Decision: a new version goes live automatically when checks 1–9 pass; the job opens a
+GitHub issue asking Nika for the eye check (check 10). `src/legal_ai/update.py` + `.github/workflows/daily-update.yml`
+(daily 07:17 Tbilisi, also runnable by hand; actions pinned to commits; CPU-only PyTorch on Linux). A failed check
+keeps the old version and opens a "blocked" issue; an error opens an "error" issue (one per title). The site's
+"last checked" date moves only when all 7 laws were checked; future versions whose date has come show as in force.
+Known source typos now carry forward to later versions (check 7 still matches the exact text and article).
+- **First real run found Admin Offences v643 (25/11/2026)** and blocked it: three new future articles
+  (179¹⁰–179¹², wine labels and certificates, in force 1 June 2027) came as one paragraph with the heading link,
+  the text and the closing "(ამოქმედდეს …)]" separated only by line breaks. Parser fix (`_split_heading`): such a
+  paragraph is split into the heading and its text. Regression: all 6 other laws rebuilt byte-identical, and the
+  published v642 re-parsed identical (the first two attempts were not: a chapter heading and Art. 223 / 44² showed
+  where the split must not apply). v643 then passed checks 1–9 and was published through the job.
+
 The website never redeploys for law changes: it reads laws from the database at question time.
 A separate script runs daily on GitHub Actions:
 

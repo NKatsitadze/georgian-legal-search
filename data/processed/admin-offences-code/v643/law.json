@@ -7,20 +7,20 @@
  "doc_type": "საქართველოს კანონი",
  "registration_code": "020.000.000.05.001.000.010",
  "version_label": "კონსოლიდირებული ვერსია (საბოლოო)",
- "versions_count": 643,
- "publication_date": "13/10/2026",
- "publication_index": 642,
- "pdf_path": "/ka/document/download/28216/642/ge/pdf",
+ "versions_count": 644,
+ "publication_date": "25/11/2026",
+ "publication_index": 643,
+ "pdf_path": "/ka/document/download/28216/643/ge/pdf",
  "lost_force": false,
  "unanchored_headings": [
   "მუხლი 51^1. დაცული ტერიტორიებისა და მათი ტერიტორიულ-ფუნქციონალური ზონების მიწები"
  ],
  "doubtful_spaces": {
-  "dropped at edge": 9400,
-  "already spaced": 1153,
-  "removed (no space in PDF)": 526,
-  "removed (next to punctuation)": 211,
-  "kept (PDF can't tell)": 13,
+  "dropped at edge": 9453,
+  "already spaced": 1201,
+  "removed (no space in PDF)": 577,
+  "removed (next to punctuation)": 227,
+  "kept (PDF can't tell)": 15,
   "kept (space in PDF)": 1
  },
  "pending_without_open_bracket": [
@@ -42,11 +42,11 @@
   "საქართველოს ადმინისტრაციულ სამართალდარღვევათა კოდექსი"
  ],
  "closing_lines": [],
- "raw_html": "20261124T153916Z_admin-offences-code-28216_70434a8d.html",
- "raw_html_sha256": "70434a8dadfd58ff1b02f0a01bb41b522948468644373a6443db95d5ea1750c7",
- "raw_pdf": "20261124T175722Z_admin-offences-code-28216-v642_9d6411d9.pdf",
- "raw_pdf_sha256": "9d6411d99a0c1e712e98ec7f6ed8351aa3754a3430e9f25987512877b25138a6",
- "fetched_at": "2026-11-24T15:39:16.810537+00:00",
+ "raw_html": "20261130T140911Z_admin-offences-code-28216_6aa67d10.html",
+ "raw_html_sha256": "6aa67d10ff032a0ce464dc8bb6620f451215b05c4e42d266f24be9286fb83642",
+ "raw_pdf": "20261130T135556Z_admin-offences-code-28216-v643_4298478c.pdf",
+ "raw_pdf_sha256": "4298478c20686d8183f6c91484cea992bd346ba4281b1339b18af52a8aa2125e",
+ "fetched_at": "2026-11-30T14:09:11.564536+00:00",
  "parser_version": "0.1.0",
  "embedding_model": "nkatsitadze/georgian-e5-small"
 }

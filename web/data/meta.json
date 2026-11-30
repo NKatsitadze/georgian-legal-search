@@ -3,7 +3,7 @@
  "checked": "2026-11-30",
  "model": "nkatsitadze/georgian-e5-small-lite",
  "dims": 384,
- "chunks": 3735,
+ "chunks": 3746,
  "laws": [
   {
    "id": "labor-code",
@@ -43,10 +43,10 @@
    "title": "საქართველოს ადმინისტრაციულ სამართალდარღვევათა კოდექსი",
    "short": "ადმინისტრაციულ სამართალდარღვევათა კოდექსი",
    "matsne_id": 28216,
-   "version": 642,
-   "date": "13/10/2026",
-   "url": "https://matsne.gov.ge/ka/document/view/28216?publication=642",
-   "articles": 850,
+   "version": 643,
+   "date": "25/11/2026",
+   "url": "https://matsne.gov.ge/ka/document/view/28216?publication=643",
+   "articles": 853,
    "in_force": 653
   },
   {
