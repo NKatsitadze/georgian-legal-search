@@ -1,0 +1,42 @@
+{
+ "law_id": "labor-code",
+ "matsne_id": 1155567,
+ "title": "საქართველოს შრომის კოდექსი",
+ "number": "4113-რს",
+ "adopted": "17/12/2010",
+ "doc_type": "საქართველოს ორგანული კანონი",
+ "registration_code": "270000000.04.001.016012",
+ "version_label": "კონსოლიდირებული ვერსია (საბოლოო)",
+ "versions_count": 30,
+ "publication_date": "16/09/2026",
+ "publication_index": 29,
+ "pdf_path": "/ka/document/download/1155567/29/ge/pdf",
+ "lost_force": false,
+ "unanchored_headings": [
+  "მუხლი 14^1. შრომითი ურთიერთობის ფარგლებში ბიოლოგიური სქესის ამსახველი შინაარსის ",
+  "მუხლი 75. სახელმწიფო ზედამხედველობა საქართველოს შრომის კანონმდებლობაზე",
+  "მუხლი 76. შრომის ინსპექციის მიერ ადმინისტრაციული სახდელების დაკისრების უფლებამოს"
+ ],
+ "doubtful_spaces": {
+  "dropped at edge": 716,
+  "already spaced": 52
+ },
+ "pending_without_open_bracket": [],
+ "title_lines": [
+  "საქართველოს ორგანული კანონი",
+  "საქართველოს შრომის კოდექსი"
+ ],
+ "closing_lines": [
+  "საქართველოს პრეზიდენტი მ. სააკაშვილი",
+  "თბილისი,",
+  "2010 წლის 17 დეკემბერი.",
+  "№4113-რს"
+ ],
+ "raw_html": "20261124T153839Z_labor-code-1155567_18d6373a.html",
+ "raw_html_sha256": "18d6373a46a16f9033ee14618817a31003920f9813a02845a230df06cedba504",
+ "raw_pdf": "20261124T154056Z_labor-code-1155567-v29_5c011875.pdf",
+ "raw_pdf_sha256": "5c011875ca43124fab3806a24c7d1867f90cfadad85033dca645bd9d154d72be",
+ "fetched_at": "2026-11-24T15:38:39.527401+00:00",
+ "parser_version": "0.1.0",
+ "embedding_model": "nkatsitadze/georgian-e5-small"
+}

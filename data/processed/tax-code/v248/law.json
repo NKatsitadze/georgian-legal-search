@@ -1,0 +1,57 @@
+{
+ "law_id": "tax-code",
+ "matsne_id": 1043717,
+ "title": "საქართველოს საგადასახადო კოდექსი",
+ "number": "3591",
+ "adopted": "17/09/2010",
+ "doc_type": "საქართველოს კანონი",
+ "registration_code": "200000000.05.001.016012",
+ "version_label": "კონსოლიდირებული ვერსია (საბოლოო)",
+ "versions_count": 249,
+ "publication_date": "28/10/2026",
+ "publication_index": 248,
+ "pdf_path": "/ka/document/download/1043717/248/ge/pdf",
+ "lost_force": false,
+ "unanchored_headings": [
+  "მუხლი 8. ტერმინთა განმარტება",
+  "მუხლი 9. ეკონომიკური საქმიანობა",
+  "მუხლი 144. შემოსავლები და გამოქვითვები გრძელვადიანი კონტრაქტების მიხედვით",
+  "მუხლი 150. იურიდიული პირის ლიკვიდაცია",
+  "კარი VI",
+  "თავი XXI",
+  "თავი XXII",
+  "თავი XXIII",
+  "თავი XXIII^1",
+  "თავი XXIII^2",
+  "თავი XXIV",
+  "თავი XXIV^1",
+  "თავი XXV",
+  "თავი XXVI"
+ ],
+ "doubtful_spaces": {
+  "dropped at edge": 4788,
+  "removed (no space in PDF)": 208,
+  "already spaced": 1179,
+  "removed (next to punctuation)": 98,
+  "kept (PDF can't tell)": 7
+ },
+ "pending_without_open_bracket": [],
+ "title_lines": [
+  "საქართველოს საგადასახადო კოდექსი",
+  "საქართველოს კანონი",
+  "საქართველოს საგადასახადო კოდექსი"
+ ],
+ "closing_lines": [
+  "საქართველოს პრეზიდენტი მ. სააკაშვილი",
+  "თბილისი,",
+  "2010 წლის 17 სექტემბერი.",
+  "№3591–IIს"
+ ],
+ "raw_html": "20261124T153852Z_tax-code-1043717_3a04bcf9.html",
+ "raw_html_sha256": "3a04bcf9bb028a291c40e47549c6fe3fad6ea3e9ebf441aee053bb027e05c528",
+ "raw_pdf": "20261124T154108Z_tax-code-1043717-v248_34616c5d.pdf",
+ "raw_pdf_sha256": "34616c5df91ac8154081b1c4ec3984405a62cca50d38fe8f462727074f2dea9a",
+ "fetched_at": "2026-11-24T15:38:52.206144+00:00",
+ "parser_version": "0.1.0",
+ "embedding_model": "nkatsitadze/georgian-e5-small"
+}

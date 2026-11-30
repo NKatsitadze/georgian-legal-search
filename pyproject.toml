@@ -10,6 +10,7 @@ dependencies = [
     "pdfplumber>=0.11.11",
     "pypdf>=7.1.1",
     "sentence-transformers>=6.3.0",
+    "torch>=2.15.0",  # listed directly so the CPU-only source below applies on Linux
 ]
 
 [build-system]
@@ -18,3 +19,13 @@ build-backend = "uv_build"
 
 [tool.uv.build-backend]
 module-name = "legal_ai"
+
+# The daily update job runs on Linux (GitHub Actions) without a GPU: use the small CPU-only PyTorch build there.
+# macOS keeps the normal build (it has MPS).
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

@@ -1,5 +1,6 @@
-# raw downloads and generated data stay out of git (large; re-creatable from the manifest)
-/data/
+# raw downloads stay out of git (large; re-creatable from the manifest). data/processed is kept: the daily
+# update job compares new versions with it and rebuilds the site from it.
+/data/raw/
 .venv/
 __pycache__/
 *.pyc

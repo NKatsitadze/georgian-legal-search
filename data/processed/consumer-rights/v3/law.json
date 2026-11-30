@@ -1,0 +1,38 @@
+{
+ "law_id": "consumer-rights",
+ "matsne_id": 5420598,
+ "title": "მომხმარებლის უფლებების დაცვის შესახებ",
+ "number": "1455-VIIIმს-Xმპ",
+ "adopted": "29/03/2022",
+ "doc_type": "საქართველოს კანონი",
+ "registration_code": "240110010.05.001.020542",
+ "version_label": "კონსოლიდირებული ვერსია (საბოლოო)",
+ "versions_count": 4,
+ "publication_date": "15/12/2023",
+ "publication_index": 3,
+ "pdf_path": "/ka/document/download/5420598/3/ge/pdf",
+ "lost_force": false,
+ "unanchored_headings": [],
+ "doubtful_spaces": {
+  "dropped at edge": 395,
+  "already spaced": 2
+ },
+ "pending_without_open_bracket": [],
+ "title_lines": [
+  "საქართველოს კანონი",
+  "მომხმარებლის უფლებების დაცვის შესახებ"
+ ],
+ "closing_lines": [
+  "საქართველოს პრეზიდენტი | სალომე ზურაბიშვილი",
+  "თბილისი,",
+  "29 მარტი 2022 წ.",
+  "N1455-VIIIმს-Xმპ"
+ ],
+ "raw_html": "20261124T153927Z_consumer-rights-5420598_0815edcf.html",
+ "raw_html_sha256": "0815edcf62661c7729424f288604c436c2e855070c91849891784fb48a7073a0",
+ "raw_pdf": "20261124T182530Z_consumer-rights-5420598-v3_f9827fe3.pdf",
+ "raw_pdf_sha256": "f9827fe30a98c739112d3a4202a87b03ecbe65f817febc8f694c8b4ec151264c",
+ "fetched_at": "2026-11-24T15:39:27.416090+00:00",
+ "parser_version": "0.1.0",
+ "embedding_model": "nkatsitadze/georgian-e5-small"
+}

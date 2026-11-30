@@ -129,11 +129,13 @@ function render(q, hits, rw) {
     const card = el("article", "hit");
     const top = el("div", "hit-top");
     top.append(el("span", "law", law.short));
-    const st = el("span", `badge ${status}`, status === "pending" && from ? `ძალაში შედის ${fmtDate(from)}` : STATUS[status] || status);
-    top.append(st);
+    const label = status === "pending" && from ? `ძალაში შედის ${fmtDate(from)}`
+      : status === "in_force_new" && from ? `ძალაშია ${fmtDate(from)}-დან` : STATUS[status] || status;
+    top.append(el("span", `badge ${status === "in_force_new" ? "in_force" : status}`, label));
     card.append(top, el("h3", null, title));
     const snip = el("p", "snip");
     if (status === "pending") snip.append(el("span", "future", `მომავალი რედაქცია (ძალაში შედის ${fmtDate(from)}):`));
+    if (status === "in_force_new") snip.append(el("span", "future", `ახალი რედაქცია (ძალაშია ${fmtDate(from)}-დან):`));
     snip.append(highlight(clip(text), qtoks));
     card.append(snip);
     const act = el("div", "actions");
@@ -166,7 +168,10 @@ async function showArticle(aid) {
   box.append(el("div", "law-text", a.text || (a.status === "repealed" ? "ეს მუხლი ამოღებულია." : "")));
   for (const p of a.pending || []) {
     const f = el("div", "box future");
-    f.append(el("h3", null, p.effective_from ? `მომავალი რედაქცია: ძალაში შედის ${fmtDate(p.effective_from)}` : "მომავალი რედაქცია"), el("div", "law-text", p.text));
+    const isDue = p.effective_from && p.effective_from <= new Date().toISOString().slice(0, 10);
+    f.append(el("h3", null, !p.effective_from ? "მომავალი რედაქცია"
+      : isDue ? `ახალი რედაქცია: ძალაშია ${fmtDate(p.effective_from)}-დან${p.replaces_article ? " (ზემოთ მოცემული ტექსტი აღარ მოქმედებს)" : ""}`
+      : `მომავალი რედაქცია: ძალაში შედის ${fmtDate(p.effective_from)}`), el("div", "law-text", p.text));
     box.append(f);
   }
   if (a.notes?.length) {

@@ -1,0 +1,96 @@
+[
+ {
+  "number": 1,
+  "name": "Right document",
+  "passed": true,
+  "summary": "საქართველოს კანონი №3591, version 248 of 249 (28/10/2026)",
+  "details": [],
+  "flagged": []
+ },
+ {
+  "number": 2,
+  "name": "HTML and PDF copies agree",
+  "passed": true,
+  "summary": "368 articles in HTML, 368 in PDF; 0 with different text (PDF: 211 pages, 5 page-break repeats removed)",
+  "details": [
+   "tables with the same characters in a different reading order (allowed): ['101', '111', '188', '188¹', '197', '204']"
+  ],
+  "flagged": [
+   "101",
+   "111",
+   "188",
+   "188¹",
+   "197",
+   "204"
+  ]
+ },
+ {
+  "number": 3,
+  "name": "No gaps in numbering",
+  "passed": true,
+  "summary": "articles 1–310, 58 inserted (superscript)",
+  "details": [],
+  "flagged": []
+ },
+ {
+  "number": 4,
+  "name": "Nothing lost",
+  "passed": true,
+  "summary": "873,087 characters in the body; every line filed in one field; 0 anomalies",
+  "details": [],
+  "flagged": []
+ },
+ {
+  "number": 5,
+  "name": "Status markers",
+  "passed": true,
+  "summary": "305 in force, 63 repealed, 0 not yet in force; 168 removed parts; 3 pending blocks",
+  "details": [
+   "repealed: 17, 24, 26, 26², 40, 42, 45, 74, 75, 76, 77, 78, 81¹, 114, 123, 133, 133¹, 207, 207¹, 208, 209, 210, 211, 212, 213, 214, 214¹, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 224¹, 225, 226, 226¹, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 245, 247, 251, 266, 284, 285, 287, 289, 290, 290¹, 290²",
+   "pending: Art. 39 from 2030-01-01",
+   "pending: Art. 70 from 2027-01-01",
+   "pending: Art. 70 from 2027-01-01"
+  ],
+  "flagged": []
+ },
+ {
+  "number": 6,
+  "name": "Footnotes and removed items separated",
+  "passed": true,
+  "summary": "1428 footnotes and 168 removed items moved out of the article text; 0 Constitutional Court notes kept apart",
+  "details": [],
+  "flagged": []
+ },
+ {
+  "number": 7,
+  "name": "Clean characters",
+  "passed": true,
+  "summary": "NFC, no control/zero-width characters, no mixed-script words, no stray brackets, only expected punctuation, no spaces next to punctuation (text, titles, pending text, removed parts); 0 known source typos",
+  "details": [],
+  "flagged": []
+ },
+ {
+  "number": 8,
+  "name": "Chunks fit the search model",
+  "passed": true,
+  "summary": "637 chunks; tokens median 438, max 508 (limit 512); 115 articles split into several chunks",
+  "details": [],
+  "flagged": []
+ },
+ {
+  "number": 9,
+  "name": "Changes since the previous version explained",
+  "passed": true,
+  "summary": "first version: nothing to compare",
+  "details": [],
+  "flagged": []
+ },
+ {
+  "number": 10,
+  "name": "Checked by eye (manual)",
+  "passed": true,
+  "summary": "10 sample articles listed in quality/eye-check/tax-code-v248.md; done",
+  "details": [],
+  "flagged": []
+ }
+]

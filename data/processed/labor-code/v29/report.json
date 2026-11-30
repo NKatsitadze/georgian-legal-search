@@ -1,0 +1,86 @@
+[
+ {
+  "number": 1,
+  "name": "Right document",
+  "passed": true,
+  "summary": "საქართველოს ორგანული კანონი №4113-რს, version 29 of 30 (16/09/2026)",
+  "details": [],
+  "flagged": []
+ },
+ {
+  "number": 2,
+  "name": "HTML and PDF copies agree",
+  "passed": true,
+  "summary": "93 articles in HTML, 93 in PDF; 0 with different text (PDF: 42 pages, 2 page-break repeats removed)",
+  "details": [],
+  "flagged": []
+ },
+ {
+  "number": 3,
+  "name": "No gaps in numbering",
+  "passed": true,
+  "summary": "articles 1–87, 6 inserted (superscript)",
+  "details": [
+   "placed out of numeric order in the document (allowed): ['52¹']"
+  ],
+  "flagged": []
+ },
+ {
+  "number": 4,
+  "name": "Nothing lost",
+  "passed": true,
+  "summary": "120,187 characters in the body; every line filed in one field; 0 anomalies",
+  "details": [],
+  "flagged": []
+ },
+ {
+  "number": 5,
+  "name": "Status markers",
+  "passed": true,
+  "summary": "88 in force, 5 repealed, 0 not yet in force; 5 removed parts; 0 pending blocks",
+  "details": [
+   "repealed: 3¹, 52¹, 52², 52³, 52⁴"
+  ],
+  "flagged": []
+ },
+ {
+  "number": 6,
+  "name": "Footnotes and removed items separated",
+  "passed": true,
+  "summary": "120 footnotes and 5 removed items moved out of the article text; 0 Constitutional Court notes kept apart",
+  "details": [],
+  "flagged": []
+ },
+ {
+  "number": 7,
+  "name": "Clean characters",
+  "passed": true,
+  "summary": "NFC, no control/zero-width characters, no mixed-script words, no stray brackets, only expected punctuation, no spaces next to punctuation (text, titles, pending text, removed parts); 0 known source typos",
+  "details": [],
+  "flagged": []
+ },
+ {
+  "number": 8,
+  "name": "Chunks fit the search model",
+  "passed": true,
+  "summary": "111 chunks; tokens median 263, max 505 (limit 512); 20 articles split into several chunks",
+  "details": [],
+  "flagged": []
+ },
+ {
+  "number": 9,
+  "name": "Changes since the previous version explained",
+  "passed": true,
+  "summary": "first version: nothing to compare",
+  "details": [],
+  "flagged": []
+ },
+ {
+  "number": 10,
+  "name": "Checked by eye (manual)",
+  "passed": true,
+  "summary": "20 sample articles listed in quality/eye-check/labor-code-v29.md; done",
+  "details": [],
+  "flagged": []
+ }
+]

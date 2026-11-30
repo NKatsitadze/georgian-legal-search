@@ -1,0 +1,45 @@
+{
+ "law_id": "civil-code",
+ "matsne_id": 31702,
+ "title": "საქართველოს სამოქალაქო კოდექსი",
+ "number": "786",
+ "adopted": "26/06/1997",
+ "doc_type": "საქართველოს კანონი",
+ "registration_code": "040.000.000.05.001.000.223",
+ "version_label": "კონსოლიდირებული ვერსია (საბოლოო)",
+ "versions_count": 141,
+ "publication_date": "25/06/2026",
+ "publication_index": 140,
+ "pdf_path": "/ka/document/download/31702/140/ge/pdf",
+ "lost_force": false,
+ "unanchored_headings": [
+  "მუხლი 281^1. დაგირავებული სატრანსპორტო საშუალების ან/და სასოფლო-სამეურნეო მანქან",
+  "მუხლი 1509. კერძო და საჯარო სამართლის იურიდიული პირები"
+ ],
+ "doubtful_spaces": {
+  "dropped at edge": 5525,
+  "kept (space in PDF)": 49,
+  "already spaced": 454,
+  "kept (PDF can't tell)": 16,
+  "removed (next to punctuation)": 98,
+  "removed (no space in PDF)": 38
+ },
+ "pending_without_open_bracket": [],
+ "title_lines": [
+  "საქართველოს კანონი",
+  "საქართველოს სამოქალაქო კოდექსი"
+ ],
+ "closing_lines": [
+  "საქართველოს პრეზიდენტი ედუარდ შევარდნაძე",
+  "თბილისი,",
+  "1997 წლის 26 ივნისი.",
+  "№786-IIს"
+ ],
+ "raw_html": "20261124T153904Z_civil-code-31702_34f8c03d.html",
+ "raw_html_sha256": "34f8c03db72209c8b261c06e8ae7424cd00dd27167b65f0179a5f94fb8f1f904",
+ "raw_pdf": "20261124T175701Z_civil-code-31702-v140_d9fa2d36.pdf",
+ "raw_pdf_sha256": "d9fa2d36a85eecc0cb06b0f1a09fa8d30d91ee166e00080d222d13b2220fb9be",
+ "fetched_at": "2026-11-24T15:39:04.275102+00:00",
+ "parser_version": "0.1.0",
+ "embedding_model": "nkatsitadze/georgian-e5-small"
+}

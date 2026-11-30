@@ -44,10 +44,14 @@ def _latest(url_suffix: str) -> dict | None:
 
 
 def _known_typos(law_id: str, version: int) -> list[dict]:
-    """Mistakes in matsne's own text that we keep as published (quality/source-typos.json)."""
+    """Mistakes in matsne's own text that we keep as published (quality/source-typos.json).
+
+    An entry also applies to later versions of the law: matsne's typos usually survive amendments, and check 7
+    still only accepts that exact text in that exact article, so a changed text is checked again.
+    """
     path = ROOT / "quality" / "source-typos.json"
     rows = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
-    return [r for r in rows if r["law_id"] == law_id and version in r["versions"]]
+    return [r for r in rows if r["law_id"] == law_id and (version in r["versions"] or version > max(r["versions"]))]
 
 
 def _sha(text: str) -> str:

@@ -1,0 +1,38 @@
+{
+ "law_id": "entrepreneurs",
+ "matsne_id": 5230186,
+ "title": "მეწარმეთა შესახებ",
+ "number": "875-Vრს-Xმპ",
+ "adopted": "02/08/2021",
+ "doc_type": "საქართველოს კანონი",
+ "registration_code": "240000000.05.001.020373",
+ "version_label": "კონსოლიდირებული ვერსია (საბოლოო)",
+ "versions_count": 14,
+ "publication_date": "26/11/2025",
+ "publication_index": 13,
+ "pdf_path": "/ka/document/download/5230186/13/ge/pdf",
+ "lost_force": false,
+ "unanchored_headings": [],
+ "doubtful_spaces": {
+  "dropped at edge": 1854,
+  "already spaced": 2
+ },
+ "pending_without_open_bracket": [],
+ "title_lines": [
+  "საქართველოს კანონი",
+  "მეწარმეთა შესახებ"
+ ],
+ "closing_lines": [
+  "საქართველოს პრეზიდენტი | სალომე ზურაბიშვილი",
+  "თბილისი,",
+  "2 აგვისტო 2021 წ.",
+  "N875-Vრს-Xმპ"
+ ],
+ "raw_html": "20261124T153951Z_entrepreneurs-5230186_9fa8dcde.html",
+ "raw_html_sha256": "9fa8dcdeaae1b6e135a1d288d216d83d365c2bf41011e549917e900b2246ee27",
+ "raw_pdf": "20261124T182554Z_entrepreneurs-5230186-v13_8c6ae2ab.pdf",
+ "raw_pdf_sha256": "8c6ae2ab9ea6f014ffb5fb06aa0826f3c4a799a32d3f7dfbbc8c805c0928141d",
+ "fetched_at": "2026-11-24T15:39:51.672818+00:00",
+ "parser_version": "0.1.0",
+ "embedding_model": "nkatsitadze/georgian-e5-small"
+}

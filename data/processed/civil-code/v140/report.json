@@ -1,0 +1,104 @@
+[
+ {
+  "number": 1,
+  "name": "Right document",
+  "passed": true,
+  "summary": "საქართველოს კანონი №786, version 140 of 141 (25/06/2026)",
+  "details": [],
+  "flagged": []
+ },
+ {
+  "number": 2,
+  "name": "HTML and PDF copies agree",
+  "passed": true,
+  "summary": "1598 articles in HTML, 1598 in PDF; 0 with different text (PDF: 200 pages, 3 page-break repeats removed)",
+  "details": [],
+  "flagged": []
+ },
+ {
+  "number": 3,
+  "name": "No gaps in numbering",
+  "passed": true,
+  "summary": "articles 1–1520, 78 inserted (superscript)",
+  "details": [],
+  "flagged": []
+ },
+ {
+  "number": 4,
+  "name": "Nothing lost",
+  "passed": true,
+  "summary": "726,768 characters in the body; every line filed in one field; 0 anomalies",
+  "details": [],
+  "flagged": []
+ },
+ {
+  "number": 5,
+  "name": "Status markers",
+  "passed": true,
+  "summary": "1413 in force, 185 repealed, 0 not yet in force; 18 removed parts; 20 pending blocks",
+  "details": [
+   "repealed: 30, 33¹, 34, 38¹, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 169, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 277, 313, 314, 315, 336, 384, 869, 929, 1018, 1019, 1020, 1021, 1022, 1023, 1024, 1025, 1026, 1027, 1028, 1029, 1030, 1031, 1032, 1033, 1034, 1035, 1036, 1037, 1038, 1039, 1040, 1041, 1042, 1043, 1044, 1045, 1046, 1047, 1048, 1049, 1050, 1051, 1052, 1053, 1054, 1055, 1056, 1057, 1058, 1059, 1060, 1061, 1062, 1063, 1064, 1065, 1066, 1067, 1068, 1069, 1070, 1071, 1072, 1073, 1074, 1075, 1076, 1077, 1078, 1079, 1080, 1081, 1082, 1083, 1084, 1085, 1086, 1087, 1088, 1089, 1090, 1091, 1092, 1093, 1094, 1095, 1096, 1097, 1098, 1099, 1110, 1111, 1112, 1113, 1114, 1115, 1116, 1117, 1118, 1119, 1121, 1124, 1125, 1126, 1131, 1132, 1133, 1134, 1137, 1138, 1139, 1139¹, 1154, 1191, 1192, 1193, 1208, 1210, 1228, 1249, 1252, 1253, 1257, 1258, 1262, 1263, 1264, 1265, 1266, 1267, 1268, 1269, 1270, 1271, 1272, 1273, 1274, 1284, 1285, 1323, 1463, 1471, 1507³, 1508, 1510, 1511, 1511¹",
+   "pending: Art. 198 from 2027-01-01",
+   "pending: Art. 274 from 2027-01-01",
+   "pending: Art. 274 from 2027-01-01",
+   "pending: Art. 286 from 2027-01-01",
+   "pending: Art. 657 from 2027-06-01",
+   "pending: Art. 657¹ from 2027-06-01",
+   "pending: Art. 657² from 2027-06-01",
+   "pending: Art. 657³ from 2027-06-01",
+   "pending: Art. 658 from 2027-06-01",
+   "pending: Art. 659 from 2027-06-01",
+   "pending: Art. 660 from 2027-06-01",
+   "pending: Art. 661 from 2027-06-01",
+   "pending: Art. 662 from 2027-06-01",
+   "pending: Art. 662¹ from 2027-06-01",
+   "pending: Art. 662² from 2027-06-01",
+   "pending: Art. 663 from 2027-06-01",
+   "pending: Art. 664 from 2027-06-01",
+   "pending: Art. 665 from 2027-06-01",
+   "pending: Art. 666 from 2027-06-01",
+   "pending: Art. 667 from 2027-06-01"
+  ],
+  "flagged": []
+ },
+ {
+  "number": 6,
+  "name": "Footnotes and removed items separated",
+  "passed": true,
+  "summary": "871 footnotes and 18 removed items moved out of the article text; 1 Constitutional Court notes kept apart",
+  "details": [],
+  "flagged": []
+ },
+ {
+  "number": 7,
+  "name": "Clean characters",
+  "passed": true,
+  "summary": "NFC, no control/zero-width characters, no mixed-script words, no stray brackets, only expected punctuation, no spaces next to punctuation (text, titles, pending text, removed parts); 0 known source typos",
+  "details": [],
+  "flagged": []
+ },
+ {
+  "number": 8,
+  "name": "Chunks fit the search model",
+  "passed": true,
+  "summary": "1467 chunks; tokens median 135, max 508 (limit 512); 48 articles split into several chunks",
+  "details": [],
+  "flagged": []
+ },
+ {
+  "number": 9,
+  "name": "Changes since the previous version explained",
+  "passed": true,
+  "summary": "first version: nothing to compare",
+  "details": [],
+  "flagged": []
+ },
+ {
+  "number": 10,
+  "name": "Checked by eye (manual)",
+  "passed": true,
+  "summary": "10 sample articles listed in quality/eye-check/civil-code-v140.md; done",
+  "details": [],
+  "flagged": []
+ }
+]

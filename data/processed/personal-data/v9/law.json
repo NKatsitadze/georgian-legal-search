@@ -1,0 +1,37 @@
+{
+ "law_id": "personal-data",
+ "matsne_id": 5827307,
+ "title": "პერსონალურ მონაცემთა დაცვის შესახებ",
+ "number": "3144-XIმს-Xმპ",
+ "adopted": "14/06/2023",
+ "doc_type": "საქართველოს კანონი",
+ "registration_code": "010100000.05.001.020936",
+ "version_label": "კონსოლიდირებული ვერსია (საბოლოო)",
+ "versions_count": 10,
+ "publication_date": "10/06/2026",
+ "publication_index": 9,
+ "pdf_path": "/ka/document/download/5827307/9/ge/pdf",
+ "lost_force": false,
+ "unanchored_headings": [],
+ "doubtful_spaces": {
+  "dropped at edge": 739
+ },
+ "pending_without_open_bracket": [],
+ "title_lines": [
+  "საქართველოს კანონი",
+  "პერსონალურ მონაცემთა დაცვის შესახებ"
+ ],
+ "closing_lines": [
+  "საქართველოს პრეზიდენტი | სალომე ზურაბიშვილი",
+  "თბილისი,",
+  "14 ივნისი 2023 წ.",
+  "N3144-XIმს-Xმპ"
+ ],
+ "raw_html": "20261124T153939Z_personal-data-5827307_8f433a23.html",
+ "raw_html_sha256": "8f433a2317240e2f8dc3f9502b7ff310144d98853adaf13cec364c3807f108b6",
+ "raw_pdf": "20261124T182542Z_personal-data-5827307-v9_6dbfdc34.pdf",
+ "raw_pdf_sha256": "6dbfdc34ca990102e35dfb5fc6f87795be1757ceb63f2b6b7b74e4081c857eb2",
+ "fetched_at": "2026-11-24T15:39:39.551964+00:00",
+ "parser_version": "0.1.0",
+ "embedding_model": "nkatsitadze/georgian-e5-small"
+}
