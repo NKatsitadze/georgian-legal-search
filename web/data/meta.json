@@ -3,7 +3,6 @@
  "checked": "2026-11-30",
  "model": "nkatsitadze/georgian-e5-small-lite",
  "dims": 384,
- "chunks": 3746,
  "laws": [
   {
    "id": "labor-code",

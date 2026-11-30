@@ -1,3 +1,5 @@
+// RETIRED 2026-11-30: measures the old in-browser search (web/search.js + web/data/chunks.json, vectors.i8),
+// removed when search moved to Pinecone. Runs only on a checkout from before that change.
 // Rankings for the AI-rewrite experiment, computed with the site's own search code (web/search.js).
 //   node rewrite_eval.mjs <in.json: {question: rewrite}> <out.json>
 // Variants: original question only, rewrite only, both fused (RRF over the four lists), and both with the

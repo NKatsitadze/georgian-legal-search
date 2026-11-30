@@ -8,9 +8,10 @@ newer consolidated version than data/processed:
   - build it (all quality checks, PDF cross-check);
   - checks 1–9 pass: embed it, replace the old version, and open an issue asking Nika for the eye check (check 10);
   - a check fails: keep the old version live, remove the failed build, and open an issue with the report.
-Then rebuild web/data. The "last checked" date on the site moves only if all 7 laws were checked. When a new
-version was published and HF_TOKEN is set (GitHub secret), the Hugging Face dataset nkatsitadze/georgian-laws is
-updated too.
+Then rebuild web/data and bring the Pinecone search index up to date (pinecone_sync.sync: uploads every law whose
+records changed since the last sync, so a failed day is repaired the next day; needs PINECONE_API_KEY). The "last
+checked" date on the site moves only if all 7 laws were checked. When a new version was published and HF_TOKEN is
+set (GitHub secret), the Hugging Face dataset nkatsitadze/georgian-laws is updated too.
 Decision (2026-11-30): new versions go live automatically when checks 1–9 pass; the eye check follows via issue.
 """
 
@@ -24,7 +25,7 @@ import subprocess
 import traceback
 from datetime import date
 
-from . import hf_release, webdata
+from . import hf_release, pinecone_sync, webdata
 from .build import EYE_CHECK_DIR, PROCESSED, ROOT, build
 from .embed import embed
 from .laws import LAWS
@@ -86,6 +87,12 @@ def run() -> list[dict]:
             print(f"{law_id}: ERROR {e}")
     prev = json.loads((webdata.OUT / "meta.json").read_text(encoding="utf-8")).get("checked")
     webdata.build(checked=date.today().isoformat() if all_checked else prev)
+    try:  # the search index (main search source); data/processed in git stays the backup
+        pinecone_sync.sync()
+    except Exception:
+        issues.append({"title": "Update error: Pinecone sync",
+                       "body": f"The search index could not be updated, so search may show older text than the article "
+                               f"view. The next daily run retries.\n\n```\n{traceback.format_exc()[-6000:]}\n```"})
     published = [i for i in issues if i["title"].startswith("Eye check:")]
     if published and os.environ.get("HF_TOKEN"):  # keep the Hugging Face laws dataset current
         try:

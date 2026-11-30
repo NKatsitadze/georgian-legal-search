@@ -1,3 +1,5 @@
+// RETIRED 2026-11-30: measures the old in-browser search (web/search.js + web/data/chunks.json, vectors.i8),
+// removed when search moved to Pinecone. Runs only on a checkout from before that change.
 // End-to-end check of the site's search: the real web/search.js + web/data files + the lite model through
 // Transformers.js. Writes each question's top-20 article ranking for Python to score (legal_ai.apppath --site).
 //   node parity.mjs <questions.json: array of strings> <out.json>

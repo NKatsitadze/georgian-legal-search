@@ -1,0 +1,37 @@
+{
+ "labor-code": {
+  "sync_id": "e6c919cbf7c4fb78",
+  "version": 29,
+  "records": 111
+ },
+ "tax-code": {
+  "sync_id": "01e0b4cd6b3fc137",
+  "version": 248,
+  "records": 637
+ },
+ "civil-code": {
+  "sync_id": "dca571781fc21af1",
+  "version": 140,
+  "records": 1467
+ },
+ "admin-offences-code": {
+  "sync_id": "5290b31a79404bd4",
+  "version": 643,
+  "records": 1031
+ },
+ "consumer-rights": {
+  "sync_id": "2bc334eeeeb22492",
+  "version": 3,
+  "records": 64
+ },
+ "personal-data": {
+  "sync_id": "a01efa0e3c74f8d9",
+  "version": 9,
+  "records": 134
+ },
+ "entrepreneurs": {
+  "sync_id": "378a6cf78b33c159",
+  "version": 13,
+  "records": 323
+ }
+}
