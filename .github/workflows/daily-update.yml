@@ -1,6 +1,7 @@
 # Daily law update (Phase 5, decision 2026-11-30): check matsne for new versions of the 7 laws; publish a new
 # version when the automatic checks 1–9 pass and open an issue for the eye check (check 10); a failed check keeps
-# the old version live and opens an issue. The commit makes Vercel redeploy the site.
+# the old version live and opens an issue. The Pinecone search index is synced in the same run; the commit
+# makes Vercel redeploy the site (with the updated BM25 vocabulary, web/api/_bm25.json).
 name: Daily law update
 
 on:
@@ -31,12 +32,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}  # optional: updates huggingface.co/datasets/nkatsitadze/georgian-laws
+          PINECONE_API_KEY: ${{ secrets.PINECONE_API_KEY }}  # the search index (pinecone_sync)
         run: uv run python -m legal_ai.update --issues
       - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A data/processed web quality/eye-check
+          git add -A data/processed data/pinecone_state.json web quality/eye-check
           if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
           git commit -m "Daily law update $(date -u +%F)"
           git push

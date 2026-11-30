@@ -1,6 +1,8 @@
 // Browser smoke test of the site (default http://localhost:8765; pass a URL as the second argument): real Chrome, real model download, one search,
 // one article. Screenshots go to the folder given as the first argument.
 import puppeteer from "puppeteer-core";
+// Protected Vercel previews: with VERCEL_BYPASS set, the first visit sets Vercel's bypass cookie.
+const bypass = async (page, url) => { if (process.env.VERCEL_BYPASS) await page.goto(`${url}?x-vercel-protection-bypass=${process.env.VERCEL_BYPASS}&x-vercel-set-bypass-cookie=true`); };
 const out = process.argv[2];
 const SITE = process.argv[3] || "http://localhost:8765/";
 const browser = await puppeteer.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", headless: true });
@@ -10,6 +12,7 @@ for (const [name, vp] of [["desktop", { width: 1280, height: 900 }], ["phone", {
   page.on("pageerror", (e) => errors.push(`${name}: ${e.message}`));
   page.on("console", (m) => m.type() === "error" && errors.push(`${name} console: ${m.text()}`));
   await page.setViewport(vp);
+  await bypass(page, SITE);
   await page.goto(SITE, { waitUntil: "networkidle0" });
   await page.screenshot({ path: `${out}/${name}-start.png` });
   const t0 = Date.now();

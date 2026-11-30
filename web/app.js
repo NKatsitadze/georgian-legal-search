@@ -1,7 +1,5 @@
-// The search page. Everything runs in the visitor's browser: nothing is sent anywhere except the one-time
-// download of the model files from Hugging Face. Search logic lives in search.js (tested against the benchmark).
-import { BM25, denseSearch, fuse, byArticle, tokens } from "./search.js";
-
+// The search page. The question is embedded here, in the browser, by the e5 model; the search itself runs on
+// the server (api/ask.js, over Pinecone), together with the AI rewrite (api/rewrite.js).
 const TRANSFORMERS = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2";
 const SHOW = 10; // articles per search
 const EXAMPLES = [
@@ -16,19 +14,19 @@ const $ = (s) => document.querySelector(s);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const say = (text, err) => { const s = $("#status"); s.textContent = text; s.classList.toggle("err", !!err); };
 
-let meta, chunks, vectors, scales, bm25, extract, lawById = {};
+let meta, extract, lawById = {};
 const articleCache = {};
 
-function fmtDate(iso) { const [y, m, d] = iso.split("-"); return `${d}.${m}.${y}`; }
+function fmtDate(iso) { if (!iso) return ""; const [y, m, d] = iso.split("-"); return `${d}.${m}.${y}`; }
+// Word prefixes, as the keyword search uses them (for highlighting matched words).
+function tokens(text) { return (text.toLowerCase().match(/[ა-ჰ]+|[a-z]+|\d+/g) || []).map((w) => w.slice(0, 6)); }
 
 async function loadData() {
-  const get = (p) => fetch(`data/${p}`).then((r) => { if (!r.ok) throw new Error(p); return r; });
-  meta = await (await get("meta.json")).json();
+  const r = await fetch("data/meta.json");
+  if (!r.ok) throw new Error("meta.json");
+  meta = await r.json();
   meta.laws.forEach((l) => { lawById[l.id] = l; });
   renderAbout();
-  const [c, v, s] = await Promise.all([get("chunks.json").then((r) => r.json()), get("vectors.i8").then((r) => r.arrayBuffer()), get("scales.f32").then((r) => r.arrayBuffer())]);
-  chunks = c; vectors = new Int8Array(v); scales = new Float32Array(s);
-  bm25 = new BM25(chunks.map((x) => `${x[1]}\n${x[2]}`));
 }
 
 let modelPromise = null;
@@ -80,9 +78,27 @@ async function getRewrite(q) {
   } catch { return null; } finally { clearTimeout(timer); }
 }
 
-async function lists(text) {
-  const v = (await extract(text, { pooling: "mean", normalize: true })).data;
-  return [denseSearch(v, vectors, scales, meta.dims), bm25.search(text)];
+async function embed(text) {
+  return Array.from((await extract(text, { pooling: "mean", normalize: true })).data);
+}
+
+// api/ask answers with NDJSON events, one per line; `on(event)` gets each as soon as it arrives.
+async function ask(body, on) {
+  const r = await fetch("api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  if (!r.ok || !r.body) throw new Error(`ask ${r.status}`);
+  const reader = r.body.pipeThrough(new TextDecoderStream()).getReader();
+  let buf = "";
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buf += value;
+    let nl;
+    while ((nl = buf.indexOf("\n")) >= 0) {
+      const line = buf.slice(0, nl).trim();
+      buf = buf.slice(nl + 1);
+      if (line) on(JSON.parse(line));
+    }
+  }
 }
 
 async function search(q) {
@@ -96,16 +112,18 @@ async function search(q) {
   $("#go").disabled = true;
   const rewriting = getRewrite(q); // runs while the page prepares its own search
   try {
-    if (!chunks) { say("მონაცემები იტვირთება…"); await dataReady; }
+    if (!meta) { say("მონაცემები იტვირთება…"); await dataReady; }
     await loadModel();
     say("ვეძებ…");
-    const own = await lists(q);
+    const qvec = await embed(q);
     const rw = await rewriting;
-    let order;
-    if (rw) { const legal = await lists(rw); order = fuse([...own, ...legal, ...legal]); } // rewrite counts twice
-    else order = fuse(own);
-    render(q, byArticle(order, chunks, SHOW), rw);
-    say("");
+    const rwvec = rw ? await embed(rw) : null;
+    let got = false;
+    await ask({ q, qvec, rw, rwvec }, (ev) => {
+      if (ev.type === "results") { got = true; render(q, ev.items.slice(0, SHOW), rw); say(""); }
+      else if (ev.type === "error") throw new Error(ev.error);
+    });
+    if (!got) throw new Error("no results event");
   } catch (e) {
     console.error(e);
     if (!$("#status").classList.contains("err")) say("ძიება ვერ შესრულდა. სცადეთ თავიდან.", true);
@@ -123,8 +141,9 @@ function render(q, hits, rw) {
   }
   box.append(el("p", "more", "ყველაზე შესაბამისი მუხლები, პირველი ყველაზე ახლოს არის შეკითხვასთან. წაიკითხეთ სრული ტექსტი: ერთი მუხლი შეიძლება სხვას მიუთითებდეს."));
   for (const h of hits) {
-    const [aid, header, text, status, from] = chunks[h.chunks[0]];
-    const law = lawById[aid.split(":")[0]];
+    const { article: aid, header, text, status, from } = h;
+    const law = lawById[h.law] || lawById[aid.split(":")[0]];
+    if (!law) continue;
     const title = header.split(" | ").pop();
     const card = el("article", "hit");
     const top = el("div", "hit-top");
@@ -134,8 +153,8 @@ function render(q, hits, rw) {
     top.append(el("span", `badge ${status === "in_force_new" ? "in_force" : status}`, label));
     card.append(top, el("h3", null, title));
     const snip = el("p", "snip");
-    if (status === "pending") snip.append(el("span", "future", `მომავალი რედაქცია (ძალაში შედის ${fmtDate(from)}):`));
-    if (status === "in_force_new") snip.append(el("span", "future", `ახალი რედაქცია (ძალაშია ${fmtDate(from)}-დან):`));
+    if (status === "pending") snip.append(el("span", "future", from ? `მომავალი რედაქცია (ძალაში შედის ${fmtDate(from)}):` : "მომავალი რედაქცია:"));
+    if (status === "in_force_new" && from) snip.append(el("span", "future", `ახალი რედაქცია (ძალაშია ${fmtDate(from)}-დან):`));
     snip.append(highlight(clip(text), qtoks));
     card.append(snip);
     const act = el("div", "actions");

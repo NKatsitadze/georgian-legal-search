@@ -2,6 +2,10 @@
   "name": "georgian-legal-ai-web",
   "private": true,
   "type": "module",
-  "description": "Static search site; api/rewrite.js is the only server code (Vercel function).",
-  "dependencies": { "@anthropic-ai/sdk": "1.8.0" }
+  "description": "Search site: static page + Vercel functions in api/ (rewrite, ask) over a Pinecone index.",
+  "engines": { "node": "22.x" },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.8.0",
+    "@pinecone-database/pinecone": "9.2.0"
+  }
 }
