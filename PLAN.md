@@ -24,6 +24,17 @@ Claims to re-verify before they go into anything public (Phase 7): that none of 
 publish accuracy; that no Georgian law dataset exists on Hugging Face (a name search on 2026-11-24 found
 none); the MTEB task count.
 
+**Re-verified 2026-11-30:**
+- **Corrected: a Georgian law dataset does exist.** `endomorphosis/ipfs_georgia_laws` (created 2026-09-04) and
+  its packaged version `justicedao/ipfs_georgia_laws_ir` (2026-09-14): ~1,710 laws, ~39,500 articles, ka/en/ru,
+  BM25 + English gte-small vectors, no questions or relevance labels, no described quality checks. So the claim
+  is not "the first Georgian law dataset" but: a quality-checked (HTML vs PDF, 10 checks, eye checks), versioned,
+  daily-updated dataset of 7 laws, and **the first Georgian legal retrieval benchmark** (none other found on HF).
+- MTEB (2.27.27) has **3** Georgian retrieval tasks (GeorgianFAQ, Belebele, WebFAQ; 5 when counting Belebele's
+  directions separately), none legal.
+- No published accuracy figures were found for Mekanone AI, KnowHow AI, Paralegal.ge, CaucaServe or Lawformer
+  (web search; say "we found none", not "they have none").
+
 ---
 
 ## Decisions made
@@ -55,9 +66,9 @@ Vercel function; the site searches with both (test nDCG@10 0.70 vs 0.50). Spendi
 - [ ] **Exact matsne document for each law**: candidates found 2026-11-24 (table in
   [docs/matsne-structure.md](docs/matsne-structure.md)); Nika confirms the 7 IDs.
 - [x] **Test set size** (confirmed 2026-11-24): ~300 questions (about 5 hours of review in several sittings).
-- [x] **Email the Legislative Herald** (confirmed 2026-11-24) asking for written confirmation that
+- [x] ~~**Email the Legislative Herald**~~ (dropped 2026-11-30 by Nika; was confirmed 2026-11-24) asking for written confirmation that
   publishing the 7 laws as a dataset and checking them daily is fine. Claude drafts it; send before Phase 7.
-- [ ] License for our own additions (test questions, labels, metadata): suggest CC BY 4.0. Decide in Phase 7.
+- [x] License (2026-11-30): code MIT; our own additions (questions, labels, metadata) CC BY 4.0.
 - [x] App for v1 (2026-11-30): **option A**, a free search-only site; no LLM calls, so no API budget. The assistant
   (Phase 4) is deferred; Claude reranking is documented as the measured upgrade path.
 
@@ -569,6 +580,18 @@ The rest of this phase describes the assistant version (deferred):
 - Vercel Hobby plan: keep it free and non-commercial (no ads or paid features).
 
 ### Phase 7: Publish
+**Progress (2026-11-30):** licenses decided (code MIT, our additions CC BY 4.0; LICENSE + README). Datasets
+published (decision: publish now, email in parallel): https://huggingface.co/datasets/nkatsitadze/georgian-laws
+(3,297 articles, current versions) and https://huggingface.co/datasets/nkatsitadze/georgian-legal-retrieval
+(MTEB layout: corpus 2,852, queries 238, qrels dev 134 / test 235, plus all 298 questions); built by
+`src/legal_ai/hf_release.py`, both load with `datasets` from the Hub. The daily job re-uploads georgian-laws when a
+law changes (needs the GitHub secret HF_TOKEN). MTEB task file + check in `benchmark/mteb_task/` (georgian-e5-small
+test nDCG@10 0.4547 through mteb itself); the pull request goes from Nika's account (steps in its README).
+Decision (2026-11-30): **no email to the Legislative Herald and no MTEB pull request** (Nika). The draft stays in
+`docs/legislative-herald-email.md`, unused; the cards now say only that any part will be removed on objection.
+The MTEB task file stays in the repo for anyone who wants to run it.
+Open: HF_TOKEN secret; demo video and portfolio post.
+
 - Re-verify the positioning claims (see top).
 - Dataset on Hugging Face: datasheet, license note (law texts not copyrighted; our additions CC BY 4.0
   or as decided), database-right note, snapshot date.

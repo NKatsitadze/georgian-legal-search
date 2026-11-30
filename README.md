@@ -44,6 +44,16 @@ Building the laws (`uv run python -m legal_ai.build <law_id>`) downloads from ma
 
 ## Licenses
 
-The law texts are not protected by copyright in Georgia (Law on Copyright and Neighbouring Rights, Art. 8(1)(a)).
-The license for this project's own code and additions (questions, labels, metadata) is still to be decided.
-The search model georgian-e5-small is MIT; bge-m3 is MIT and bge-reranker-v2-m3 is Apache-2.0.
+- **Code:** MIT ([LICENSE](LICENSE)).
+- **Our own additions** (questions, answers, relevance labels, structure and metadata): CC BY 4.0. Please credit
+  "Georgian Legal AI (github.com/NKatsitadze/georgian-legal-ai)".
+- **The law texts** are not protected by copyright in Georgia (Law on Copyright and Neighbouring Rights,
+  Art. 8(1)(a)). Source: Legislative Herald of Georgia, [matsne.gov.ge](https://matsne.gov.ge), which holds a
+  database right (Art. 54); this project uses 7 laws, an insubstantial part (Art. 55(1)). If the Legislative
+  Herald objects to any part, it will be removed.
+- Models used: georgian-e5-small (MIT), bge-m3 (MIT), bge-reranker-v2-m3 (Apache-2.0).
+
+## Datasets
+
+- [nkatsitadze/georgian-laws](https://huggingface.co/datasets/nkatsitadze/georgian-laws): the 7 laws by article, kept up to date.
+- [nkatsitadze/georgian-legal-retrieval](https://huggingface.co/datasets/nkatsitadze/georgian-legal-retrieval): the benchmark (MTEB format).

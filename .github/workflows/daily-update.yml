@@ -30,6 +30,7 @@ jobs:
       - name: Check matsne, publish new versions, rebuild the site data
         env:
           GH_TOKEN: ${{ github.token }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}  # optional: updates huggingface.co/datasets/nkatsitadze/georgian-laws
         run: uv run python -m legal_ai.update --issues
       - name: Commit and push
         run: |
@@ -39,3 +40,7 @@ jobs:
           if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
           git commit -m "Daily law update $(date -u +%F)"
           git push
+      - name: Check the Hugging Face token (uploads nothing)
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: uv run python -m legal_ai.hf_check

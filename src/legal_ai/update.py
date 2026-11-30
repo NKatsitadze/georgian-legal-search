@@ -8,7 +8,9 @@ newer consolidated version than data/processed:
   - build it (all quality checks, PDF cross-check);
   - checks 1–9 pass: embed it, replace the old version, and open an issue asking Nika for the eye check (check 10);
   - a check fails: keep the old version live, remove the failed build, and open an issue with the report.
-Then rebuild web/data. The "last checked" date on the site moves only if all 7 laws were checked.
+Then rebuild web/data. The "last checked" date on the site moves only if all 7 laws were checked. When a new
+version was published and HF_TOKEN is set (GitHub secret), the Hugging Face dataset nkatsitadze/georgian-laws is
+updated too.
 Decision (2026-11-30): new versions go live automatically when checks 1–9 pass; the eye check follows via issue.
 """
 
@@ -16,12 +18,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import traceback
 from datetime import date
 
-from . import webdata
+from . import hf_release, webdata
 from .build import EYE_CHECK_DIR, PROCESSED, ROOT, build
 from .embed import embed
 from .laws import LAWS
@@ -83,6 +86,15 @@ def run() -> list[dict]:
             print(f"{law_id}: ERROR {e}")
     prev = json.loads((webdata.OUT / "meta.json").read_text(encoding="utf-8")).get("checked")
     webdata.build(checked=date.today().isoformat() if all_checked else prev)
+    published = [i for i in issues if i["title"].startswith("Eye check:")]
+    if published and os.environ.get("HF_TOKEN"):  # keep the Hugging Face laws dataset current
+        try:
+            hf_release.laws_release()
+            hf_release.upload(["georgian-laws"])
+        except Exception:
+            issues.append({"title": "Update error: Hugging Face upload",
+                           "body": f"The new law version is live on the site, but the dataset upload failed:\n\n```\n"
+                                   f"{traceback.format_exc()[-6000:]}\n```"})
     return issues
 
 
