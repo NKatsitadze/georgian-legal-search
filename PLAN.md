@@ -37,7 +37,9 @@ none); the MTEB task count.
 | Answer style | **Explain what the law says, with citations. Never advise a person on their own case.** Required by Anthropic's usage policy unless a qualified lawyer reviews every answer (see Phase 0 results). *Nika to confirm.* |
 | Database | ~~MongoDB Atlas~~ **none for v1** (decision 2026-11-30): search runs in the visitor's browser over static files (see Phase 6). Atlas stays the choice if a server-side database is ever needed |
 | Search model | georgian-e5-small, compared against bge-m3 and keyword search in Phase 3. The winner must also be affordable to run in the app |
-| LLM | **none in the public v1** (decision 2026-11-30, option A: free, search only). Claude Haiku reranking measured in Phase 3 (test nDCG@10 0.82 vs 0.51 for the free setup) and shown in the demo video and benchmark; the answering assistant (Phase 4) is deferred |
+| LLM | **query rewrite only** (decision 2026-11-30): Claude Haiku 5.5 turns the question into legal wording on a
+Vercel function; the site searches with both (test nDCG@10 0.70 vs 0.50). Spending capped by prepaid credit
+(auto-reload off). No AI-written answers; the assistant (Phase 4) is deferred |
 | App | static search site (no server), free hosting (GitHub Pages or Vercel), georgian-e5-small-lite in the browser + BM25, results link to the exact article and its matsne version |
 | Updates | daily GitHub Actions job, no redeploys (see Phase 5) |
 | Test questions | drafted by Claude, **every one reviewed by Nika** on a review page |
@@ -512,7 +514,19 @@ A separate script runs daily on GitHub Actions:
 Headless Chrome smoke test (`experiments/apppath/smoke.mjs`, desktop + phone): first search ~9 s including
 the one-time model download, later searches ~40 ms, no page errors. Example questions on the page were
 chosen from ones that find the right article (an online-return example did not and was replaced).
-Open: hosting (needs a GitHub repo), Nika's read of the Georgian UI text.
+Hosted on Vercel (https://georgian-legal-ai-web.vercel.app, root directory `web`), deployed on every push.
+Open: Nika's read of the Georgian UI text.
+
+**AI rewrite (2026-11-30, option 2 light).** Story-style questions ("a car hit me, he doesn't answer the phone")
+contain no legal words, so neither the free search nor bge-m3 + reranker found the right articles (Civil 999,
+1008 not in the top 100). Claude Haiku 5.5 rewrites the question into legal wording (`prompts/rewrite.md`,
+`src/legal_ai/rewrite.py`, server code `web/api/rewrite.js`); the page searches with the question and the
+rewrite and fuses them, the rewrite's lists counted twice. Dev (85): nDCG@10 0.558 → 0.713, hit@5 0.69 → 0.81;
+first run failed because Haiku 5.5 thinks by default and a 200-token cap left 37 of 85 answers empty (fixed:
+thinking disabled, stop_reason checked). **Test (153, run once): nDCG@10 0.504 → 0.701 (+0.196, CI +0.145…
++0.247), hit@5 0.61 → 0.85** (pooled labels: 0.709 / 0.86). Cost ~$0.00014 and ~1.6 s per search. Limits:
+prepaid credit with auto-reload off (hard cap), 30 requests per visitor per 10 min, other sites refused, no
+logs. Any failure or >6 s falls back to the free search. The page says that questions go to Anthropic.
 
 The rest of this phase describes the assistant version (deferred):
 - Next.js chat interface in Georgian, streaming answers. Citations appear as clickable chips only

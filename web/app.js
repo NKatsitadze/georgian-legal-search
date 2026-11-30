@@ -66,6 +66,25 @@ function highlight(text, qtoks) {
 
 function clip(text, n = 420) { return text.length <= n ? text : text.slice(0, text.lastIndexOf(" ", n) > 200 ? text.lastIndexOf(" ", n) : n) + " …"; }
 
+// AI rewrite (api/rewrite.js): Claude turns the everyday question into the legal wording the articles use.
+// Measured on the dev questions: searching with both the question and the rewrite (rewrite counted twice)
+// raised nDCG@10 from 0.56 to 0.71. Any failure or a slow answer falls back to the plain search.
+async function getRewrite(q) {
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 6000);
+  try {
+    const r = await fetch("api/rewrite", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ q }), signal: ctl.signal });
+    if (!r.ok) return null;
+    const j = await r.json();
+    return typeof j.rewrite === "string" && j.rewrite.trim() ? j.rewrite.trim() : null;
+  } catch { return null; } finally { clearTimeout(timer); }
+}
+
+async function lists(text) {
+  const v = (await extract(text, { pooling: "mean", normalize: true })).data;
+  return [denseSearch(v, vectors, scales, meta.dims), bm25.search(text)];
+}
+
 async function search(q) {
   q = q.trim().slice(0, 500);
   if (!q) return;
@@ -75,13 +94,17 @@ async function search(q) {
     return;
   }
   $("#go").disabled = true;
+  const rewriting = getRewrite(q); // runs while the page prepares its own search
   try {
     if (!chunks) { say("მონაცემები იტვირთება…"); await dataReady; }
     await loadModel();
     say("ვეძებ…");
-    const v = (await extract(q, { pooling: "mean", normalize: true })).data;
-    const order = fuse([denseSearch(v, vectors, scales, meta.dims), bm25.search(q)]);
-    render(q, byArticle(order, chunks, SHOW));
+    const own = await lists(q);
+    const rw = await rewriting;
+    let order;
+    if (rw) { const legal = await lists(rw); order = fuse([...own, ...legal, ...legal]); } // rewrite counts twice
+    else order = fuse(own);
+    render(q, byArticle(order, chunks, SHOW), rw);
     say("");
   } catch (e) {
     console.error(e);
@@ -89,10 +112,15 @@ async function search(q) {
   } finally { $("#go").disabled = false; }
 }
 
-function render(q, hits) {
-  const box = $("#results"), qtoks = tokens(q);
+function render(q, hits, rw) {
+  const box = $("#results"), qtoks = tokens(q + (rw ? " " + rw : ""));
   box.replaceChildren();
   if (!hits.length) { box.append(el("p", "note", "შესაბამისი მუხლი ვერ მოიძებნა. სცადეთ სხვა სიტყვებით.")); return; }
+  if (rw) {
+    const p = el("p", "rw");
+    p.append(el("span", "rw-label", "ძიებას დაემატა სამართლებრივი ტერმინები (Claude):"), " ", rw);
+    box.append(p);
+  }
   box.append(el("p", "more", "ყველაზე შესაბამისი მუხლები, პირველი ყველაზე ახლოს არის შეკითხვასთან. წაიკითხეთ სრული ტექსტი: ერთი მუხლი შეიძლება სხვას მიუთითებდეს."));
   for (const h of hits) {
     const [aid, header, text, status, from] = chunks[h.chunks[0]];

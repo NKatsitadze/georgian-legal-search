@@ -11,3 +11,4 @@ experiments/llmrerank/tasks/
 experiments/pool/tasks/
 experiments/apppath/node_modules/
 experiments/apppath/*.f32
+web/node_modules/
