@@ -1,0 +1,12 @@
+/Users/nikakatsitadze/Desktop/ai project/georgian-legal-ai/experiments/pool/tasks/p007.json
+/Users/nikakatsitadze/Desktop/ai project/georgian-legal-ai/experiments/pool/tasks/p027.json
+/Users/nikakatsitadze/Desktop/ai project/georgian-legal-ai/experiments/pool/tasks/p047.json
+/Users/nikakatsitadze/Desktop/ai project/georgian-legal-ai/experiments/pool/tasks/p067.json
+/Users/nikakatsitadze/Desktop/ai project/georgian-legal-ai/experiments/pool/tasks/p087.json
+/Users/nikakatsitadze/Desktop/ai project/georgian-legal-ai/experiments/pool/tasks/p107.json
+/Users/nikakatsitadze/Desktop/ai project/georgian-legal-ai/experiments/pool/tasks/p127.json
+/Users/nikakatsitadze/Desktop/ai project/georgian-legal-ai/experiments/pool/tasks/p147.json
+/Users/nikakatsitadze/Desktop/ai project/georgian-legal-ai/experiments/pool/tasks/p167.json
+/Users/nikakatsitadze/Desktop/ai project/georgian-legal-ai/experiments/pool/tasks/p187.json
+/Users/nikakatsitadze/Desktop/ai project/georgian-legal-ai/experiments/pool/tasks/p207.json
+/Users/nikakatsitadze/Desktop/ai project/georgian-legal-ai/experiments/pool/tasks/p227.json

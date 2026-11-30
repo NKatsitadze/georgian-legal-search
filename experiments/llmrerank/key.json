@@ -1,426 +1,766 @@
 {
  "t001": {
-  "id": "single:admin-offences-code:55.4",
+  "id": "single:entrepreneurs:111",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t002": {
-  "id": "single:civil-code:729",
+  "id": "single:entrepreneurs:40",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t003": {
-  "id": "multi:admin-offences-code:100.2+5",
+  "id": "single:admin-offences-code:289",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t004": {
-  "id": "multi:entrepreneurs:69+3",
+  "id": "multi:tax-code:98+2",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t005": {
-  "id": "single:labor-code:38",
+  "id": "multi:consumer-rights:16+4",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t006": {
-  "id": "single:admin-offences-code:179.3",
+  "id": "multi:admin-offences-code:152.6+4",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t007": {
-  "id": "single:labor-code:5",
+  "id": "single:labor-code:69",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t008": {
-  "id": "multi:personal-data:24+4",
+  "id": "multi:labor-code:49+3",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t009": {
-  "id": "multi:admin-offences-code:175.2+3",
+  "id": "multi:labor-code:7+3",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t010": {
-  "id": "single:admin-offences-code:25",
+  "id": "single:tax-code:267",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t011": {
-  "id": "single:personal-data:33",
+  "id": "multi:admin-offences-code:291+3",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t012": {
-  "id": "multi:tax-code:22+3",
+  "id": "multi:civil-code:183+3",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t013": {
-  "id": "single:tax-code:98.2",
+  "id": "multi:civil-code:758+3",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t014": {
-  "id": "multi:tax-code:202+3",
+  "id": "multi:tax-code:292+3",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t015": {
-  "id": "single:civil-code:839",
+  "id": "multi:entrepreneurs:49+4",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t016": {
-  "id": "multi:labor-code:61+3",
+  "id": "multi:labor-code:55+3",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t017": {
-  "id": "single:consumer-rights:10",
+  "id": "single:consumer-rights:21",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t018": {
-  "id": "single:civil-code:423",
+  "id": "single:entrepreneurs:20",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t019": {
-  "id": "multi:civil-code:242+3",
+  "id": "single:consumer-rights:24",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t020": {
-  "id": "single:civil-code:597",
+  "id": "single:personal-data:38",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t021": {
-  "id": "single:tax-code:155",
+  "id": "single:tax-code:286",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t022": {
-  "id": "single:entrepreneurs:187",
+  "id": "single:admin-offences-code:249",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t023": {
-  "id": "single:civil-code:811",
+  "id": "multi:admin-offences-code:239+2",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t024": {
-  "id": "single:civil-code:827",
+  "id": "single:civil-code:192",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t025": {
-  "id": "single:consumer-rights:15",
+  "id": "multi:entrepreneurs:160+5",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t026": {
-  "id": "multi:civil-code:870+4",
+  "id": "single:entrepreneurs:34",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t027": {
-  "id": "multi:personal-data:50+4",
+  "id": "multi:labor-code:65+4",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t028": {
-  "id": "single:admin-offences-code:163",
+  "id": "single:civil-code:843.2",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t029": {
-  "id": "multi:entrepreneurs:94+4",
+  "id": "single:admin-offences-code:152.3",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t030": {
-  "id": "multi:labor-code:79+3",
+  "id": "single:admin-offences-code:49",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t031": {
-  "id": "single:labor-code:22",
+  "id": "single:entrepreneurs:200",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t032": {
-  "id": "multi:consumer-rights:5+3",
+  "id": "single:tax-code:168",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t033": {
-  "id": "single:labor-code:77",
+  "id": "single:admin-offences-code:116.8",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t034": {
-  "id": "single:personal-data:29",
+  "id": "single:tax-code:124",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t035": {
-  "id": "single:civil-code:1128",
+  "id": "single:entrepreneurs:140",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t036": {
-  "id": "multi:personal-data:39+3",
+  "id": "single:civil-code:818",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t037": {
-  "id": "single:tax-code:163.1",
+  "id": "single:labor-code:55",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t038": {
-  "id": "single:civil-code:453",
+  "id": "single:consumer-rights:14",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t039": {
-  "id": "single:personal-data:2",
+  "id": "multi:admin-offences-code:18+3",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t040": {
-  "id": "single:tax-code:269",
+  "id": "single:tax-code:185",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t041": {
-  "id": "single:labor-code:42",
+  "id": "single:tax-code:161.1",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t042": {
-  "id": "single:tax-code:6",
+  "id": "single:labor-code:70",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t043": {
-  "id": "single:tax-code:68",
+  "id": "multi:entrepreneurs:5+4",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t044": {
-  "id": "single:entrepreneurs:10",
+  "id": "single:admin-offences-code:312",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t045": {
-  "id": "single:tax-code:100",
+  "id": "single:civil-code:317",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t046": {
-  "id": "single:admin-offences-code:254",
+  "id": "multi:tax-code:102+3",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t047": {
-  "id": "single:tax-code:165",
+  "id": "single:labor-code:45",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t048": {
-  "id": "multi:tax-code:153+2",
+  "id": "single:admin-offences-code:171.4",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t049": {
-  "id": "multi:labor-code:11+4",
+  "id": "single:civil-code:912",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t050": {
-  "id": "single:tax-code:164.1",
+  "id": "multi:admin-offences-code:262+4",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t051": {
-  "id": "single:admin-offences-code:281.1",
+  "id": "single:civil-code:441",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t052": {
-  "id": "multi:admin-offences-code:234+3",
+  "id": "multi:tax-code:15+4",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t053": {
-  "id": "single:entrepreneurs:58",
+  "id": "single:civil-code:49.3",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t054": {
-  "id": "single:entrepreneurs:15",
+  "id": "multi:labor-code:28+3",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t055": {
-  "id": "multi:tax-code:118+4",
+  "id": "single:labor-code:84",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t056": {
-  "id": "single:entrepreneurs:159",
+  "id": "single:personal-data:85",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t057": {
-  "id": "single:admin-offences-code:34",
+  "id": "single:consumer-rights:32",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t058": {
-  "id": "multi:admin-offences-code:281.1+3",
+  "id": "multi:admin-offences-code:272+3",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t059": {
-  "id": "single:admin-offences-code:39",
+  "id": "multi:entrepreneurs:80+4",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t060": {
-  "id": "single:entrepreneurs:86",
+  "id": "single:admin-offences-code:16",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t061": {
-  "id": "single:civil-code:246",
+  "id": "single:labor-code:75",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t062": {
-  "id": "multi:entrepreneurs:28+5",
+  "id": "single:civil-code:838",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t063": {
-  "id": "single:entrepreneurs:27",
+  "id": "single:tax-code:95.1",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t064": {
-  "id": "multi:entrepreneurs:56+3",
+  "id": "multi:tax-code:263+3",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t065": {
-  "id": "single:personal-data:77",
+  "id": "single:labor-code:48",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t066": {
-  "id": "single:consumer-rights:7",
+  "id": "single:tax-code:294",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t067": {
-  "id": "single:personal-data:28",
+  "id": "single:civil-code:253",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t068": {
-  "id": "single:admin-offences-code:100.1",
+  "id": "single:personal-data:37",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t069": {
-  "id": "multi:civil-code:408+3",
+  "id": "single:civil-code:726",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t070": {
-  "id": "single:consumer-rights:26",
+  "id": "single:admin-offences-code:303",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t071": {
-  "id": "single:consumer-rights:8",
+  "id": "multi:civil-code:900+3",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t072": {
-  "id": "multi:consumer-rights:11+3",
+  "id": "single:entrepreneurs:120",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t073": {
-  "id": "multi:admin-offences-code:299+3",
+  "id": "multi:consumer-rights:18+3",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t074": {
-  "id": "multi:tax-code:160.1+3",
+  "id": "single:labor-code:74",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t075": {
-  "id": "single:labor-code:31",
+  "id": "single:admin-offences-code:312.1",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t076": {
-  "id": "multi:civil-code:405+3",
+  "id": "single:labor-code:64",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t077": {
-  "id": "single:personal-data:56",
+  "id": "single:tax-code:206",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t078": {
-  "id": "single:civil-code:769",
+  "id": "multi:personal-data:1+2",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t079": {
-  "id": "multi:consumer-rights:25+2",
+  "id": "single:personal-data:59",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t080": {
-  "id": "single:labor-code:54",
+  "id": "multi:tax-code:241+5",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t081": {
-  "id": "multi:civil-code:70+3",
+  "id": "single:consumer-rights:4",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t082": {
-  "id": "multi:civil-code:400+3",
+  "id": "single:civil-code:1004",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t083": {
-  "id": "single:civil-code:898",
+  "id": "single:civil-code:910",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t084": {
-  "id": "multi:labor-code:20+4",
+  "id": "single:personal-data:13",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  },
  "t085": {
-  "id": "single:civil-code:33",
+  "id": "multi:civil-code:1305.3+3",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t086": {
+  "id": "single:consumer-rights:36",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t087": {
+  "id": "single:labor-code:2",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t088": {
+  "id": "single:personal-data:6",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t089": {
+  "id": "single:tax-code:9",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t090": {
+  "id": "multi:tax-code:305+4",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t091": {
+  "id": "single:admin-offences-code:285",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t092": {
+  "id": "single:entrepreneurs:92",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t093": {
+  "id": "single:admin-offences-code:288.3",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t094": {
+  "id": "multi:personal-data:9+3",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t095": {
+  "id": "single:tax-code:253",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t096": {
+  "id": "single:civil-code:1017",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t097": {
+  "id": "single:labor-code:27",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t098": {
+  "id": "single:admin-offences-code:310",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t099": {
+  "id": "multi:entrepreneurs:23+3",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t100": {
+  "id": "single:civil-code:447",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t101": {
+  "id": "multi:admin-offences-code:89+4",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t102": {
+  "id": "single:civil-code:1440",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t103": {
+  "id": "multi:civil-code:1172+5",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t104": {
+  "id": "single:consumer-rights:18",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t105": {
+  "id": "single:civil-code:127",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t106": {
+  "id": "single:personal-data:51",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t107": {
+  "id": "multi:tax-code:80+2",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t108": {
+  "id": "single:tax-code:298",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t109": {
+  "id": "single:civil-code:571",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t110": {
+  "id": "single:labor-code:59",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t111": {
+  "id": "single:civil-code:173",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t112": {
+  "id": "multi:civil-code:349+3",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t113": {
+  "id": "single:tax-code:122",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t114": {
+  "id": "single:civil-code:87",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t115": {
+  "id": "single:entrepreneurs:233",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t116": {
+  "id": "single:personal-data:17",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t117": {
+  "id": "multi:personal-data:70+4",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t118": {
+  "id": "single:civil-code:1454",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t119": {
+  "id": "single:personal-data:55",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t120": {
+  "id": "single:civil-code:1153",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t121": {
+  "id": "single:tax-code:39",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t122": {
+  "id": "single:admin-offences-code:231",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t123": {
+  "id": "multi:personal-data:18+5",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t124": {
+  "id": "single:tax-code:37",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t125": {
+  "id": "single:entrepreneurs:64",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t126": {
+  "id": "single:civil-code:1345",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t127": {
+  "id": "multi:admin-offences-code:288.4+3",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t128": {
+  "id": "single:admin-offences-code:270",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t129": {
+  "id": "single:tax-code:48",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t130": {
+  "id": "single:tax-code:79",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t131": {
+  "id": "single:personal-data:65",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t132": {
+  "id": "single:admin-offences-code:280",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t133": {
+  "id": "multi:labor-code:32+3",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t134": {
+  "id": "multi:civil-code:701+3",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t135": {
+  "id": "single:entrepreneurs:57",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t136": {
+  "id": "multi:consumer-rights:33+3",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t137": {
+  "id": "single:admin-offences-code:290.10",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t138": {
+  "id": "multi:civil-code:85+4",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t139": {
+  "id": "single:entrepreneurs:56",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t140": {
+  "id": "single:labor-code:14.1",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t141": {
+  "id": "multi:consumer-rights:21+3",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t142": {
+  "id": "multi:civil-code:1235+3",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t143": {
+  "id": "single:admin-offences-code:242",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t144": {
+  "id": "single:personal-data:54",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t145": {
+  "id": "multi:civil-code:618+3",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t146": {
+  "id": "single:consumer-rights:22",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t147": {
+  "id": "multi:entrepreneurs:112+5",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t148": {
+  "id": "single:tax-code:130",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t149": {
+  "id": "multi:civil-code:876+3",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t150": {
+  "id": "multi:civil-code:193+4",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t151": {
+  "id": "single:entrepreneurs:2",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t152": {
+  "id": "multi:personal-data:60+4",
+  "base": "hybrid-e5-bm25-prefix6",
+  "n": 50
+ },
+ "t153": {
+  "id": "single:civil-code:579",
   "base": "hybrid-e5-bm25-prefix6",
   "n": 50
  }

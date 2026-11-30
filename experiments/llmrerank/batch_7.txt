@@ -4,3 +4,8 @@
 /Users/nikakatsitadze/Desktop/ai project/georgian-legal-ai/experiments/llmrerank/tasks/t049.json
 /Users/nikakatsitadze/Desktop/ai project/georgian-legal-ai/experiments/llmrerank/tasks/t063.json
 /Users/nikakatsitadze/Desktop/ai project/georgian-legal-ai/experiments/llmrerank/tasks/t077.json
+/Users/nikakatsitadze/Desktop/ai project/georgian-legal-ai/experiments/llmrerank/tasks/t091.json
+/Users/nikakatsitadze/Desktop/ai project/georgian-legal-ai/experiments/llmrerank/tasks/t105.json
+/Users/nikakatsitadze/Desktop/ai project/georgian-legal-ai/experiments/llmrerank/tasks/t119.json
+/Users/nikakatsitadze/Desktop/ai project/georgian-legal-ai/experiments/llmrerank/tasks/t133.json
+/Users/nikakatsitadze/Desktop/ai project/georgian-legal-ai/experiments/llmrerank/tasks/t147.json

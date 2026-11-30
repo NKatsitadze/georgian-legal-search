@@ -1,0 +1,862 @@
+[
+ {
+  "question_id": "multi:entrepreneurs:80+4",
+  "article": "entrepreneurs:84",
+  "reason": "States that liquidators hold the managers' rights and duties and run the winding-up, adding to who manages the company but not needed beyond arts. 81 and 83."
+ },
+ {
+  "question_id": "multi:civil-code:870+4",
+  "article": "civil-code:626",
+  "reason": "General loan rule on a three-month termination period and early repayment of interest-bearing loans, related but displaced by the bank-credit articles."
+ },
+ {
+  "question_id": "single:civil-code:1004",
+  "article": "civil-code:408",
+  "reason": "States that an injured person can claim treatment costs (even in advance), but not who is liable."
+ },
+ {
+  "question_id": "single:tax-code:9",
+  "article": "tax-code:16",
+  "reason": "Defines supply of goods and services as including free-of-charge transfers, a related definition a lawyer would cite, but Article 9(3) alone settles the question."
+ },
+ {
+  "question_id": "single:labor-code:69",
+  "article": "labor-code:63",
+  "reason": "Defines the collective dispute and the mediation procedure that Article 69 refers to, but does not itself give the right to court enforcement."
+ },
+ {
+  "question_id": "single:labor-code:69",
+  "article": "labor-code:80",
+  "reason": "Makes non-performance of a mediated collective agreement a sanctionable offence, a related remedy, but does not address court enforcement."
+ },
+ {
+  "question_id": "single:personal-data:59",
+  "article": "admin-offences-code:236",
+  "reason": "Lists video and photo material as evidence in administrative offence proceedings generally, a closely related rule but not the data-protection procedure itself."
+ },
+ {
+  "question_id": "single:labor-code:2",
+  "article": "labor-code:8",
+  "reason": "Exception allowing special protective measures based on age or sex, a related rule a lawyer would cite but not needed for the answer."
+ },
+ {
+  "question_id": "single:labor-code:2",
+  "article": "labor-code:4",
+  "reason": "Defines discrimination including age and sex grounds and justified indirect criteria, supporting but not needed beyond the marked article."
+ },
+ {
+  "question_id": "multi:entrepreneurs:28+5",
+  "article": "entrepreneurs:33",
+  "reason": "Bars dividends that would cause insolvency, a related limit relevant to unlawful distribution but not the clawback rule itself."
+ },
+ {
+  "question_id": "multi:tax-code:160.1+3",
+  "article": "tax-code:165.2",
+  "reason": "States that the tax agent must calculate and pay VAT on reverse-charge operations without registering, supporting who pays, which 161 already settles."
+ },
+ {
+  "question_id": "single:tax-code:100",
+  "article": "tax-code:26.1",
+  "reason": "Defines the tourist enterprise whose hotel-apartment arrangement triggers the exclusion, useful context but not the answer itself."
+ },
+ {
+  "question_id": "single:consumer-rights:21",
+  "article": "civil-code:337",
+  "reason": "General civil-code rule for interpreting expressions that can be understood differently (local usage), a closely related interpretation rule though the consumer-favouring rule settles the question."
+ },
+ {
+  "question_id": "single:consumer-rights:21",
+  "article": "civil-code:338",
+  "reason": "General rule that ambiguous contract expressions are read in the way that best fits the contract's content, closely related but not the consumer-specific rule."
+ },
+ {
+  "question_id": "multi:tax-code:102+3",
+  "article": "tax-code:134",
+  "reason": "States that a non-resident's Georgian-source income, including rent paid to an individual, is taxed at source, which follows from but does not decide the source question."
+ },
+ {
+  "question_id": "multi:tax-code:102+3",
+  "article": "tax-code:80",
+  "reason": "Parts 3 and 6 set how a non-resident individual's Georgian-source rental income is taxed, a closely related rule but not the source test itself."
+ },
+ {
+  "question_id": "multi:tax-code:22+3",
+  "article": "tax-code:21",
+  "reason": "Art. 21(1)(b) makes a company created under foreign law an 'enterprise', the step before Art. 22 treats it as Georgian by place of management."
+ },
+ {
+  "question_id": "single:entrepreneurs:56",
+  "article": "entrepreneurs:180",
+  "reason": "Says the JSC management body draws up the annual report for the supervisory board, a related rule on who prepares it, but not the joint responsibility."
+ },
+ {
+  "question_id": "multi:labor-code:65+4",
+  "article": "labor-code:66",
+  "reason": "Restricts full strikes by workers in vital services, one case where striking is not permitted."
+ },
+ {
+  "question_id": "multi:labor-code:32+3",
+  "article": "labor-code:31",
+  "reason": "Sets the paid (24 working days) and unpaid leave entitlements, closely related but the timing and counting rules are in arts. 32 and 34."
+ },
+ {
+  "question_id": "single:civil-code:843.2",
+  "article": "civil-code:832",
+  "reason": "States the general insurance subrogation rule (claim passes to the insurer once it pays), the same principle that Article 843.2 applies to health insurance."
+ },
+ {
+  "question_id": "single:personal-data:51",
+  "article": "personal-data:49",
+  "reason": "Says the State Audit Service controls lawfulness of data processing and handles applications, but gives no inspection rule."
+ },
+ {
+  "question_id": "single:tax-code:155",
+  "article": "tax-code:94",
+  "reason": "Micro and small business status holders pay no advance payments at all, a closely related rule for an individual entrepreneur but not the reduced-income rule."
+ },
+ {
+  "question_id": "single:civil-code:571",
+  "article": "civil-code:562",
+  "reason": "Limits the landlord to ending a residential tenancy only for respectable reasons, which is related to whether the family can be evicted after succeeding to the lease."
+ },
+ {
+  "question_id": "single:admin-offences-code:171.4",
+  "article": "admin-offences-code:171.5",
+  "reason": "Part 10.1 fines promoting tobacco products via mass media including the internet with 5,000 GEL, a closely related offence."
+ },
+ {
+  "question_id": "single:labor-code:77",
+  "article": "labor-code:79",
+  "reason": "Doubles the forced-labour fine when committed against a minor or pregnant woman, a parallel aggravation rule for one specific violation."
+ },
+ {
+  "question_id": "single:admin-offences-code:242",
+  "article": "admin-offences-code:239",
+  "reason": "States the general rule that a protocol is drawn up except in the cases of article 242, framing the exception the marked article sets out."
+ },
+ {
+  "question_id": "multi:consumer-rights:25+2",
+  "article": "consumer-rights:6",
+  "reason": "Requires the trader to state the selling price clearly, related to the missing price information but not to bait advertising or delivery cost."
+ },
+ {
+  "question_id": "multi:consumer-rights:25+2",
+  "article": "consumer-rights:10",
+  "reason": "Requires pre-contract disclosure of full price including delivery costs, but only for distance/off-premises contracts."
+ },
+ {
+  "question_id": "multi:consumer-rights:25+2",
+  "article": "consumer-rights:9",
+  "reason": "Extra costs beyond the main price need the consumer's express consent, relevant to an undisclosed delivery charge."
+ },
+ {
+  "question_id": "single:civil-code:898",
+  "article": "civil-code:893",
+  "reason": "States the guarantor's obligation cannot be increased by later transactions of the debtor, a closely related limit on liability."
+ },
+ {
+  "question_id": "single:civil-code:898",
+  "article": "civil-code:892",
+  "reason": "Requires the guarantee document to state a maximum amount, which supports but does not itself set the liability cap."
+ },
+ {
+  "question_id": "single:labor-code:55",
+  "article": "labor-code:63",
+  "reason": "Obliges parties to take part in conciliation procedures in a collective dispute, a related route if the employer refuses."
+ },
+ {
+  "question_id": "single:tax-code:168",
+  "article": "tax-code:167",
+  "reason": "States the VAT reporting period is the calendar month, which frames the monthly deadline but does not give the date."
+ },
+ {
+  "question_id": "single:admin-offences-code:290.10",
+  "article": "admin-offences-code:290.4",
+  "reason": "Same non-delivery, re-sending and 30th-day-after-publication rule, but for municipal camera-recorded offences (e.g. parking)."
+ },
+ {
+  "question_id": "multi:tax-code:15+4",
+  "article": "tax-code:73",
+  "reason": "Part 6 requires income between interdependent persons to be allocated as between independent parties, a closely related arm's-length rule."
+ },
+ {
+  "question_id": "multi:personal-data:50+4",
+  "article": "personal-data:51",
+  "reason": "Covers the inspection the Service can carry out and the controller's duty to hand over documents within 10 working days, a related rule but not the review deadline or measures."
+ },
+ {
+  "question_id": "single:consumer-rights:24",
+  "article": "consumer-rights:25",
+  "reason": "Lists misleading commercial practices that are banned, a closely related rule, but the puffery question is settled by article 24's exaggeration exception."
+ },
+ {
+  "question_id": "multi:consumer-rights:16+4",
+  "article": "consumer-rights:22",
+  "reason": "Voids unfair standard terms that restrict consumer claims for defective performance, a related ground a lawyer could also cite."
+ },
+ {
+  "question_id": "single:admin-offences-code:249",
+  "article": "admin-offences-code:300",
+  "reason": "States the suspension decision is executed from the day it enters into force, which bears on driving while an appeal is pending."
+ },
+ {
+  "question_id": "single:admin-offences-code:249",
+  "article": "admin-offences-code:303",
+  "reason": "States when the suspension period starts (on delivery of the decision), related to how long one may keep driving."
+ },
+ {
+  "question_id": "single:civil-code:1454",
+  "article": "civil-code:1481",
+  "reason": "Gives a co-resident heir a preferential right to receive the house on division, a closely related rule but not required to answer."
+ },
+ {
+  "question_id": "single:personal-data:55",
+  "article": "personal-data:52",
+  "reason": "Paragraph 2 obliges the controller to comply with the Office's demands within the set term, closely related to the duty asked about."
+ },
+ {
+  "question_id": "single:personal-data:55",
+  "article": "personal-data:51",
+  "reason": "Obliges the controller to hand over documents and lets the Office enter and inspect, part of the duty to cooperate during the inspection."
+ },
+ {
+  "question_id": "multi:civil-code:400+3",
+  "article": "civil-code:625",
+  "reason": "Loan-specific rule that interest may be agreed and capped at 50% effective annual rate, which a lawyer would cite alongside the default-interest rule."
+ },
+ {
+  "question_id": "single:entrepreneurs:92",
+  "article": "civil-code:129",
+  "reason": "Civil Code limitation periods applicable by reference from the Entrepreneurs Law, but the 5-year special period governs."
+ },
+ {
+  "question_id": "multi:entrepreneurs:160+5",
+  "article": "entrepreneurs:179",
+  "reason": "Dissenting shareholders can force a buyback, which is capped at 25% of equity and barred on insolvency: a related buyback limit."
+ },
+ {
+  "question_id": "multi:civil-code:349+3",
+  "article": "civil-code:350",
+  "reason": "Says the contract's purpose decides whether and when the third party acquires the right, which bears on who may demand performance."
+ },
+ {
+  "question_id": "single:consumer-rights:32",
+  "article": "consumer-rights:33",
+  "reason": "Requires the agency to decide within the article 32 deadline and caps a reopened study at 1 month, related to but not needed beyond article 32."
+ },
+ {
+  "question_id": "single:admin-offences-code:280",
+  "article": "admin-offences-code:274",
+  "reason": "Gives the prosecutor the right to protest the original offence ruling, closely related but not the decision on a complaint."
+ },
+ {
+  "question_id": "single:entrepreneurs:15",
+  "article": "civil-code:26",
+  "reason": "Says a legal person has one seat and its other locations count as branch locations, supporting that a branch is not a separate entity."
+ },
+ {
+  "question_id": "single:civil-code:1345",
+  "article": "civil-code:1408",
+  "reason": "Lets heirs contest a will's validity on grounds that void a transaction, a related procedural rule but not the capacity rule itself."
+ },
+ {
+  "question_id": "single:civil-code:453",
+  "article": "civil-code:632",
+  "reason": "Says when a contractor must perform the work personally, the condition under which Art. 453 ends the obligation on death."
+ },
+ {
+  "question_id": "single:civil-code:453",
+  "article": "civil-code:371",
+  "reason": "Personal-performance exception to third-party performance, the related rule behind why death ends a personal obligation."
+ },
+ {
+  "question_id": "single:labor-code:38",
+  "article": "labor-code:39",
+  "reason": "Says adoption leave is paid from the state budget with the amount set by government decree, related to the paid part but not the number of days."
+ },
+ {
+  "question_id": "single:labor-code:38",
+  "article": "labor-code:40",
+  "reason": "Grants an extra 12 weeks of unpaid child-care leave until the child turns 5, a related leave right a lawyer might add."
+ },
+ {
+  "question_id": "single:tax-code:79",
+  "article": "tax-code:104",
+  "reason": "Defines Georgian-source income, which brings rent from a Tbilisi flat into scope for a non-resident, but the rent item is not in the shown text."
+ },
+ {
+  "question_id": "single:tax-code:79",
+  "article": "tax-code:34",
+  "reason": "Defines resident and non-resident status, which a lawyer would cite, though the asker already states they are non-resident."
+ },
+ {
+  "question_id": "multi:consumer-rights:11+3",
+  "article": "consumer-rights:15",
+  "reason": "Sets out the consequences of withdrawal, including the consumer's 7-day deadline to send the goods back and the trader's 14-day refund deadline."
+ },
+ {
+  "question_id": "single:admin-offences-code:152.3",
+  "article": "admin-offences-code:146.1",
+  "reason": "Separately fines dumping construction materials in yards and other places, closely related to leaving materials on the street."
+ },
+ {
+  "question_id": "single:entrepreneurs:187",
+  "article": "entrepreneurs:186",
+  "reason": "Repeats that the joint stock company bears meeting costs and that the supervisory board must convene if management fails to, related but the 5% shareholder request rule is in Article 187."
+ },
+ {
+  "question_id": "single:civil-code:1128",
+  "article": "civil-code:1127",
+  "reason": "Divorce cases are heard by court which must protect minor children's interests when deciding, but it does not settle custody and alimony in the same case."
+ },
+ {
+  "question_id": "single:civil-code:1128",
+  "article": "civil-code:1214",
+  "reason": "Court sets child alimony amount when parents disagree and gives the criteria, related to the amount part."
+ },
+ {
+  "question_id": "single:civil-code:1128",
+  "article": "civil-code:1201",
+  "reason": "Court decides the child's residence when separated parents disagree, a closely related rule."
+ },
+ {
+  "question_id": "single:personal-data:17",
+  "article": "personal-data:15",
+  "reason": "Right to have inaccurate data corrected, a closely related remedy, but not the temporary suspension (blocking) asked about."
+ },
+ {
+  "question_id": "single:personal-data:65",
+  "article": "admin-offences-code:38",
+  "reason": "Gives the general 3-month limit but paragraph 5 says personal data law offences use that law's own deadlines, confirming article 65 applies."
+ },
+ {
+  "question_id": "multi:entrepreneurs:49+4",
+  "article": "entrepreneurs:55",
+  "reason": "States directors' joint liability and when they are released from paying damages to the company, a related rule a lawyer would cite."
+ },
+ {
+  "question_id": "multi:tax-code:98+2",
+  "article": "tax-code:130",
+  "reason": "Sets the 5% withholding tax on dividends paid to individuals, a closely related tax a lawyer would mention but not the profit tax itself."
+ },
+ {
+  "question_id": "multi:consumer-rights:18+3",
+  "article": "consumer-rights:17",
+  "reason": "Lists the consumer's remedies for defective goods, which article 20 refers to, but does not address the warranty period question."
+ },
+ {
+  "question_id": "multi:labor-code:7+3",
+  "article": "labor-code:78",
+  "reason": "Sets sanctions for breaching the reasonable accommodation principle, a related rule but not needed to answer."
+ },
+ {
+  "question_id": "multi:labor-code:7+3",
+  "article": "labor-code:23",
+  "reason": "Para. 5 obliges employers to support disabled employees' rights including reasonable accommodation standards."
+ },
+ {
+  "question_id": "single:consumer-rights:26",
+  "article": "consumer-rights:12",
+  "reason": "Requires distance sellers to give at least their identity and confirm the required information on a durable medium."
+ },
+ {
+  "question_id": "multi:admin-offences-code:89+4",
+  "article": "admin-offences-code:25",
+  "reason": "Establishes confiscation as a possible additional penalty, related to whether the rod can be taken, but 89.3 already settles it."
+ },
+ {
+  "question_id": "single:tax-code:130",
+  "article": "tax-code:153",
+  "reason": "Requires an annual declaration only from residents whose income is not taxed at source, which supports that withheld dividends need no declaration, but Article 130 settles it."
+ },
+ {
+  "question_id": "multi:entrepreneurs:112+5",
+  "article": "entrepreneurs:26",
+  "reason": "States the general rule that a limited partner is not personally liable except for abuse of the limited-liability form, complementing the guarantee-amount rule."
+ },
+ {
+  "question_id": "single:personal-data:85",
+  "article": "personal-data:62",
+  "reason": "Lists the aggravating circumstances that trigger the higher fine in article 85(2)."
+ },
+ {
+  "question_id": "single:civil-code:127",
+  "article": "tax-code:3",
+  "reason": "Part 6 gives the same next-working-day rule, but only for tax-code deadlines."
+ },
+ {
+  "question_id": "single:entrepreneurs:120",
+  "article": "entrepreneurs:116",
+  "reason": "Defines the limited partner's guarantee amount and liability toward creditors, closely related to the loss-sharing limit."
+ },
+ {
+  "question_id": "single:tax-code:206",
+  "article": "tax-code:202",
+  "reason": "Its part 6 defines which incomes count as the family's income for the property-tax threshold, needed to apply the 100,000 GEL limit."
+ },
+ {
+  "question_id": "single:civil-code:447",
+  "article": "civil-code:1237",
+  "reason": "States that release from alimony is only possible by court decision, a related rule a lawyer might cite, but set-off is answered by article 447."
+ },
+ {
+  "question_id": "single:personal-data:28",
+  "article": "personal-data:51",
+  "reason": "Gives a 10-working-day deadline for supplying materials during an inspection, a related deadline a lawyer would also cite."
+ },
+ {
+  "question_id": "single:personal-data:37",
+  "article": "personal-data:85",
+  "reason": "Sets the fines for transferring data abroad in breach of article 37, a related rule a lawyer would cite."
+ },
+ {
+  "question_id": "single:admin-offences-code:281.1",
+  "article": "admin-offences-code:281.2",
+  "reason": "Says the appeal is lodged with the court that issued the detention ruling and sets admissibility requirements, which adds to the 'where' part of the answer."
+ },
+ {
+  "question_id": "single:tax-code:163.1",
+  "article": "tax-code:165.2",
+  "reason": "Makes the importer liable to pay VAT even without registration, but says nothing on timing."
+ },
+ {
+  "question_id": "single:tax-code:163.1",
+  "article": "tax-code:163",
+  "reason": "Sets the VAT taxation moment on supply of goods, relevant to the resale part of the question."
+ },
+ {
+  "question_id": "single:tax-code:163.1",
+  "article": "tax-code:175",
+  "reason": "Allows crediting import VAT, which a lawyer would cite to explain VAT is not paid twice on resale."
+ },
+ {
+  "question_id": "single:tax-code:163.1",
+  "article": "tax-code:62",
+  "reason": "Says import payables under a customs declaration are paid in the term set by the Customs Code."
+ },
+ {
+  "question_id": "single:personal-data:13",
+  "article": "personal-data:14",
+  "reason": "Right to access and receive copies of one's data free of charge within 10 working days, a closely related rule but the question is answered by Article 13."
+ },
+ {
+  "question_id": "single:civil-code:49.3",
+  "article": "civil-code:49.4",
+  "reason": "Covers securitisation compartments, also not legal persons, and who represents them, a closely related rule if the loan sits in a fund compartment."
+ },
+ {
+  "question_id": "single:tax-code:6",
+  "article": "tax-code:202",
+  "reason": "Sets the property tax rate ceilings (up to 1%, 0.8-1% for individuals), part of how much is paid, but not who decides."
+ },
+ {
+  "question_id": "single:tax-code:6",
+  "article": "tax-code:204",
+  "reason": "Sets land tax base rates and lets the municipal council raise them up to 150% or apply a coefficient up to 1.5, part of the who-decides rule for land."
+ },
+ {
+  "question_id": "multi:civil-code:701+3",
+  "article": "civil-code:704",
+  "reason": "Regulates recourse between successive carriers after one pays, related but not who the sender may claim against."
+ },
+ {
+  "question_id": "multi:consumer-rights:21+3",
+  "article": "civil-code:868",
+  "reason": "Requires bank credit contracts to set limits on changing a fixed interest rate and to notify the borrower, closely related but not the unfair-term rule."
+ },
+ {
+  "question_id": "single:tax-code:68",
+  "article": "tax-code:62",
+  "reason": "General rule on tax payment deadlines, related to whether payment moves with the filing extension."
+ },
+ {
+  "question_id": "single:tax-code:68",
+  "article": "tax-code:153",
+  "reason": "Sets the 1 April filing deadline that the extension applies to."
+ },
+ {
+  "question_id": "single:admin-offences-code:179.3",
+  "article": "admin-offences-code:179.9",
+  "reason": "Fines sale of packaged grape-origin spirits without a conformity certificate, which may also apply to uncertified vodka of grape origin but not to harmfulness."
+ },
+ {
+  "question_id": "multi:civil-code:408+3",
+  "article": "civil-code:394",
+  "reason": "Basic right to damages for breach of an obligation, the underlying claim, though the question turns on money compensation and the waiver clause."
+ },
+ {
+  "question_id": "single:admin-offences-code:231",
+  "article": "admin-offences-code:233.1",
+  "reason": "States that court proceedings on administrative offences are adversarial with equal parties, part of how the court process runs, but not which laws govern it."
+ },
+ {
+  "question_id": "multi:tax-code:153+2",
+  "article": "tax-code:68",
+  "reason": "Allows a 3-month extension of the annual income tax declaration deadline, a closely related filing rule."
+ },
+ {
+  "question_id": "single:entrepreneurs:233",
+  "article": "entrepreneurs:235",
+  "reason": "Sets the settlement with a departing member (compensation within 6 months), a closely related consequence of leaving but not a termination ground."
+ },
+ {
+  "question_id": "multi:civil-code:242+3",
+  "article": "civil-code:548",
+  "reason": "Tenant bears current repair costs in a lease, relevant if the usufructuary rents the flat out, but the usufruct rules answer the question."
+ },
+ {
+  "question_id": "single:civil-code:1017",
+  "article": "admin-offences-code:157.1",
+  "reason": "Sets administrative fines for infringing copyright under the Copyright Law, a related sanction a lawyer might cite, but the question is answered without it."
+ },
+ {
+  "question_id": "single:civil-code:423",
+  "article": "civil-code:407",
+  "reason": "General rule that a creditor may claim damages on withdrawal when the debtor is at fault, related to the damages part already covered by 423(2)."
+ },
+ {
+  "question_id": "multi:civil-code:1172+5",
+  "article": "civil-code:1172",
+  "reason": "Part 2 requires the contract before registration when a spouse receives support, a related exception to the timing rule."
+ },
+ {
+  "question_id": "multi:admin-offences-code:100.2+5",
+  "article": "admin-offences-code:104",
+  "reason": "Sets a 100-500 GEL fine for mistreating an animal causing suffering or injury, a closely related rule for 'treating a pet badly'."
+ },
+ {
+  "question_id": "multi:admin-offences-code:234+3",
+  "article": "admin-offences-code:292",
+  "reason": "Says the offender receives a receipt when paying a fine on the spot, covering part of the second question."
+ },
+ {
+  "question_id": "multi:admin-offences-code:234+3",
+  "article": "admin-offences-code:268.1",
+  "reason": "Part 1 says that on an on-the-spot hearing the offender is handed the fine receipt, part of the second question."
+ },
+ {
+  "question_id": "multi:admin-offences-code:234+3",
+  "article": "admin-offences-code:242",
+  "reason": "Lists cases where no protocol is drawn and a fine receipt is issued on the spot, a related rule for the second question."
+ },
+ {
+  "question_id": "single:entrepreneurs:27",
+  "article": "entrepreneurs:126",
+  "reason": "Sets the majority for partners' decisions and bars the affected partner from voting on his own release."
+ },
+ {
+  "question_id": "single:admin-offences-code:303",
+  "article": "admin-offences-code:300",
+  "reason": "States a licence suspension decision counts as executed from the day it takes legal effect, a closely related rule on when suspension starts."
+ },
+ {
+  "question_id": "multi:tax-code:263+3",
+  "article": "tax-code:260",
+  "reason": "Allows tax officials to visually inspect business premises as a control procedure, a related type of visit."
+ },
+ {
+  "question_id": "single:labor-code:5",
+  "article": "labor-code:11",
+  "reason": "Requires the employer to inform candidates of equal-treatment rules before signing, a related pre-contract rule but not the scope rule itself."
+ },
+ {
+  "question_id": "single:admin-offences-code:34",
+  "article": "personal-data:61",
+  "reason": "Lists mitigating circumstances (remorse, repairing damage) but only for personal-data offences, a closely related sectoral rule."
+ },
+ {
+  "question_id": "multi:tax-code:241+5",
+  "article": "tax-code:238",
+  "reason": "Lists seizure and sale of seized property among the tax authority's enforcement measures, but does not say whether a court is needed."
+ },
+ {
+  "question_id": "single:tax-code:267",
+  "article": "tax-code:268",
+  "reason": "Says a decision on charging tax and sanctions is issued on the basis of the audit act and given with the tax demand, but not what the act must contain."
+ },
+ {
+  "question_id": "single:admin-offences-code:116.8",
+  "article": "admin-offences-code:116.4",
+  "reason": "Fines flying with a suspended paraglider pilot licence, a closely related offence if the suspended document is the pilot's rather than the operator certificate."
+ },
+ {
+  "question_id": "multi:personal-data:9+3",
+  "article": "personal-data:69",
+  "reason": "Sets the fines for breaching the video and audio monitoring rules, which a lawyer would cite alongside articles 10 and 11."
+ },
+ {
+  "question_id": "single:labor-code:31",
+  "article": "labor-code:14",
+  "reason": "Paragraph 7 voids contract terms that contradict the code unless they favour the employee, supporting that a 15-day clause is invalid."
+ },
+ {
+  "question_id": "single:consumer-rights:10",
+  "article": "consumer-rights:26",
+  "reason": "Treats omitting the full price with delivery costs as a misleading practice, a closely related rule."
+ },
+ {
+  "question_id": "single:consumer-rights:10",
+  "article": "consumer-rights:12",
+  "reason": "Requires Article 10 information, including price and extra costs, to be given clearly through the distance channel."
+ },
+ {
+  "question_id": "single:consumer-rights:10",
+  "article": "consumer-rights:9",
+  "reason": "Requires express consent for extra costs beyond the main price, related but not the disclosure duty itself."
+ },
+ {
+  "question_id": "single:admin-offences-code:49",
+  "article": "admin-offences-code:55.2",
+  "reason": "Fines unauthorized occupation of state-owned land, a closely related rule, but the specific forest/protected-area offence is elsewhere."
+ },
+ {
+  "question_id": "multi:tax-code:202+3",
+  "article": "tax-code:205",
+  "reason": "Sets the tax period and that land data is declared for the current year with payment deadlines, related but not who pays after a sale."
+ },
+ {
+  "question_id": "single:civil-code:253",
+  "article": "civil-code:242",
+  "reason": "Says a usufructuary cannot transfer the right, a closely related rule if the reserved right is a usufruct."
+ },
+ {
+  "question_id": "multi:civil-code:405+3",
+  "article": "civil-code:636",
+  "reason": "Customer's right to cancel a work contract at any time, but with compensation to the contractor; a contrasting rule a lawyer would cite."
+ },
+ {
+  "question_id": "multi:civil-code:405+3",
+  "article": "consumer-rights:18",
+  "reason": "If the craftsman is a trader, after a fruitless extra period the consumer may withdraw and claim damages; applicability depends on the facts."
+ },
+ {
+  "question_id": "multi:civil-code:405+3",
+  "article": "consumer-rights:7",
+  "reason": "Consumer goods delivery: after an extra period the consumer may withdraw and claim damages, if the craftsman is a trader selling goods."
+ },
+ {
+  "question_id": "multi:admin-offences-code:152.6+4",
+  "article": "admin-offences-code:146.1",
+  "reason": "Fines dumping construction materials in yards and similar places, closely related to the sand pile."
+ },
+ {
+  "question_id": "single:civil-code:818",
+  "article": "civil-code:817",
+  "reason": "Lets the insurer set a written two-week payment deadline that states the consequences of late payment, a closely related warning rule for missed premiums."
+ },
+ {
+  "question_id": "multi:labor-code:28+3",
+  "article": "labor-code:45",
+  "reason": "Part 7 obliges the employer to protect a pregnant woman from work that endangers her or the fetus, a closely related rule."
+ },
+ {
+  "question_id": "single:civil-code:1440",
+  "article": "civil-code:1336",
+  "reason": "Defines the statutory heirs (children of the deceased first), which identifies who shares the renounced portion."
+ },
+ {
+  "question_id": "multi:admin-offences-code:272+3",
+  "article": "admin-offences-code:271",
+  "reason": "States who may appeal an administrative offence decision, related but without the deadline or suspension rule."
+ },
+ {
+  "question_id": "multi:personal-data:39+3",
+  "article": "personal-data:50",
+  "reason": "Part 7 says after reviewing a complaint the service decides on a measure under Article 52 and notifies the parties."
+ },
+ {
+  "question_id": "multi:personal-data:39+3",
+  "article": "personal-data:29",
+  "reason": "Part 5 lets the service publicise information about a data-leak incident, related to the publication question."
+ },
+ {
+  "question_id": "multi:admin-offences-code:288.4+3",
+  "article": "admin-offences-code:290",
+  "reason": "For certain traffic offences allows paying fine with surcharge within 30 days, else driving licence is suspended, a special-case rule."
+ },
+ {
+  "question_id": "multi:admin-offences-code:288.4+3",
+  "article": "admin-offences-code:290.8",
+  "reason": "For the emissions offence, non-payment within 30 days of the surcharge triggers enforcement measures, a special-case rule."
+ },
+ {
+  "question_id": "multi:admin-offences-code:288.4+3",
+  "article": "admin-offences-code:290.1",
+  "reason": "For camera-recorded traffic offences, non-payment within 30 days of the surcharge leads to sale of the vehicle, a special-case rule."
+ },
+ {
+  "question_id": "multi:civil-code:1305.3+3",
+  "article": "civil-code:1289",
+  "reason": "Requires the supporter to report on performance of duties to the guardianship body at least every 6 months, part of the supervision."
+ },
+ {
+  "question_id": "multi:civil-code:1305.3+3",
+  "article": "civil-code:1300",
+  "reason": "Says that if a supporter performs duties improperly the guardianship body reacts under article 1305.5, linking to the consequences."
+ },
+ {
+  "question_id": "multi:civil-code:1305.3+3",
+  "article": "civil-code:1305.2",
+  "reason": "Sets how often the guardianship body supervises (every 6 months, court-set, or on its own initiative)."
+ },
+ {
+  "question_id": "single:civil-code:839",
+  "article": "civil-code:843",
+  "reason": "Covers the insurer's liability to third parties in compulsory insurance and subrogation after paying."
+ },
+ {
+  "question_id": "single:civil-code:839",
+  "article": "civil-code:821",
+  "reason": "Limits the insurer's payment to the sum insured, relevant to how much it pays instead of the insured."
+ },
+ {
+  "question_id": "single:civil-code:839",
+  "article": "civil-code:842",
+  "reason": "Exception: insurer is released if the insured caused the harm intentionally."
+ },
+ {
+  "question_id": "single:civil-code:839",
+  "article": "civil-code:841",
+  "reason": "Liability insurance also covers necessary legal defence costs against the third party's claim."
+ },
+ {
+  "question_id": "single:entrepreneurs:159",
+  "article": "entrepreneurs:5",
+  "reason": "Requires any special condition restricting share alienation to be stated in the founding agreement."
+ },
+ {
+  "question_id": "single:entrepreneurs:34",
+  "article": "entrepreneurs:126",
+  "reason": "States LLC votes follow shares unless the charter provides otherwise, a closely related example of charter-based differing rights."
+ },
+ {
+  "question_id": "single:tax-code:95.1",
+  "article": "tax-code:95.4",
+  "reason": "Procedure for obtaining fixed-tax status for persons meeting Article 95.1, part of the answer but not the VAT condition itself."
+ },
+ {
+  "question_id": "single:tax-code:95.1",
+  "article": "tax-code:165.1",
+  "reason": "Conditions for cancelling VAT registration, the step a VAT payer would need before qualifying for the fixed-tax regime."
+ },
+ {
+  "question_id": "single:tax-code:48",
+  "article": "tax-code:51",
+  "reason": "Part 1(g) states the tax authorities must control the correctness and timeliness of tax payments, supporting who checks compliance."
+ },
+ {
+  "question_id": "single:tax-code:48",
+  "article": "tax-code:2",
+  "reason": "Part 5 states the Revenue Service is under the Ministry of Finance, which answers part of the question."
+ },
+ {
+  "question_id": "single:admin-offences-code:312.1",
+  "article": "admin-offences-code:243",
+  "reason": "Allows the police to take an offender without ID or witnesses to the station to draw up the protocol, closely related but not the rule on fining an unidentified person."
+ },
+ {
+  "question_id": "single:personal-data:6",
+  "article": "labor-code:11",
+  "reason": "Limits the employer to collecting candidate information relevant to the job and protects its disclosure, closely related to health data requested at hiring."
+ },
+ {
+  "question_id": "single:personal-data:6",
+  "article": "personal-data:3",
+  "reason": "Defines health data as special-category data, which is what brings the case under article 6."
+ },
+ {
+  "question_id": "single:civil-code:87",
+  "article": "civil-code:85",
+  "reason": "Defines coercion as a ground for voidance even by a third party, the base rule that Article 87 extends to relatives."
+ },
+ {
+  "question_id": "multi:tax-code:80+2",
+  "article": "tax-code:154",
+  "reason": "Makes the online gambling organizer paying from the gaming account a tax agent that withholds the tax at source."
+ },
+ {
+  "question_id": "single:personal-data:54",
+  "article": "personal-data:28",
+  "reason": "Requires court rulings and prosecutor decisions on covert investigative actions to be sent to the State Audit Office, supporting its oversight role."
+ },
+ {
+  "question_id": "single:entrepreneurs:140",
+  "article": "entrepreneurs:139",
+  "reason": "Sets the consequences of not paying a contribution, which art. 140(3) applies to unpaid mandatory additional contributions, but the question can be answered without it."
+ },
+ {
+  "question_id": "single:civil-code:441",
+  "article": "civil-code:434",
+  "reason": "Defines deposit with a notary when the creditor delays acceptance and frees the debtor, context for the question but not the storage term or outcome."
+ },
+ {
+  "question_id": "single:civil-code:441",
+  "article": "civil-code:440",
+  "reason": "Lets the debtor take back the deposit after the Article 441 term, with storage costs, part of what happens if the creditor never collects."
+ },
+ {
+  "question_id": "single:civil-code:811",
+  "article": "civil-code:809",
+  "reason": "Covers withdrawal for wrong (not omitted) information and also gives a one-month period, a closely related rule."
+ },
+ {
+  "question_id": "single:personal-data:56",
+  "article": "personal-data:55",
+  "reason": "Defines in paragraph 1 which audit service employees Article 56 covers, which the marked article refers to, but it says nothing about insurance itself."
+ },
+ {
+  "question_id": "multi:entrepreneurs:94+4",
+  "article": "civil-code:466",
+  "reason": "General rule on defences a joint and several debtor can raise, closely related since partners are solidary debtors."
+ },
+ {
+  "question_id": "multi:labor-code:11+4",
+  "article": "labor-code:13",
+  "reason": "Sets a requirement for a written employment contract (understandable language), related but not the written-form rule or essential terms."
+ },
+ {
+  "question_id": "single:civil-code:769",
+  "article": "civil-code:1000",
+  "reason": "Holders of toxic or hazardous substances are strictly liable for property damage they cause, an alternative basis a lawyer could cite."
+ },
+ {
+  "question_id": "single:tax-code:98.2",
+  "article": "tax-code:97",
+  "reason": "Lists the profit tax objects, including expenses unrelated to economic activity, the category under which the loan is taxed."
+ },
+ {
+  "question_id": "single:tax-code:98.2",
+  "article": "tax-code:98",
+  "reason": "Gives the 15% profit tax rate that would apply, useful context but not needed to answer whether tax is due."
+ },
+ {
+  "question_id": "single:civil-code:33",
+  "article": "civil-code:25",
+  "reason": "Paragraph 5 allows non-profits only auxiliary business activity, which defines when the court control in article 33 is triggered, but not who can suspend it."
+ },
+ {
+  "question_id": "single:personal-data:33",
+  "article": "personal-data:13",
+  "reason": "Gives the right to ask the controller how one's data is processed, related to the first part of the question."
+ },
+ {
+  "question_id": "single:personal-data:33",
+  "article": "personal-data:24",
+  "reason": "Requires informing the data subject of the data protection officer's identity and contacts when collecting data."
+ },
+ {
+  "question_id": "single:tax-code:165",
+  "article": "tax-code:282",
+  "reason": "Sets the fine for operating without VAT registration, a related consequence but not the deadline."
+ },
+ {
+  "question_id": "single:consumer-rights:15",
+  "article": "consumer-rights:13",
+  "reason": "States the consumer bears no costs (including delivery) on withdrawal except costlier delivery, related to who pays."
+ },
+ {
+  "question_id": "single:civil-code:192",
+  "article": "civil-code:191",
+  "reason": "Sets the rule for lost property found by someone, a closely related rule a lawyer would contrast with treasure, but the answer comes from article 192."
+ }
+]

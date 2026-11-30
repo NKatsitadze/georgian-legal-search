@@ -8,3 +8,4 @@ __pycache__/
 testset/session/
 experiments/cache/
 experiments/llmrerank/tasks/
+experiments/pool/tasks/

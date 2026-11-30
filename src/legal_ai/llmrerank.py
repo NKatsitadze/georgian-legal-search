@@ -104,7 +104,7 @@ def check(batch: str) -> None:
     print(f"{ok} of {len(paths)} answers pass")
 
 
-def score(split: str, name: str = "llm-rerank-opus-session") -> None:
+def score(split: str, name: str = "llm-rerank-opus-session", model: str = "Opus") -> None:
     qs = {q["id"]: q for q in E.load_questions(split)}
     per, missing = [], []
     base, n = None, None
@@ -124,7 +124,7 @@ def score(split: str, name: str = "llm-rerank-opus-session") -> None:
     if missing:
         print(f"not scored (missing or invalid): {missing}")
     summary = {m: float(np.mean([p[m] for p in per])) for m in E.METRICS}
-    entry = {"system": name, "description": f"Claude Opus (Claude Code session) reranking top-{n} of {base}; "
+    entry = {"system": name, "description": f"Claude {model} (Claude Code session) reranking top-{n} of {base}; "
              f"prompt {PROMPT.name}", "split": split, "questions": len(per),
              "at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "seconds": None,
              "metrics": summary, "ci95": {m: E.bootstrap([p[m] for p in per]) for m in E.METRICS}}
@@ -133,6 +133,11 @@ def score(split: str, name: str = "llm-rerank-opus-session") -> None:
                                                              indent=1), encoding="utf-8")
     with E.LOG.open("a", encoding="utf-8") as f:
         f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+    arch = DIR / "archive" / f"{name}--{split}"  # keep the answers: the next export clears outputs/
+    if arch.exists():
+        shutil.rmtree(arch)
+    shutil.copytree(OUTPUTS, arch / "outputs")
+    shutil.copy(DIR / "key.json", arch / "key.json")
     E.table()
     print(f"{name:32s} " + "  ".join(f"{m} {summary[m]:.3f}" for m in E.METRICS) + f"   ({len(per)} questions)")
     print(f"articles kept per question: median {np.median([p['llm_kept'] for p in per])}, "
@@ -152,13 +157,14 @@ def main() -> None:
     s = sub.add_parser("score")
     s.add_argument("--split", default="dev")
     s.add_argument("--name", default="llm-rerank-opus-session")
+    s.add_argument("--model", default="Opus")
     args = ap.parse_args()
     if args.cmd == "export":
         export(args.base, args.n, args.batches, args.split)
     elif args.cmd == "check":
         check(args.batch)
     else:
-        score(args.split, args.name)
+        score(args.split, args.name, args.model)
 
 
 if __name__ == "__main__":

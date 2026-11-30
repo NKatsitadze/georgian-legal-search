@@ -1,0 +1,21 @@
+{
+ "snapshot": "2026-11-29",
+ "documents": 2852,
+ "splits": {
+  "dev": {
+   "queries": 85,
+   "relevant_pairs": 134
+  },
+  "test": {
+   "queries": 153,
+   "relevant_pairs": 235
+  }
+ },
+ "pooled_labels": 43,
+ "sha256": {
+  "corpus.jsonl": "d581894d28ee5a4c1edfa4d414192947cc0007e4a073a5d253202f75d301b66e",
+  "queries.jsonl": "1955510d4afc3d5a43e7239b4b600f114043bf60df7be711c268ca1e3dafb2de",
+  "qrels/dev.tsv": "207dfe81eb8f8009eabdbaed2796a5fe7ef94403fdf33d13e8b35845abdaee8b",
+  "qrels/test.tsv": "9b74f624f7d51b0a5c6bf0373e3ad523079cf7b8268499eb448c279fc26c3937"
+ }
+}

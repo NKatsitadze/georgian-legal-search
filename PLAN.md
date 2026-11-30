@@ -386,9 +386,48 @@ statement that **matsne.gov.ge is the authoritative source**, and the copyright 
   - Seen by the reranking agents (not fixed): long articles split into chunks sometimes reach the reranker only as
     a later part (Civil 245 ¶6–7), so the rule's paragraph can be missing; some questions' key article is absent
     from all 50 candidates (e.g. personal-data:33, civil-code:395, consumer-rights:25).
-  - Next: measure the model the app would really use (Claude Haiku 5.5 via the API, ~$0.10–0.20 for dev at 50
-    candidates; needs Nika's own key); optionally bge-m3 as first stage (+3 ceiling, but a server model); then the
-    final test run and pooled labels.
+  - **Haiku as reranker** (2026-11-29, free: Haiku subagents on the Team seat, same 50-candidate tasks and
+    instructions as Opus): nDCG@10 **0.835**, hit@5 **0.906**, recall@5 0.855. vs Opus −0.044 nDCG (CI −0.08…−0.01,
+    significant), hit@5 −0.024 (n.s.); vs bge-reranker +0.119 nDCG (CI +0.07…+0.17, significant). Caveat: the
+    agents often judged from the first few hundred characters of each passage (task files are 40–190 KB), so a
+    single API call that sees every passage whole may do as well or better; confirm with the API in Phase 4.
+  - **Setup chosen (2026-11-29):** georgian-e5-small + BM25 (first 6 letters), RRF k=60, top 50 chunks → Claude
+    Haiku 5.5 reranks (prompt `prompts/rerank.md`). Not pursued: bge-m3 first stage (+3 ceiling, needs a server),
+    chunking fixes (move to v1.1; they change the corpus). Answers of each LLM run are kept in
+    `experiments/llmrerank/archive/<run>--<split>/`.
+  - **Final test run (2026-11-29, 153 answerable test questions, each method run once):**
+
+    | method | nDCG@10 | hit@5 |
+    |---|---|---|
+    | BM25, first 6 letters / first 5 letters | 0.360 / 0.394 | 0.464 / 0.484 |
+    | georgian-e5-small | 0.456 | 0.588 |
+    | e5 + BM25 (RRF) | 0.500 | 0.595 |
+    | bge-m3 | 0.618 | 0.771 |
+    | bge-reranker on e5 + BM25 | 0.666 | 0.791 |
+    | bge-reranker on bge-m3 + BM25 | 0.699 | 0.817 |
+    | **Haiku on top 50 of e5 + BM25 (chosen)** | **0.799** | **0.869** |
+
+    Haiku vs bge-reranker on the same candidates: +0.133 nDCG (CI +0.09…+0.18); vs the best non-LLM method:
+    +0.101 (CI +0.05…+0.16); both significant. Ceiling: a correct article is in the 50 candidates for 138 of
+    153 questions, and Haiku put one in the top 5 for 133. Dev → test drops are similar for all methods
+    (Haiku 0.835 → 0.799, bge-reranker 0.715 → 0.666). Honest note: on test, BM25 with 5 letters beat the
+    6 letters chosen on dev (0.394 vs 0.360); the hybrid keeps the dev choice.
+  - Seen while reranking (v1.1): future versions that only say "(ამოღებულია)" are indexed as their own chunks
+    (Civil 661–663) and take candidate slots; leave them out of the search index.
+  - **Pooled labels** (`src/legal_ai/pool.py`, prompt `prompts/pool_judge.md`): pool = articles Haiku and Opus
+    chose + top 3 of bge-reranker on bge-m3 + BM25, not already labelled: 840 articles for 238 questions (top 5 of
+    five systems would have been 2,580). Claude (Opus) pre-judges yes/partly/no; Nika reviews the yes/partly
+    ones; only his approvals become labels; all runs are then re-scored (`experiments/RESULTS-pooled.md`).
+  - **Pooled labels done (2026-11-30):** Claude judged the 840 pooled articles: 43 yes, 172 partly (answerable
+    without it: recorded in `experiments/pool/partly.json`, not labelled), 625 no. Nika reviewed the 43 and
+    approved all (the review page failed to save because its IDs contained "|", which the store rejects; he
+    confirmed in chat; recorded in `testset/pool_verdicts.jsonl`; page fixed). 43 extra correct articles for 40
+    questions in `testset/pooled.jsonl`. Re-scored (`experiments/RESULTS-pooled.md`), test nDCG@10: Haiku 0.799
+    → 0.816, best bge-reranker 0.699 → 0.718, bge-m3 0.618 → 0.635, e5 0.456 → 0.459; every system rises a
+    little and the ranking and gaps hold, so the pool did not favour the LLM.
+  - **MTEB packaging** (`src/legal_ai/mteb_export.py` → `benchmark/mteb/`): 2,852 article documents, 238 queries
+    (85 dev / 153 test), qrels with original + pooled labels (134 / 235 pairs), checksums in `info.json`.
+  - Next: app-path check (e5 in the app's runtime), then the MTEB submission and Phase 4.
 - **Deliverable:** a results table (including failures), and the test set packaged as an MTEB-style
   retrieval task.
 
