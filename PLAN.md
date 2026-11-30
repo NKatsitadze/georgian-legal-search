@@ -35,10 +35,10 @@ none); the MTEB task count.
 | Sources | consolidated texts of **laws** from matsne.gov.ge (free). Not subordinate acts (their consolidated versions are a paid service) |
 | Copyright | laws are excluded from copyright: Law on Copyright and Neighbouring Rights, **Art. 8(1)(a)**. matsne holds a separate **database right** (Art. 54); see Phase 0 results |
 | Answer style | **Explain what the law says, with citations. Never advise a person on their own case.** Required by Anthropic's usage policy unless a qualified lawyer reviews every answer (see Phase 0 results). *Nika to confirm.* |
-| Database | **MongoDB Atlas** free cluster (512 MB). Vector search + keyword search in one place. Free-tier limits listed in Phase 0 results |
+| Database | ~~MongoDB Atlas~~ **none for v1** (decision 2026-11-30): search runs in the visitor's browser over static files (see Phase 6). Atlas stays the choice if a server-side database is ever needed |
 | Search model | georgian-e5-small, compared against bge-m3 and keyword search in Phase 3. The winner must also be affordable to run in the app |
-| LLM | Claude via the Anthropic API; which model is decided by measurement in Phase 4 |
-| App | Next.js on Vercel |
+| LLM | **none in the public v1** (decision 2026-11-30, option A: free, search only). Claude Haiku reranking measured in Phase 3 (test nDCG@10 0.82 vs 0.51 for the free setup) and shown in the demo video and benchmark; the answering assistant (Phase 4) is deferred |
+| App | static search site (no server), free hosting (GitHub Pages or Vercel), georgian-e5-small-lite in the browser + BM25, results link to the exact article and its matsne version |
 | Updates | daily GitHub Actions job, no redeploys (see Phase 5) |
 | Test questions | drafted by Claude, **every one reviewed by Nika** on a review page |
 | Code | git repository from day one (GitHub, needed for Actions anyway) |
@@ -56,8 +56,8 @@ none); the MTEB task count.
 - [x] **Email the Legislative Herald** (confirmed 2026-11-24) asking for written confirmation that
   publishing the 7 laws as a dataset and checking them daily is fine. Claude drafts it; send before Phase 7.
 - [ ] License for our own additions (test questions, labels, metadata): suggest CC BY 4.0. Decide in Phase 7.
-- [ ] Which Claude model answers questions: decide from Phase 4 measurements (cost differs ~40×).
-- [ ] Monthly API budget cap for the public app (decide in Phase 6).
+- [x] App for v1 (2026-11-30): **option A**, a free search-only site; no LLM calls, so no API budget. The assistant
+  (Phase 4) is deferred; Claude reranking is documented as the measured upgrade path.
 
 ---
 
@@ -431,7 +431,10 @@ statement that **matsne.gov.ge is the authoritative source**, and the copyright 
 - **Deliverable:** a results table (including failures), and the test set packaged as an MTEB-style
   retrieval task.
 
-### Phase 4: Answers
+### Phase 4: Answers (deferred, decision 2026-11-30)
+Not part of the free v1 (option A). Kept as the plan for a later assistant; the retrieval half is done
+(Phase 3: e5 + BM25 top 50 → Claude Haiku rerank).
+
 - **Rules for the LLM:**
   - Answer only from the retrieved articles; cite an article for every claim.
   - Explain what the laws say. Don't tell the user what to do in their own case, and don't judge their
@@ -455,6 +458,14 @@ statement that **matsne.gov.ge is the authoritative source**, and the copyright 
 - **Deliverable:** answer prompt + results table; model choice made.
 
 ### Phase 5: Automatic updates
+**v1 design (2026-11-30, static site):** a daily GitHub Action fetches the 7 laws' current pages (≥12 s apart);
+if a law has a new consolidated version it downloads the PDF, runs `build` (all checks) and `embed`, and on
+success rebuilds `web/data` and commits; the host redeploys. Every day it also rebuilds `web/data` so that
+future versions whose date has come are shown as in force, and updates the "last checked" date. A failed
+check changes nothing and opens a GitHub issue. Needs: a GitHub repo, the latest `data/processed` version of
+each law kept in the repo (~27 MB) so the job can compare versions, and a decision on check 10 (the eye check)
+for automatic updates. The section below is the original database-based design.
+
 The website never redeploys for law changes: it reads laws from the database at question time.
 A separate script runs daily on GitHub Actions:
 
@@ -481,6 +492,29 @@ A separate script runs daily on GitHub Actions:
 - When an article used as a correct answer in the app's own eval set changes, flag that question for review.
 
 ### Phase 6: The app
+**v1 (decision 2026-11-30): static search site, no server, no database, no LLM.**
+- Search runs in the browser: the question is embedded with georgian-e5-small-lite (8-bit ONNX,
+  Transformers.js); chunk vectors are precomputed with the full model and shipped as 8-bit integers; BM25
+  (first 6 letters) is built in the browser; the two are fused with RRF (k=60). App-path check
+  (`src/legal_ai/apppath.py`, `experiments/apppath/RESULTS.md`): test nDCG@10 0.509 vs 0.500 in Python, so
+  the browser setup loses nothing (embedding chunks with the lite model instead would cost ~0.02).
+- Results grouped by article, each with law, article number and title, status, version date and a link to
+  that version on matsne; the full article opens in the page. Notice: "this shows what the law texts say;
+  it is not legal advice" and how fresh the data is. Non-Georgian input gets a short Georgian/English note.
+- Daily updates (Phase 5) rebuild the data files and commit them; the host redeploys.
+- No question logs and no cookies: questions never leave the visitor's browser (privacy section below
+  applies only if an assistant is added later).
+
+**Built (2026-11-30):** `web/` (index.html, app.js, search.js, style.css) + `web/data/` from
+`uv run python -m legal_ai.webdata` (3,735 chunks; 21 future repeal-only versions left out; ~1.4 MB vectors,
+~1 MB gzipped search text, one article file per law). End-to-end check with the real site code
+(`uv run python -m legal_ai.apppath --site`): test nDCG@10 0.504, hit@5 0.608 (Python 0.500 / 0.595).
+Headless Chrome smoke test (`experiments/apppath/smoke.mjs`, desktop + phone): first search ~9 s including
+the one-time model download, later searches ~40 ms, no page errors. Example questions on the page were
+chosen from ones that find the right article (an online-return example did not and was replaced).
+Open: hosting (needs a GitHub repo), Nika's read of the Georgian UI text.
+
+The rest of this phase describes the assistant version (deferred):
 - Next.js chat interface in Georgian, streaming answers. Citations appear as clickable chips only
   **after** the citation check passes at the end of the answer.
 - Clickable citations: the article text, its version date, and a link to that version on matsne.

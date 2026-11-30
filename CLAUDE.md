@@ -4,7 +4,9 @@ Read [PLAN.md](PLAN.md) first: it holds the goal, every decision made so far and
 and the plan was reviewed (2026-11-24). Phase 1 (the dataset) is done
 (2026-11-25): all 7 laws pass all 10 checks; see [DATASHEET.md](DATASHEET.md),
 [quality/REPORT.md](quality/REPORT.md) and [docs/matsne-structure.md](docs/matsne-structure.md). Phase 2: 298 verified test questions in `testset/questions.jsonl` (107 dev / 191 test); Phase 2 is done
-(Latin-script/typo subsets dropped: v1 expects Georgian script). Next: Phase 3 (search). Build a law with
+(Latin-script/typo subsets dropped: v1 expects Georgian script). Phase 3 (search) is done (2026-11-30): see
+`experiments/RESULTS-pooled.md`. v1 is option A: a free static search site (e5 + BM25 in the browser), no LLM;
+the assistant (Phase 4) is deferred. Build a law with
 `uv run python -m legal_ai.build <law_id>`; embed with `uv run python -m legal_ai.embed <law_id>`.
 All matsne requests go through `src/legal_ai/matsne.py`; raw files are archived in `data/raw/`.
 
@@ -15,7 +17,8 @@ Related project: `../georgian-embeddings/` (georgian-e5-small, the search model 
 - Explain things simply when asked; he's moving from full stack into AI engineering.
 - Dataset quality is non-negotiable: completeness checks, repealed articles kept and marked, version and
   effective dates on every article. A missing or wrong article blocks a release.
-- Don't use Supabase (he dislikes it); the database is MongoDB Atlas.
+- Don't use Supabase (he dislikes it). v1 has no database (static search site, decision 2026-11-30); if one
+  is needed later, it is MongoDB Atlas.
 - Test questions are drafted by Claude and approved by Nika on a review page. Never treat unreviewed
   questions as verified.
 - Check licenses before using any data, model or service.

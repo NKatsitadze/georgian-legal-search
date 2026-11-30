@@ -1,0 +1,10 @@
+{
+  "name": "apppath-check",
+  "private": true,
+  "type": "module",
+  "description": "Phase 3 app-path check: georgian-e5-small-lite (8-bit ONNX) through Transformers.js, as the app would run it",
+  "dependencies": {
+    "@huggingface/transformers": "4.3.2",
+    "puppeteer-core": "^23.11.1"
+  }
+}
