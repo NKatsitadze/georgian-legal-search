@@ -1,5 +1,5 @@
 # raw downloads and generated data stay out of git (large; re-creatable from the manifest)
-data/
+/data/
 .venv/
 __pycache__/
 *.pyc

@@ -1,7 +1,8 @@
-// Browser smoke test of the site (served at http://localhost:8765): real Chrome, real model download, one search,
+// Browser smoke test of the site (default http://localhost:8765; pass a URL as the second argument): real Chrome, real model download, one search,
 // one article. Screenshots go to the folder given as the first argument.
 import puppeteer from "puppeteer-core";
 const out = process.argv[2];
+const SITE = process.argv[3] || "http://localhost:8765/";
 const browser = await puppeteer.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", headless: true });
 const errors = [];
 for (const [name, vp] of [["desktop", { width: 1280, height: 900 }], ["phone", { width: 390, height: 844, isMobile: true, deviceScaleFactor: 2 }]]) {
@@ -9,7 +10,7 @@ for (const [name, vp] of [["desktop", { width: 1280, height: 900 }], ["phone", {
   page.on("pageerror", (e) => errors.push(`${name}: ${e.message}`));
   page.on("console", (m) => m.type() === "error" && errors.push(`${name} console: ${m.text()}`));
   await page.setViewport(vp);
-  await page.goto("http://localhost:8765/", { waitUntil: "networkidle0" });
+  await page.goto(SITE, { waitUntil: "networkidle0" });
   await page.screenshot({ path: `${out}/${name}-start.png` });
   const t0 = Date.now();
   await page.click(".examples button");

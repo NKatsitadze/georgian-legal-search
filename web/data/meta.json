@@ -1,0 +1,86 @@
+{
+ "built": "2026-11-30",
+ "checked": "2026-11-30",
+ "model": "nkatsitadze/georgian-e5-small-lite",
+ "dims": 384,
+ "chunks": 3735,
+ "laws": [
+  {
+   "id": "labor-code",
+   "title": "საქართველოს შრომის კოდექსი",
+   "short": "შრომის კოდექსი",
+   "matsne_id": 1155567,
+   "version": 29,
+   "date": "16/09/2026",
+   "url": "https://matsne.gov.ge/ka/document/view/1155567?publication=29",
+   "articles": 93,
+   "in_force": 88
+  },
+  {
+   "id": "tax-code",
+   "title": "საქართველოს საგადასახადო კოდექსი",
+   "short": "საგადასახადო კოდექსი",
+   "matsne_id": 1043717,
+   "version": 248,
+   "date": "28/10/2026",
+   "url": "https://matsne.gov.ge/ka/document/view/1043717?publication=248",
+   "articles": 368,
+   "in_force": 305
+  },
+  {
+   "id": "civil-code",
+   "title": "საქართველოს სამოქალაქო კოდექსი",
+   "short": "სამოქალაქო კოდექსი",
+   "matsne_id": 31702,
+   "version": 140,
+   "date": "25/06/2026",
+   "url": "https://matsne.gov.ge/ka/document/view/31702?publication=140",
+   "articles": 1598,
+   "in_force": 1413
+  },
+  {
+   "id": "admin-offences-code",
+   "title": "საქართველოს ადმინისტრაციულ სამართალდარღვევათა კოდექსი",
+   "short": "ადმინისტრაციულ სამართალდარღვევათა კოდექსი",
+   "matsne_id": 28216,
+   "version": 642,
+   "date": "13/10/2026",
+   "url": "https://matsne.gov.ge/ka/document/view/28216?publication=642",
+   "articles": 850,
+   "in_force": 653
+  },
+  {
+   "id": "consumer-rights",
+   "title": "მომხმარებლის უფლებების დაცვის შესახებ",
+   "short": "მომხმარებლის უფლებების დაცვის შესახებ",
+   "matsne_id": 5420598,
+   "version": 3,
+   "date": "15/12/2023",
+   "url": "https://matsne.gov.ge/ka/document/view/5420598?publication=3",
+   "articles": 39,
+   "in_force": 39
+  },
+  {
+   "id": "personal-data",
+   "title": "პერსონალურ მონაცემთა დაცვის შესახებ",
+   "short": "პერსონალურ მონაცემთა დაცვის შესახებ",
+   "matsne_id": 5827307,
+   "version": 9,
+   "date": "10/06/2026",
+   "url": "https://matsne.gov.ge/ka/document/view/5827307?publication=9",
+   "articles": 90,
+   "in_force": 82
+  },
+  {
+   "id": "entrepreneurs",
+   "title": "მეწარმეთა შესახებ",
+   "short": "მეწარმეთა შესახებ",
+   "matsne_id": 5230186,
+   "version": 13,
+   "date": "26/11/2025",
+   "url": "https://matsne.gov.ge/ka/document/view/5230186?publication=13",
+   "articles": 256,
+   "in_force": 256
+  }
+ ]
+}
