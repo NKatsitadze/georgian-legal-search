@@ -110,6 +110,7 @@ async function search(q) {
     return;
   }
   $("#go").disabled = true;
+  $("#answer").hidden = true; $("#answer").replaceChildren();
   const rewriting = getRewrite(q); // runs while the page prepares its own search
   try {
     if (!meta) { say("მონაცემები იტვირთება…"); await dataReady; }
@@ -122,7 +123,8 @@ async function search(q) {
     await ask({ q, qvec, rw, rwvec }, (ev) => {
       // First the fast search results, then (a few seconds later) the same search reordered by Claude.
       if (ev.type === "results") { got = true; render(q, ev.items.slice(0, SHOW), rw); say("Claude ალაგებს შედეგებს შესაბამისობის მიხედვით…"); }
-      else if (ev.type === "reranked") { render(q, ev.items.slice(0, SHOW), rw, true); }
+      else if (ev.type === "reranked") { render(q, ev.items.slice(0, SHOW), rw, true); say("Claude არჩევს მუხლებიდან შესაბამის ციტატებს…"); }
+      else if (ev.type === "answer") renderAnswer(ev);
       else if (ev.type === "error") throw new Error(ev.error);
     });
     if (!got) throw new Error("no results event");
@@ -168,6 +170,27 @@ function render(q, hits, rw, reranked = false) {
     card.append(act);
     box.append(card);
   }
+}
+
+// Stage 4: the answer is made of exact quotes from the top articles (checked word for word on the server);
+// Claude only picks them and adds a short topic label. The fixed note says when the articles don't cover it.
+function renderAnswer(ev) {
+  const box = $("#answer");
+  box.replaceChildren();
+  if (!ev.parts?.length && !ev.missing) return;
+  box.append(el("h2", null, "რას ამბობს კანონი"));
+  if (ev.missing) box.append(el("p", "missing", ev.missing));
+  for (const p of ev.parts || []) {
+    const item = el("div", "quote");
+    const head = el("div", "quote-head");
+    head.append(el("span", "quote-label", p.label + " "));
+    const link = el("a", "quote-src", `[${p.n}] ${p.title}`); link.href = `#${p.article}`;
+    head.append(link);
+    item.append(head, el("blockquote", null, p.quote));
+    box.append(item);
+  }
+  box.append(el("p", "fine", "ციტატები სიტყვასიტყვით არის აღებული მოძიებული მუხლებიდან. ეს არის კანონის ტექსტი და არა იურიდიული რჩევა თქვენს საქმეზე; წაიკითხეთ მუხლი სრულად."));
+  box.hidden = false;
 }
 
 async function loadArticles(lawId) {

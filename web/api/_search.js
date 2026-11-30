@@ -71,8 +71,13 @@ export function byArticle(order, limit) {
 }
 
 // The four (or two, without a rewrite) ranked chunk lists, fused. Vectors must already be clean.
+// Only the texts in force or announced on `today`: replaced text and not-yet-due repeal notices are left out.
+export function dateFilter(today) {
+  return { $and: [{ hide_from: { $gt: today } }, { show_from: { $lte: today } }] };
+}
+
 export async function searchFused({ q, qvec, rw, rwvec, today = todayYmd() }) {
-  const filter = { $and: [{ hide_from: { $gt: today } }, { show_from: { $lte: today } }] };
+  const filter = dateFilter(today);
   const jobs = [list({ type: "dense_vector", field: "dense", values: qvec }, filter)];
   const qs = querySparse(q);
   if (qs.indices.length) jobs.push(list({ type: "sparse_vector", field: "bm25", sparseValues: qs }, filter));
@@ -101,5 +106,17 @@ export async function fetchChunks(ids) {
     const res = await namespace().documents.fetch({ ids: ids.slice(i, i + 100), includeFields: FIELDS });
     for (const [id, d] of Object.entries(res.documents || {})) out[id] = { id, ...Object.fromEntries(FIELDS.map((f) => [f, d[f]])) };
   }
+  return out;
+}
+
+// All chunks matching a filter (paged), with their fields.
+export async function fetchByFilter(filter, max = 500) {
+  const out = [];
+  let token;
+  do {
+    const res = await namespace().documents.fetch({ filter, includeFields: FIELDS, limit: 100, ...(token ? { paginationToken: token } : {}) });
+    for (const [id, d] of Object.entries(res.documents || {})) out.push({ id, ...Object.fromEntries(FIELDS.map((f) => [f, d[f]])) });
+    token = res.pagination?.next;
+  } while (token && out.length < max);
   return out;
 }

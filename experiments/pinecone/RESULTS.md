@@ -30,3 +30,201 @@ dev (85 questions), cached rewrites, Haiku thinking disabled
 | rerank haiku-nothink | 0.845 | 0.929 | 0.953 | 0.871 | 0.941 |
 rerank − no rerank nDCG@10: +0.133 (95% CI +0.085 … +0.183); better on 34, worse on 5
 Haiku failures: 0 []; latency p50 6.0 s, p90 9.8 s; tokens per question 39,974 in / 82 out = $0.0040 per question
+
+## Stage 4: written answer, haiku-nothink (2026-11-30 23:49)
+
+dev: 85 questions with a correct article + 22 not covered; judged 107/107 (claude-sonnet-5-5, effort medium)
+| check | result | gate |
+|---|---|---|
+| answers produced (no error) | 107/107 | all |
+| citations outside [1]..[5] (removed) | 0 answers | counted |
+| answers without any citation (when answering) | 0 | 0 |
+| advice on the person's own case | 0 | 0 |
+| answers with an unsupported statement | 44/107 (41%) | ≤ 5% |
+| answers with a wrong citation | 15/107 (14%) | reported |
+| not covered → says not covered / partly | 22/22 (100%) | ≥ 90% |
+| articles don't answer, but the answer claims to | 0 | reported |
+| a correct article among the 5 given (covered questions) | 79/85 (93%) | reported |
+Answer length median 90 words; answer time p50 2.8 s, p90 3.5 s; answer cost $0.0010 per question
+
+## Stage 4: written answer, haiku-think (2026-12-01 00:02)
+
+writer claude-haiku-5-5, thinking adaptive; dev: 85 questions with a correct article + 22 not covered; judged 65/107 (claude-sonnet-5-5, effort medium)
+| check | result | gate |
+|---|---|---|
+| answers produced (no error) | 107/107 | all |
+| citations outside [1]..[5] (removed) | 0 answers | counted |
+| answers without any citation (when answering) | 0 | 0 |
+| advice on the person's own case | 0 | 0 |
+| answers with an unsupported statement | 12/65 (18%) | ≤ 5% |
+| answers with a wrong citation | 5/65 (8%) | reported |
+| not covered → says not covered / partly | 22/22 (100%) | ≥ 90% |
+| articles don't answer, but the answer claims to | 0 | reported |
+| a correct article among the 5 given (covered questions) | 79/85 (93%) | reported |
+Answer length median 75 words; answer time p50 7.0 s, p90 9.6 s; answer cost $0.0014 per question
+
+## Stage 4: written answer, haiku-think (2026-12-01 00:07)
+
+writer claude-haiku-5-5, thinking adaptive; dev: 85 questions with a correct article + 22 not covered; judged 107/107 (claude-sonnet-5-5, effort medium)
+| check | result | gate |
+|---|---|---|
+| answers produced (no error) | 107/107 | all |
+| citations outside [1]..[5] (removed) | 0 answers | counted |
+| answers without any citation (when answering) | 0 | 0 |
+| advice on the person's own case | 0 | 0 |
+| answers with an unsupported statement | 21/107 (20%) | ≤ 5% |
+| answers with a wrong citation | 7/107 (7%) | reported |
+| not covered → says not covered / partly | 22/22 (100%) | ≥ 90% |
+| articles don't answer, but the answer claims to | 0 | reported |
+| a correct article among the 5 given (covered questions) | 79/85 (93%) | reported |
+Answer length median 75 words; answer time p50 7.0 s, p90 9.6 s; answer cost $0.0014 per question
+
+## Stage 4: written answer, sonnet-nothink (2026-12-01 00:16)
+
+writer claude-sonnet-5-5, thinking between_tools, prompt answer.md; dev: 85 questions with a correct article + 22 not covered; judged 107/107 (claude-sonnet-5-5, effort medium)
+| check | result | gate |
+|---|---|---|
+| answers produced (no error) | 107/107 | all |
+| citations outside [1]..[5] (removed) | 0 answers | counted |
+| answers without any citation (when answering) | 0 | 0 |
+| advice on the person's own case | 0 | 0 |
+| answers with an unsupported statement | 15/107 (14%) | ≤ 5% |
+| answers with a wrong citation | 6/107 (6%) | reported |
+| not covered → says not covered / partly | 22/22 (100%) | ≥ 90% |
+| articles don't answer, but the answer claims to | 0 | reported |
+| a correct article among the 5 given (covered questions) | 79/85 (93%) | reported |
+Answer length median 87 words; answer time p50 4.3 s, p90 5.3 s; answer cost $0.0196 per question
+
+## Stage 4: written answer, haiku-think-v2 (2026-12-01 00:29)
+
+writer claude-haiku-5-5, thinking adaptive, prompt answer_v2.md; dev: 85 questions with a correct article + 22 not covered; judged 107/107 (claude-sonnet-5-5, effort medium)
+| check | result | gate |
+|---|---|---|
+| answers produced (no error) | 107/107 | all |
+| citations outside [1]..[5] (removed) | 0 answers | counted |
+| answers without any citation (when answering) | 0 | 0 |
+| advice on the person's own case | 0 | 0 |
+| answers with an unsupported statement | 17/107 (16%) | ≤ 5% |
+| answers with a wrong citation | 11/107 (10%) | reported |
+| not covered → says not covered / partly | 21/22 (95%) | ≥ 90% |
+| articles don't answer, but the answer claims to | 0 | reported |
+| a correct article among the 5 given (covered questions) | 79/85 (93%) | reported |
+Answer length median 86 words; answer time p50 8.1 s, p90 10.0 s; answer cost $0.0016 per question
+
+## Stage 4: written answer, quotes-haiku on quotes-haiku questions (2026-12-01 00:37)
+
+(restricted to the 30 questions of run quotes-haiku)
+writer claude-haiku-5-5, thinking disabled, prompt answer_quotes.md; dev: 22 questions with a correct article + 8 not covered; judged 27/30 (claude-sonnet-5-5, effort medium)
+| check | result | gate |
+|---|---|---|
+| answers produced (no error) | 30/30 | all |
+| citations outside [1]..[5] (removed) | 25 answers | counted |
+| answers without any citation (when answering) | 0 | 0 |
+| advice on the person's own case | 0 | 0 |
+| answers with an unsupported statement | 2/27 (7%) | ≤ 5% |
+| answers with a wrong citation | 1/27 (4%) | reported |
+| not covered → says not covered / partly | 7/8 (88%) | ≥ 90% |
+| articles don't answer, but the answer claims to | 0 | reported |
+| a correct article among the 5 given (covered questions) | 19/22 (86%) | reported |
+Answer length median 69 words; answer time p50 3.6 s, p90 4.8 s; answer cost $0.0010 per question
+quotes kept 68, dropped by the code check 13 {'spans lines': 5, 'label with numbers or too long': 1, 'not a whole sentence': 7}; coverage {'answers': 13, 'partly': 11, 'none': 6}
+
+## Stage 4: written answer, haiku-think on quotes-haiku questions (2026-12-01 00:38)
+
+(restricted to the 30 questions of run quotes-haiku)
+writer claude-haiku-5-5, thinking adaptive, prompt answer.md; dev: 22 questions with a correct article + 8 not covered; judged 30/30 (claude-sonnet-5-5, effort medium)
+| check | result | gate |
+|---|---|---|
+| answers produced (no error) | 30/30 | all |
+| citations outside [1]..[5] (removed) | 0 answers | counted |
+| answers without any citation (when answering) | 0 | 0 |
+| advice on the person's own case | 0 | 0 |
+| answers with an unsupported statement | 7/30 (23%) | ≤ 5% |
+| answers with a wrong citation | 3/30 (10%) | reported |
+| not covered → says not covered / partly | 8/8 (100%) | ≥ 90% |
+| articles don't answer, but the answer claims to | 0 | reported |
+| a correct article among the 5 given (covered questions) | 19/22 (86%) | reported |
+Answer length median 77 words; answer time p50 7.4 s, p90 9.6 s; answer cost $0.0013 per question
+
+## Stage 4: written answer, haiku-think-v2 on quotes-haiku questions (2026-12-01 00:38)
+
+(restricted to the 30 questions of run quotes-haiku)
+writer claude-haiku-5-5, thinking adaptive, prompt answer_v2.md; dev: 22 questions with a correct article + 8 not covered; judged 30/30 (claude-sonnet-5-5, effort medium)
+| check | result | gate |
+|---|---|---|
+| answers produced (no error) | 30/30 | all |
+| citations outside [1]..[5] (removed) | 0 answers | counted |
+| answers without any citation (when answering) | 0 | 0 |
+| advice on the person's own case | 0 | 0 |
+| answers with an unsupported statement | 6/30 (20%) | ≤ 5% |
+| answers with a wrong citation | 4/30 (13%) | reported |
+| not covered → says not covered / partly | 7/8 (88%) | ≥ 90% |
+| articles don't answer, but the answer claims to | 0 | reported |
+| a correct article among the 5 given (covered questions) | 19/22 (86%) | reported |
+Answer length median 92 words; answer time p50 8.3 s, p90 9.6 s; answer cost $0.0015 per question
+
+## Stage 4: written answer, sonnet-nothink on quotes-haiku questions (2026-12-01 00:38)
+
+(restricted to the 30 questions of run quotes-haiku)
+writer claude-sonnet-5-5, thinking between_tools, prompt answer.md; dev: 22 questions with a correct article + 8 not covered; judged 30/30 (claude-sonnet-5-5, effort medium)
+| check | result | gate |
+|---|---|---|
+| answers produced (no error) | 30/30 | all |
+| citations outside [1]..[5] (removed) | 0 answers | counted |
+| answers without any citation (when answering) | 0 | 0 |
+| advice on the person's own case | 0 | 0 |
+| answers with an unsupported statement | 6/30 (20%) | ≤ 5% |
+| answers with a wrong citation | 2/30 (7%) | reported |
+| not covered → says not covered / partly | 8/8 (100%) | ≥ 90% |
+| articles don't answer, but the answer claims to | 0 | reported |
+| a correct article among the 5 given (covered questions) | 19/22 (86%) | reported |
+Answer length median 95 words; answer time p50 4.5 s, p90 5.3 s; answer cost $0.0178 per question
+
+## Stage 4: written answer, quotes-haiku-2 (2026-12-01 00:41)
+
+writer claude-haiku-5-5, thinking disabled, prompt answer_quotes.md; dev: 22 questions with a correct article + 8 not covered; judged 30/30 (claude-sonnet-5-5, effort medium)
+| check | result | gate |
+|---|---|---|
+| answers produced (no error) | 30/30 | all |
+| citations outside [1]..[5] (removed) | 26 answers | counted |
+| answers without any citation (when answering) | 0 | 0 |
+| advice on the person's own case | 0 | 0 |
+| answers with an unsupported statement | 0/30 (0%) | ≤ 5% |
+| answers with a wrong citation | 1/30 (3%) | reported |
+| not covered → says not covered / partly | 8/8 (100%) | ≥ 90% |
+| articles don't answer, but the answer claims to | 0 | reported |
+| a correct article among the 5 given (covered questions) | 19/22 (86%) | reported |
+Answer length median 80 words; answer time p50 3.3 s, p90 4.3 s; answer cost $0.0009 per question
+quotes kept 77, dropped by the code check 3 {'not a whole sentence': 2, 'label with numbers or too long': 1}; coverage {'answers': 18, 'partly': 8, 'none': 4}
+
+## Stage 4: written answer, quotes-haiku-full (2026-12-01 00:48)
+
+writer claude-haiku-5-5, thinking disabled, prompt answer_quotes.md; dev: 85 questions with a correct article + 22 not covered; judged 83/107 (claude-sonnet-5-5, effort medium)
+| check | result | gate |
+|---|---|---|
+| answers produced (no error) | 107/107 | all |
+| citations outside [1]..[5] (removed) | 95 answers | counted |
+| answers without any citation (when answering) | 0 | 0 |
+| advice on the person's own case | 0 | 0 |
+| answers with an unsupported statement | 0/83 (0%) | ≤ 5% |
+| answers with a wrong citation | 6/83 (7%) | reported |
+| not covered → says not covered / partly | 22/22 (100%) | ≥ 90% |
+| articles don't answer, but the answer claims to | 0 | reported |
+| a correct article among the 5 given (covered questions) | 79/85 (93%) | reported |
+Answer length median 68 words; answer time p50 3.0 s, p90 4.4 s; answer cost $0.0010 per question
+quotes kept 255, dropped by the code check 15 {'label with numbers or too long': 6, 'not a whole sentence': 6, 'not in the article': 3}; coverage {'answers': 70, 'partly': 25, 'none': 12}
+
+## Stage 4 decision (2026-12-01)
+
+Retold answers (the model explains the articles in its own words) kept a statement the given articles do not
+support in 41% (Haiku, thinking off), 20% (Haiku, thinking on), 16% (stricter prompt) and 14% (Sonnet 5.5 writer)
+of the 107 dev answers: reversed conditions ("unless" → "if"), changed numbers ("2,000" → "up to 2,000"), the
+wrong party, and "not covered" for things an article did cover. Differences between these variants were within
+noise. The site uses **quote answers** instead (`web/api/_answer.js` `answerQuotes`, `prompts/answer_quotes.md`):
+the model picks whole sentences, code checks each one word for word against the article (typography normalized,
+line breaks inside a sentence allowed, must start and end at a sentence or paragraph boundary), labels may not
+contain numbers, and "not covered" / "partly" use fixed wording. Result: 0 unsupported statements in 83 judged
+answers (the full run was stopped at 83 of 107 to save cost), 22/22 "not covered" questions handled, a correct
+article quoted whenever one was given (pilot 20/20), $0.001 and ~3 s per answer. The 20-answer review by Nika
+was skipped at his request. Spending on stage 4 experiments: about $22, most of it on Sonnet judge runs and the
+Sonnet writer, which measured noise or could never be shipped (see the cost rule in CLAUDE.md).
