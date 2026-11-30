@@ -120,17 +120,20 @@ async function search(q) {
     const rwvec = rw ? await embed(rw) : null;
     let got = false;
     await ask({ q, qvec, rw, rwvec }, (ev) => {
-      if (ev.type === "results") { got = true; render(q, ev.items.slice(0, SHOW), rw); say(""); }
+      // First the fast search results, then (a few seconds later) the same search reordered by Claude.
+      if (ev.type === "results") { got = true; render(q, ev.items.slice(0, SHOW), rw); say("Claude ალაგებს შედეგებს შესაბამისობის მიხედვით…"); }
+      else if (ev.type === "reranked") { render(q, ev.items.slice(0, SHOW), rw, true); }
       else if (ev.type === "error") throw new Error(ev.error);
     });
     if (!got) throw new Error("no results event");
+    say("");
   } catch (e) {
     console.error(e);
     if (!$("#status").classList.contains("err")) say("ძიება ვერ შესრულდა. სცადეთ თავიდან.", true);
   } finally { $("#go").disabled = false; }
 }
 
-function render(q, hits, rw) {
+function render(q, hits, rw, reranked = false) {
   const box = $("#results"), qtoks = tokens(q + (rw ? " " + rw : ""));
   box.replaceChildren();
   if (!hits.length) { box.append(el("p", "note", "შესაბამისი მუხლი ვერ მოიძებნა. სცადეთ სხვა სიტყვებით.")); return; }
@@ -139,7 +142,7 @@ function render(q, hits, rw) {
     p.append(el("span", "rw-label", "ძიებას დაემატა სამართლებრივი ტერმინები (Claude):"), " ", rw);
     box.append(p);
   }
-  box.append(el("p", "more", "ყველაზე შესაბამისი მუხლები, პირველი ყველაზე ახლოს არის შეკითხვასთან. წაიკითხეთ სრული ტექსტი: ერთი მუხლი შეიძლება სხვას მიუთითებდეს."));
+  box.append(el("p", "more", (reranked ? "მუხლები დაალაგა Claude-მა: პირველი ყველაზე მეტად პასუხობს შეკითხვას. " : "ყველაზე შესაბამისი მუხლები, პირველი ყველაზე ახლოს არის შეკითხვასთან. ") + "წაიკითხეთ სრული ტექსტი: ერთი მუხლი შეიძლება სხვას მიუთითებდეს."));
   for (const h of hits) {
     const { article: aid, header, text, status, from } = h;
     const law = lawById[h.law] || lawById[aid.split(":")[0]];

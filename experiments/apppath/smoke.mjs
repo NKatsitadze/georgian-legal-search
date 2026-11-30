@@ -18,14 +18,18 @@ for (const [name, vp] of [["desktop", { width: 1280, height: 900 }], ["phone", {
   const t0 = Date.now();
   await page.click(".examples button");
   await page.waitForSelector(".hit", { timeout: 180000 });
-  console.log(`${name}: first search (incl. model) ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+  console.log(`${name}: first results (incl. model) ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+  // the search is finished when the button is enabled again (after Claude's reordering)
+  await page.waitForFunction(() => !document.querySelector("#go").disabled, { timeout: 60000 });
+  console.log(`${name}: first search done (incl. reordering) ${((Date.now() - t0) / 1000).toFixed(1)} s`);
   const titles = await page.$$eval(".hit h3", (xs) => xs.slice(0, 5).map((x) => x.textContent));
   console.log(titles.join("\n"));
   await page.screenshot({ path: `${out}/${name}-results.png`, fullPage: false });
   await page.type("#q", ""); await page.$eval("#q", (e) => { e.value = "რა ვადაში უნდა დამიბრუნოს მაღაზიამ ფული?"; });
   const t1 = Date.now();
   await page.click("#go");
-  await page.waitForFunction(() => !document.querySelector("#go").disabled && document.querySelectorAll(".hit").length);
+  await page.waitForFunction(() => document.querySelector("#go").disabled || document.querySelector("#status").textContent);
+  await page.waitForFunction(() => !document.querySelector("#go").disabled && document.querySelectorAll(".hit").length, { timeout: 60000 });
   console.log(`${name}: second search ${(Date.now() - t1)} ms`);
   await page.click(".hit .actions button");
   await page.waitForSelector("#sheet:not([hidden]) #article h2");
