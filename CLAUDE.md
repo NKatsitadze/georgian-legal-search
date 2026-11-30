@@ -5,10 +5,16 @@ and the plan was reviewed (2026-11-24). Phase 1 (the dataset) is done
 (2026-11-25): all 7 laws pass all 10 checks; see [DATASHEET.md](DATASHEET.md),
 [quality/REPORT.md](quality/REPORT.md) and [docs/matsne-structure.md](docs/matsne-structure.md). Phase 2: 298 verified test questions in `testset/questions.jsonl` (107 dev / 191 test); Phase 2 is done
 (Latin-script/typo subsets dropped: v1 expects Georgian script). Phase 3 (search) is done (2026-11-30): see
-`experiments/RESULTS-pooled.md`. v1 is option A: a free static search site (e5 + BM25 in the browser), no LLM;
-the assistant (Phase 4) is deferred. Site: https://georgian-legal-ai-web.vercel.app (Vercel, root `web`), with a
-Claude Haiku query rewrite (`web/api/rewrite.js`). Daily updates: `.github/workflows/daily-update.yml` runs
-`legal_ai.update` (new versions go live when checks 1–9 pass; an issue asks Nika for the eye check).
+`experiments/RESULTS-pooled.md`. Site: https://georgian-legal-ai-web.vercel.app (Vercel, root `web`). Since
+2026-12-01 (plan: `~/.claude/plans/splendid-fluttering-cocoa.md`, results: `experiments/pinecone/RESULTS.md`):
+the browser embeds the question (e5-lite); `web/api/rewrite.js` (Haiku rewrite); `web/api/ask.js` streams
+Pinecone search (`_search.js`: dense + our BM25 as sparse vectors, RRF, date filter) → Haiku rerank of the top 50
+(`_rerank.js`) → a quote answer (`_answer.js` `answerQuotes`: exact sentences, checked word for word, fixed
+"not covered" wording; retelling was rejected after 14–41% unsupported statements). Pinecone is the search source,
+rebuilt from `data/processed` by `legal_ai.pinecone_sync` (git is the backup). Stage 5 (web search + law queue)
+was not built. Daily updates: `.github/workflows/daily-update.yml` runs `legal_ai.update` (new versions go live
+when checks 1–9 pass; an issue asks Nika for the eye check; then Pinecone is synced).
+Prompts live in `prompts/` and are generated into `web/api/_prompt.js` by `uv run python -m legal_ai.webdata`.
 After any parser change, rebuild all laws and diff `data/processed` against git before committing. Build a law with
 `uv run python -m legal_ai.build <law_id>`; embed with `uv run python -m legal_ai.embed <law_id>`.
 All matsne requests go through `src/legal_ai/matsne.py`; raw files are archived in `data/raw/`.
@@ -25,6 +31,9 @@ Related project: `../georgian-embeddings/` (georgian-e5-small, the search model 
 - Test questions are drafted by Claude and approved by Nika on a review page. Never treat unreviewed
   questions as verified.
 - Check licenses before using any data, model or service.
+- Never run anything that costs API money (Claude calls, judges, evals, live searches) without Nika's explicit OK
+  for that run and a cost estimate first. Paid LLM judges are a last resort after free checks (2026-12-01: ~$22
+  went on judge/eval runs, most of it measuring noise).
 - Change one thing per experiment and record failures too.
 - During long runs, give a progress update about every 5 minutes. Cloud GPU jobs must use every GPU.
 - The assistant explains what the laws say, with citations; it never advises someone on their own case

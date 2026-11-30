@@ -85,3 +85,13 @@ mark { background: var(--mark); color: var(--mark-ink); border-radius: 3px; padd
 @media (prefers-reduced-motion: no-preference) { .sheet-in { animation: slide 0.18s ease-out; } }
 @keyframes slide { from { transform: translateX(24px); opacity: 0.6; } to { transform: none; opacity: 1; } }
 @media (max-width: 520px) { form { flex-direction: column; } #go { padding: 10px; } }
+
+/* Stage 4: the answer made of exact quotes from the law */
+.answer { background: var(--sheet); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.answer h2 { font-size: 1rem; margin: 0; }
+.answer .missing { margin: 0; color: var(--warn); }
+.quote-head { font-size: 0.85rem; color: var(--muted); overflow-wrap: anywhere; }
+.quote-label { font-weight: 600; color: var(--ink); }
+.quote-src { white-space: normal; }
+.answer blockquote { margin: 4px 0 0; padding: 6px 12px; border-left: 2px solid var(--line); font-family: var(--font-law); white-space: pre-line; overflow-wrap: anywhere; }
+.answer .fine { margin: 0; }

@@ -1,8 +1,9 @@
 # Georgian Legal AI
 
-An open, checked dataset of 7 Georgian laws, a public benchmark for Georgian legal search, and a free search
-site built on them. The site finds the articles that relate to a question asked in everyday Georgian; it shows
-what the law texts say and is not legal advice.
+An open, checked dataset of 7 Georgian laws, a public benchmark for Georgian legal search, and a search site
+built on them ([georgian-legal-ai-web.vercel.app](https://georgian-legal-ai-web.vercel.app)). The site finds the
+articles that answer a question asked in everyday Georgian and quotes the relevant sentences word for word; it
+shows what the law texts say and is not legal advice.
 
 **Laws (official consolidated texts from [matsne.gov.ge](https://matsne.gov.ge)):** Labor Code, Tax Code,
 Civil Code, Code of Administrative Offences, Law on Consumer Rights Protection, Law on Personal Data
@@ -15,7 +16,8 @@ Protection, Law on Entrepreneurs.
 | Dataset | `src/legal_ai/` (build), [DATASHEET.md](DATASHEET.md), [quality/REPORT.md](quality/REPORT.md) | 3,294 articles split by article with version dates, repealed and future versions kept and marked, 10 quality checks per law (HTML vs PDF cross-check, numbering, nothing lost, …) |
 | Benchmark | `testset/`, `benchmark/` | 298 questions in everyday Georgian (drafted by Claude, every one reviewed by a person), 85 dev / 153 test with answers, frozen corpus snapshot, pooled labels, MTEB/BEIR export in `benchmark/mteb/` |
 | Experiments | `experiments/`, [experiments/RESULTS-pooled.md](experiments/RESULTS-pooled.md) | every search method measured one change at a time, with 95% confidence intervals |
-| Search site | `web/` | static site; search runs in the visitor's browser, nothing is sent anywhere |
+| Search site | `web/` | page + Vercel functions (`web/api/`): the question is embedded in the browser; Claude Haiku rewrites it into legal terms; Pinecone search (e5 vectors + our BM25 as sparse vectors, fused); Haiku reranks the top 50; the answer box shows exact quotes from the top articles, each checked word for word in code |
+| Search index | `src/legal_ai/pinecone_sync.py` | Pinecone index rebuilt from `data/processed` (git stays the backup); the daily job keeps it in sync |
 
 ## Results (test split, 153 questions, nDCG@10 / right article in top 5)
 
@@ -31,12 +33,19 @@ Protection, Law on Entrepreneurs.
 Scores include 43 extra correct articles found by pooling and confirmed by a person. Details, failures and
 the dev-split numbers are in [PLAN.md](PLAN.md) (Phase 3).
 
+**The live site** (dev split, 85 questions; [experiments/pinecone/RESULTS.md](experiments/pinecone/RESULTS.md)):
+Pinecone search with the AI rewrite scores like the earlier in-browser search (nDCG@10 0.712, hit@5 80%); Haiku
+reranking the top 50 raises it to 0.845 and 93%. The answer box quotes the law instead of retelling it: retold
+answers had a statement the articles do not support in 14–41% of answers (whatever the model, thinking or prompt),
+quoted answers in 0 of 83 judged. Cost about $0.005 per search; if the AI steps fail, the plain search still works.
+
 ## Run it
 
 ```bash
-uv sync
-uv run python -m legal_ai.webdata        # site data from the processed laws (data/ is not in git)
-cd web && python3 -m http.server 8765    # then open http://localhost:8765
+uv sync && (cd web && npm install)
+uv run python -m legal_ai.webdata            # article files + prompts for the site
+uv run python -m legal_ai.pinecone_sync sync # search index (needs PINECONE_API_KEY in .env)
+node experiments/apppath/devserver.mjs 8766  # page + api/ locally (keys from the environment)
 ```
 
 Building the laws (`uv run python -m legal_ai.build <law_id>`) downloads from matsne.gov.ge slowly (at least
@@ -51,7 +60,7 @@ Building the laws (`uv run python -m legal_ai.build <law_id>`) downloads from ma
   Art. 8(1)(a)). Source: Legislative Herald of Georgia, [matsne.gov.ge](https://matsne.gov.ge), which holds a
   database right (Art. 54); this project uses 7 laws, an insubstantial part (Art. 55(1)). If the Legislative
   Herald objects to any part, it will be removed.
-- Models used: georgian-e5-small (MIT), bge-m3 (MIT), bge-reranker-v2-m3 (Apache-2.0).
+- Models used: georgian-e5-small (MIT), bge-m3 (MIT), bge-reranker-v2-m3 (Apache-2.0); the site calls Claude Haiku (Anthropic API) and Pinecone.
 
 ## Datasets
 
