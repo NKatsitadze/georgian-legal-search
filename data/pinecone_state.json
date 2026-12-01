@@ -15,7 +15,7 @@
   "records": 1467
  },
  "admin-offences-code": {
-  "sync_id": "525238c80f6ea8cf",
+  "sync_id": "b6de4657a920f9b8",
   "version": 643,
   "records": 1031
  },
@@ -63,5 +63,10 @@
   "sync_id": "fdbfa81d874ecc28",
   "version": 36,
   "records": 87
+ },
+ "criminal-code": {
+  "sync_id": "5d75b60336a77d8b",
+  "version": 296,
+  "records": 599
  }
 }

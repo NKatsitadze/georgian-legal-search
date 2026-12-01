@@ -26,11 +26,10 @@ here it's written ¹.
 Tick a box as `[x]` when the article is fine; otherwise write what's wrong under "Notes". At the end set
 the result line to `Result: PASS` (all fine) or `Result: FAIL` (anything wrong).
 
-Result: (not checked yet)
+Result: PASS
 
-Checked by:
-
-## [ ] Art. 3. სისხლის სამართლის კანონის უკუძალა  (in_force)
+Checked by: Nika, 2026-12-01 (10/10 fine, on the review page; a quick look, about 5 s per article)
+## [x] Art. 3. სისხლის სამართლის კანონის უკუძალა  (in_force)
 
 - Look at: has removed parts: check the list matches matsne's "(ამოღებულია …)" lines
 - Ours has: 4 numbered parts, 0 lettered items
@@ -48,7 +47,7 @@ Removed parts: 4. (ამოღებულია - 12.06.2015, №3714).
 
 Notes:
 
-## [ ] Art. 5. სისხლისსამართლებრივი პასუხისმგებლობა საზღვარგარეთ ჩადენილი დანაშაულისათვის  (in_force)
+## [x] Art. 5. სისხლისსამართლებრივი პასუხისმგებლობა საზღვარგარეთ ჩადენილი დანაშაულისათვის  (in_force)
 
 - Look at: the PDF cross-check only matched it loosely (a table, or superscript digits in a different order): compare the numbers carefully, e.g. 125² vs 125
 - Ours has: 6 numbered parts, 0 lettered items
@@ -66,7 +65,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 11¹. პასუხისმგებლობა ოჯახური დანაშაულისათვის  (in_force)
+## [x] Art. 11¹. პასუხისმგებლობა ოჯახური დანაშაულისათვის  (in_force)
 
 - Look at: inserted article (superscript number): check it is a separate article, not merged with its neighbor
 - Ours has: 2 numbered parts, 0 lettered items
@@ -82,7 +81,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 42. ჯარიმა  (in_force)
+## [x] Art. 42. ჯარიმა  (in_force)
 
 - Look at: the PDF cross-check only matched it loosely (a table, or superscript digits in a different order): compare the numbers carefully, e.g. 125² vs 125
 - Ours has: 7 numbered parts, 0 lettered items
@@ -103,7 +102,7 @@ Removed parts: 5¹. (ამოღებულია - 12.06.2015, №3714).
 
 Notes:
 
-## [ ] Art. 47. (ამოღებულია)  (repealed)
+## [x] Art. 47. (ამოღებულია)  (repealed)
 
 - Look at: repealed: matsne should show only the heading with "(ამოღებულია)", no text
 - Ours has: no text
@@ -116,7 +115,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 73. სასჯელის მოუხდელი ნაწილის შეცვლა უფრო მსუბუქი სახის სასჯელით  (in_force)
+## [x] Art. 73. სასჯელის მოუხდელი ნაწილის შეცვლა უფრო მსუბუქი სახის სასჯელით  (in_force)
 
 - Look at: the PDF cross-check only matched it loosely (a table, or superscript digits in a different order): compare the numbers carefully, e.g. 125² vs 125
 - Ours has: 18 numbered parts, 11 lettered items
@@ -160,7 +159,7 @@ Removed parts: 5. (ამოღებულია - 12.06.2015, №3714).
 
 Notes:
 
-## [ ] Art. 195¹. სახელმწიფო შესყიდვაში მონაწილეობის წესის დარღვევა  (in_force)
+## [x] Art. 195¹. სახელმწიფო შესყიდვაში მონაწილეობის წესის დარღვევა  (in_force)
 
 - Look at: has text that takes effect later (yellow on matsne): check the date, and that the future text is under "Pending", not in the current text
 - Ours has: 3 numbered parts, 0 lettered items
@@ -191,7 +190,7 @@ Pending from 2030-01-01:
 
 Notes:
 
-## [ ] Art. 207². ცოცხალი გენმოდიფიცირებული ორგანიზმების იმპორტი ან/და რეექსპორტი  (in_force)
+## [x] Art. 207². ცოცხალი გენმოდიფიცირებული ორგანიზმების იმპორტი ან/და რეექსპორტი  (in_force)
 
 - Look at: has text that takes effect later (yellow on matsne): check the date, and that the future text is under "Pending", not in the current text
 - Ours has: 0 numbered parts, 0 lettered items
@@ -214,7 +213,7 @@ Pending from 2027-03-31:
 
 Notes:
 
-## [ ] Art. 319¹. „გრანტების შესახებ“ საქართველოს კანონის დარღვევა, უცხოეთის ორგანიზაციასთან ან უცხოელთან არამართლზომიერი თანამშრომლობა  (in_force)
+## [x] Art. 319¹. „გრანტების შესახებ“ საქართველოს კანონის დარღვევა, უცხოეთის ორგანიზაციასთან ან უცხოელთან არამართლზომიერი თანამშრომლობა  (in_force)
 
 - Look at: one of the longest articles: count the numbered parts and lettered items, check the last sentence
 - Ours has: 9 numbered parts, 0 lettered items
@@ -241,7 +240,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 381¹. შემაკავებელი ან დამცავი ორდერით გათვალისწინებული მოთხოვნებისა და ვალდებულებების შეუსრულებლობა. არასრულწლოვნის განცალკევების შესახებ სოციალური მუშაკის გადაწყვეტილებისადმი დაუმორჩილებლობა  (in_force)
+## [x] Art. 381¹. შემაკავებელი ან დამცავი ორდერით გათვალისწინებული მოთხოვნებისა და ვალდებულებების შეუსრულებლობა. არასრულწლოვნის განცალკევების შესახებ სოციალური მუშაკის გადაწყვეტილებისადმი დაუმორჩილებლობა  (in_force)
 
 - Look at: the PDF cross-check only matched it loosely (a table, or superscript digits in a different order): compare the numbers carefully, e.g. 125² vs 125
 - Ours has: 3 numbered parts, 0 lettered items

@@ -1,5 +1,5 @@
-"""The laws in the dataset. The first 7 are v1 (IDs confirmed by Nika on 2026-11-24); batch 1 added 6 more
-(chosen by Nika on 2026-12-01; numbers read from each matsne page). See docs/matsne-structure.md.
+"""The laws in the dataset. The first 7 are v1 (IDs confirmed by Nika on 2026-11-24); batch 1 added 6 more and
+batch 2 the big codes (chosen by Nika on 2026-12-01; numbers read from each matsne page). See docs/matsne-structure.md.
 A law is added here only together with its processed data: the daily job (update.py) rebuilds every law listed."""
 
 from dataclasses import dataclass
