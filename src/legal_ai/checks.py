@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 from .laws import Law
 from .parse_html import Article, ParsedDoc
 from .parse_pdf import PdfDoc
-from .textnorm import FOOTNOTE_LIKE, REMOVED_LIKE, article_display, display_text, letters_digits
+from .textnorm import FOOTNOTE_LIKE, HIERARCHY_HEAD, REMOVED_LIKE, article_display, display_text, letters_digits
 
 
 # Punctuation that occurs in Georgian legal text. Anything else (e.g. "#" from matsne's annotation
@@ -158,7 +158,71 @@ def nothing_lost(doc: ParsedDoc) -> Check:
                  f"{len(doc.anomalies)} anomalies", problems)
 
 
-def status_markers(doc: ParsedDoc) -> Check:
+# --- Pattern checks over the article records (added 2026-12-01). The HTML-vs-PDF comparison can't see a
+# mistake both matsne copies share; these look for the shapes such mistakes take. Measured on the 7 laws
+# of v1 (3,297 articles): the two failure rules hit nothing; the two flag rules hit 12 and 1 articles, and
+# the 12 led to 3 real bugs (Constitutional Court notes left in Civil Code 254, 1290, 1455). ---
+
+TEXT_END = re.compile(r"[.;:»“”!?)]\s*$")
+PART_NUM = re.compile(r"^\s*(\d+)([¹²³⁴⁵⁶⁷⁸⁹⁰]*)\.\s")
+PART_RANGE = re.compile(r"^\s*(\d+)\s*[–-]\s*(\d+)\.")
+
+
+def _lines(text: str) -> list[str]:
+    return [line.strip() for line in text.split("\n") if line.strip()]
+
+
+def _part_numbers(lines: list[str]) -> set[int]:
+    """Base part numbers at the start of lines ("3." and ranges like "2–4."; "3¹." is an inserted part)."""
+    out: set[int] = set()
+    for line in lines:
+        if m := PART_RANGE.match(line):
+            out |= set(range(int(m.group(1)), int(m.group(2)) + 1))
+        elif (m := PART_NUM.match(line)) and not m.group(2):
+            out.add(int(m.group(1)))
+    return out
+
+
+def empty_in_force(articles: list[dict]) -> list[str]:
+    """In force but no text: the text was filed somewhere else (failure; check 5)."""
+    return [f"Art. {a['number_display']}: in force but has no text" for a in articles
+            if a["status"] == "in_force" and not a["text"].strip()]
+
+
+def headings_in_text(articles: list[dict]) -> list[str]:
+    """A chapter/part heading inside the article text: glued on from the structure (failure; check 6)."""
+    out = []
+    for a in articles:
+        own = set(a["hierarchy"])
+        out += [f"Art. {a['number_display']}: heading left in text: {line[:90]}"
+                for line in _lines(a["text"]) if HIERARCHY_HEAD.match(line) or line in own]
+    return out
+
+
+def text_flags(articles: list[dict]) -> list[tuple[str, str]]:
+    """Shapes that are usually a mistake but can be legitimate: (article number, why) for the eye check."""
+    flags = []
+    for a in articles:
+        if a["status"] != "in_force" or not a["text"].strip():
+            continue
+        lines = _lines(a["text"])
+        if not TEXT_END.search(lines[-1]):
+            flags.append((a["number_display"], "the text ends without punctuation: check the last sentence is "
+                                               "complete and nothing (a note, a heading) is glued on"))
+        body = [line for line in lines if " | " not in line]  # table rows have their own numbering
+        seq = [int(m.group(1)) for line in body if (m := PART_NUM.match(line)) and not m.group(2)]
+        if seq:
+            explained = _part_numbers(a["removed_parts"]) | _part_numbers(
+                [t for p in a["pending"] for t in p["text"].split("\n")])
+            missing = sorted(set(range(1, max(seq) + 1)) - set(seq) - explained)
+            has_note = any(line.startswith("შენიშვ") for line in lines)  # notes number their own items
+            if missing or (len(seq) != len(set(seq)) and not has_note):
+                flags.append((a["number_display"], "numbered parts look off (" + (f"missing {missing}" if missing
+                              else "a number repeats") + "): compare the parts with matsne"))
+    return flags
+
+
+def status_markers(doc: ParsedDoc, articles: list[dict] | None = None) -> Check:
     arts = doc.articles
     pend = [(a, p) for a in arts for p in a.pending]
     problems = []
@@ -170,6 +234,7 @@ def status_markers(doc: ParsedDoc) -> Check:
     for a in arts:  # a repealed article has only its heading; any text means something was misfiled
         if a.status == "repealed" and a.paragraphs:
             problems.append(f"Art. {article_display(a.key)}: repealed but has text: {a.paragraphs[0][:90]}")
+    problems += empty_in_force(articles or [])
     counts = Counter(a.status for a in arts)
     details = [f"repealed: {', '.join(article_display(a.key) for a in arts if a.status == 'repealed')}"]
     details += [f"pending: Art. {article_display(a.key)} from {p.effective_from}" for a, p in pend]
@@ -179,7 +244,7 @@ def status_markers(doc: ParsedDoc) -> Check:
                  problems + details)
 
 
-def footnotes_separated(doc: ParsedDoc) -> Check:
+def footnotes_separated(doc: ParsedDoc, articles: list[dict] | None = None) -> Check:
     # Footnote-like lines anywhere but the footnote list: text, future text, removed parts, headings.
     left = []
     for a in doc.articles:
@@ -189,6 +254,7 @@ def footnotes_separated(doc: ParsedDoc) -> Check:
                  for where, s in places if FOOTNOTE_LIKE.search(s)]
     left += [f"Art. {article_display(a.key)}: removed item left in text: {p[:90]}"
              for a in doc.articles for p in a.paragraphs if REMOVED_LIKE.match(p)]
+    left += headings_in_text(articles or [])
     return Check(6, "Footnotes and removed items separated", not left,
                  f"{sum(len(a.amendment_refs) for a in doc.articles)} footnotes and "
                  f"{sum(len(a.removed_parts) for a in doc.articles)} removed items moved out of the article text; "
@@ -228,6 +294,11 @@ def clean_characters(doc: ParsedDoc, known_typos: list[dict] | None = None) -> C
                 problems.append(f"Art. {article_display(a.key)}: unexpected characters {odd}: {p[:80]}")
             if p not in pending and ("[" in p or "]" in p):
                 problems.append(f"Art. {article_display(a.key)}: bracket left in text (unparsed pending block?): {p[:80]}")
+    for h in sorted({h for a in doc.articles for h in a.hierarchy}):  # chapter/part headings too
+        # ("[" and "]" are allowed here: matsne brackets headings of future text, e.g. "[თავი მეთერთმეტე")
+        odd = sorted({c for c in display_text(h) if not (c.isalnum() or c.isspace() or c in ALLOWED_PUNCT or c in "[]")})
+        if odd:
+            problems.append(f"heading: unexpected characters {odd}: {h[:80]}")
     return Check(7, "Clean characters", not problems, "NFC, no control/zero-width characters, no mixed-script words, "
                  f"no stray brackets, only expected punctuation, no spaces next to punctuation (text, titles, "
                  f"pending text, removed parts); {len(accepted)} known source typos",
