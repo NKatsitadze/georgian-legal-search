@@ -1,0 +1,34 @@
+{
+ "law_id": "constitution",
+ "matsne_id": 30346,
+ "title": "საქართველოს კონსტიტუცია",
+ "number": "786",
+ "adopted": "24/08/1995",
+ "doc_type": "საქართველოს რესპუბლიკის კონსტიტუციური კანონი",
+ "registration_code": "010.010.000.01.001.000.116",
+ "version_label": "კონსოლიდირებული ვერსია (საბოლოო)",
+ "versions_count": 37,
+ "publication_date": "29/06/2020",
+ "publication_index": 36,
+ "pdf_path": "/ka/document/download/30346/36/ge/pdf",
+ "lost_force": false,
+ "unanchored_headings": [],
+ "doubtful_spaces": {
+  "dropped at edge": 320,
+  "already spaced": 7,
+  "removed (no space in PDF)": 1
+ },
+ "pending_without_open_bracket": [],
+ "title_lines": [
+  "საქართველოს კონსტიტუცია",
+  "ჩვენ, საქართველოს მოქალაქენი, რომელთა ურყევი ნებაა, დავამკვიდროთ დემოკრატიული საზოგადოებრივი წესწყობილება, ეკონომიკური თავისუფლება, სოციალური და სამართლებრივი სახელმწიფო, უზრუნველვყოთ ადამიანის საყოველთაოდ აღიარებული უფლებანი და თავისუფლებანი, განვამტკიცოთ სახელმწიფოებრივი დამოუკიდებლობა და სხვა ხალხებთან მშვიდობიანი ურთიერთობა, ქართველი ერის მრავალსაუკუნოვანი სახელმწიფოებრიობის ტრადიციებსა და საქართველოს 1921 წლის კონსტიტუციის ისტორიულ-სამართლებრივ მემკვიდრეობაზე დაყრდნობით, ღვთისა და ქვეყნის წინაშე ვაცხადებთ ამ კონსტიტუციას."
+ ],
+ "closing_lines": [],
+ "raw_html": "20261201T194332Z_constitution-30346_40e7615b.html",
+ "raw_html_sha256": "40e7615b8396759fb8ba68b8bb59e7b5a3f4f893a4a6328f1a2f6665afae8fac",
+ "raw_pdf": "20261201T194524Z_constitution-30346-v36_52a534ee.pdf",
+ "raw_pdf_sha256": "52a534ee6c697ba5e886f5bd112640f0c9e2bca2b1df21a37971baebb60e9b24",
+ "fetched_at": "2026-12-01T19:43:32.280564+00:00",
+ "parser_version": "0.1.2",
+ "embedding_model": "nkatsitadze/georgian-e5-small"
+}

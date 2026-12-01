@@ -1,0 +1,38 @@
+{
+ "law_id": "road-traffic",
+ "matsne_id": 2169396,
+ "title": "საგზაო მოძრაობის შესახებ",
+ "number": "1830-რს",
+ "adopted": "24/12/2013",
+ "doc_type": "საქართველოს კანონი",
+ "registration_code": "310150000.05.001.017312",
+ "version_label": "კონსოლიდირებული ვერსია (საბოლოო)",
+ "versions_count": 37,
+ "publication_date": "25/06/2026",
+ "publication_index": 36,
+ "pdf_path": "/ka/document/download/2169396/36/ge/pdf",
+ "lost_force": false,
+ "unanchored_headings": [],
+ "doubtful_spaces": {
+  "dropped at edge": 1051,
+  "removed (no space in PDF)": 2
+ },
+ "pending_without_open_bracket": [],
+ "title_lines": [
+  "საქართველოს კანონი",
+  "საგზაო მოძრაობის შესახებ"
+ ],
+ "closing_lines": [
+  "საქართველოს პრეზიდენტი | გიორგი მარგველაშვილი",
+  "ქუთაისი,",
+  "24 დეკემბერი 2013 წ.",
+  "N1830-რს"
+ ],
+ "raw_html": "20261201T194256Z_road-traffic-2169396_5e7da70c.html",
+ "raw_html_sha256": "5e7da70c6c3f317184c33b4a23ddbf7cc4e66185226e64661034f9236543c066",
+ "raw_pdf": "20261201T194448Z_road-traffic-2169396-v36_020baa3f.pdf",
+ "raw_pdf_sha256": "020baa3f69b78a7749135afea35a50ece05cb384b73f075d3bb7c873f472465b",
+ "fetched_at": "2026-12-01T19:42:56.294881+00:00",
+ "parser_version": "0.1.2",
+ "embedding_model": "nkatsitadze/georgian-e5-small"
+}

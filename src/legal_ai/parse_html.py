@@ -90,7 +90,9 @@ def read_meta(raw_html: str, matsne_id: int) -> dict:
         "publication_date": pub_dates[0] if pub_dates else "",  # newest version = the one shown
         "publication_index": int(pdf.group(1)) if pdf else None,
         "pdf_path": pdf.group(0) if pdf else None,
-        "lost_force": "ძალის დაკარგვის" in t,
+        # the header field "ძალის დაკარგვის თარიღი 01/10/2010" (seen on the expired 1998 Criminal Procedure Code,
+        # 31882); the bare phrase also occurs in law text (Constitution 30346), so match the label with its date
+        "lost_force": bool(re.search(r"ძალის დაკარგვის თარიღი\s*\d\d/\d\d/\d{4}", t)),
     }
 
 
@@ -233,15 +235,17 @@ def _block_lines(el, fix=_no_marks) -> list[str]:
     if not text:
         return []
     pieces = re.split(r"(?=საქართველოს\s+(?:საკონსტიტუციო\s+სასამართლოს\s+)?\d{4}\s*წლის\s)", text)
-    out: list[str] = []
-    for piece in (clean(p) for p in pieces):
-        if not piece:
+    out: list[str] = []  # raw pieces, cleaned at the end
+    for raw in pieces:
+        if not clean(raw):
             continue
-        if out and not is_footnote(piece):
-            out[-1] = f"{out[-1]} {piece}"  # a law mentioned inside ordinary text: keep it joined
+        if out and not is_footnote(clean(raw)):
+            # a law mentioned inside ordinary text: rejoin exactly as split. (Joining with a space turned
+            # "„საქართველოს 2012 წლის … ბიუჯეტის შესახებ“" into "„ საქართველოს …", State Pensions 22.)
+            out[-1] += raw
         else:
-            out.append(piece)
-    return out
+            out.append(raw)
+    return [clean(x) for x in out]
 
 
 def _is_heading(el) -> bool:
