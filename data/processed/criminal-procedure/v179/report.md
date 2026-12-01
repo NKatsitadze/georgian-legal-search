@@ -1,7 +1,7 @@
 # Quality report: საქართველოს სისხლის სამართლის საპროცესო კოდექსი
 
-- Source: matsne.gov.ge document 90034, version 179 (consolidated 28/10/2026), parser 0.1.3
-- **Automatic checks: ALL PASSED**; eye check: not done yet
+- Source: matsne.gov.ge document 90034, version 179 (consolidated 28/10/2026), parser 0.1.4
+- **Automatic checks: ALL PASSED**; eye check: passed
 
 | # | check | result | summary |
 |---|---|---|---|
@@ -14,7 +14,7 @@
 | 7 | Clean characters | ✅ pass | NFC, no control/zero-width characters, no mixed-script words, no stray brackets, only expected punctuation, no spaces next to punctuation (text, titles, pending text, removed parts); 0 known source typos |
 | 8 | Chunks fit the search model | ✅ pass | 507 chunks; tokens median 302, max 508 (limit 512); 86 articles split into several chunks |
 | 9 | Changes since the previous version explained | ✅ pass | first version: nothing to compare |
-| 10 | Checked by eye (manual) | ⏳ waiting | 10 sample articles listed in quality/eye-check/criminal-procedure-v179.md; waiting for a person to check |
+| 10 | Checked by eye (manual) | ✅ pass | 10 sample articles listed in quality/eye-check/criminal-procedure-v179.md; done |
 
 ## 2. HTML and PDF copies agree
 

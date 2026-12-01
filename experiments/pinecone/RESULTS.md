@@ -264,3 +264,21 @@ dev (85 questions), cached rewrites
 |---|---|---|---|---|---|
 | pinecone original | 0.540 | 0.694 | 0.782 | 0.541 | 0.729 |
 | pinecone both_rw2x | 0.693 | 0.812 | 0.900 | 0.707 | 0.859 |
+
+## Pinecone search (2026-12-02 01:24), before the Criminal Procedure Code (5,186 records)
+
+dev (85 questions), cached rewrites
+| search | nDCG@10 | hit@5 | recall@20 | nDCG@10 pooled | hit@5 pooled |
+|---|---|---|---|---|---|
+| pinecone original | 0.540 | 0.694 | 0.782 | 0.541 | 0.729 |
+| pinecone both_rw2x | 0.693 | 0.812 | 0.900 | 0.707 | 0.859 |
+
+## Pinecone search (2026-12-02 01:26), after the Criminal Procedure Code (5,693 records)
+
+nDCG@10 0.693 -> 0.692, hit@5 and recall@20 unchanged; no dev question has a Criminal Procedure article above its gold.
+
+dev (85 questions), cached rewrites
+| search | nDCG@10 | hit@5 | recall@20 | nDCG@10 pooled | hit@5 pooled |
+|---|---|---|---|---|---|
+| pinecone original | 0.547 | 0.718 | 0.771 | 0.551 | 0.753 |
+| pinecone both_rw2x | 0.692 | 0.812 | 0.900 | 0.706 | 0.859 |

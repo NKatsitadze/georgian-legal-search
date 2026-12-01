@@ -81,8 +81,8 @@
  {
   "number": 10,
   "name": "Checked by eye (manual)",
-  "passed": null,
-  "summary": "10 sample articles listed in quality/eye-check/criminal-procedure-v179.md; waiting for a person to check",
+  "passed": true,
+  "summary": "10 sample articles listed in quality/eye-check/criminal-procedure-v179.md; done",
   "details": [],
   "flagged": []
  }

@@ -226,6 +226,20 @@ HTML-vs-PDF comparison could never see them:
   superscript when a digit sits >3 pt higher, right after a number. The same rule settled one doubtful space in Admin
   Offences 239 ("157¹ –157⁴" -> "157¹–157⁴").
 
+## Learned from the Criminal Procedure Code (batch 2; 2026-12-02)
+| law_id | matsne ID | number | adopted | type | versions | newest version |
+|---|---|---|---|---|---|---|
+| criminal-procedure | 90034 | 1772 | 09/10/2009 | საქართველოს კანონი | 180 | 28/10/2026 |
+
+- **Annotation links can sit in an article's heading paragraph** ("მუხლი 38. … `<a class="urlWithAnnotation">#</a>`",
+  ECHR guides, case law): they belong to the article that heading opens. Links are now filed after their paragraph
+  is read (195 links; earlier laws had none in headings).
+- **An annotation's label and URL can be swapped** (label "http://hudoc…", link a case name: Art. 15; also
+  Constitution 11), **lack the scheme** ("hudoc.echr.coe.int/eng?i=001-76307", Art. 4) or **end in a space**.
+- **A removed part can end in ".."**: "10. (ამოღებულია - 20.03.2020, №5862).." (Art. 114).
+- **A part number can lack the space after its dot**: "3.ოჯახის წევრი" (Art. 3), "3.(ამოღებულია …)" (Art. 53).
+- **Law numbers mix scripts by design**: "№76-Iს" (Roman numeral + Georgian suffix, Art. 332¹); check 7 accepts them.
+
 ## Still to look at (when the parser meets them)
 - Tables (Tax Code has 406 table rows).
 - Repealed articles (ძალადაკარგულია) and removed parts (ამოღებულია): exact wording and layout.

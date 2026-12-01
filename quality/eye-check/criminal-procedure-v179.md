@@ -26,11 +26,10 @@ here it's written ¹.
 Tick a box as `[x]` when the article is fine; otherwise write what's wrong under "Notes". At the end set
 the result line to `Result: PASS` (all fine) or `Result: FAIL` (anything wrong).
 
-Result: (not checked yet)
+Result: PASS
 
-Checked by:
-
-## [ ] Art. 3. ძირითად ტერმინთა განმარტება ამ კოდექსის მიზნებისთვის  (in_force)
+Checked by: Nika, 2026-12-01 (10/10 fine, on the review page; a quick look, about 8 s per article)
+## [x] Art. 3. ძირითად ტერმინთა განმარტება ამ კოდექსის მიზნებისთვის  (in_force)
 
 - Look at: has removed parts: check the list matches matsne's "(ამოღებულია …)" lines
 - Ours has: 44 numbered parts, 2 lettered items
@@ -90,7 +89,7 @@ Removed parts: 32¹. (ამოღებულია - 30.12.2021, №1314).
 
 Notes:
 
-## [ ] Art. 4. პიროვნების ღირსების ხელშეუვალობა  (in_force)
+## [x] Art. 4. პიროვნების ღირსების ხელშეუვალობა  (in_force)
 
 - Look at: had matsne "#" link marks: check no "#" or link text is left in the text
 - Ours has: 3 numbered parts, 0 lettered items
@@ -105,7 +104,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 21¹. ნაფიც მსაჯულთა სასამართლოს ტერიტორიული განსჯადობა  (in_force)
+## [x] Art. 21¹. ნაფიც მსაჯულთა სასამართლოს ტერიტორიული განსჯადობა  (in_force)
 
 - Look at: inserted article (superscript number): check it is a separate article, not merged with its neighbor
 - Ours has: 0 numbered parts, 0 lettered items
@@ -118,7 +117,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 60¹. (ამოღებულია)  (repealed)
+## [x] Art. 60¹. (ამოღებულია)  (repealed)
 
 - Look at: repealed: matsne should show only the heading with "(ამოღებულია)", no text
 - Ours has: no text
@@ -131,7 +130,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 83. შესაძლო მტკიცებულებათა თაობაზე ინფორმაციის გაცვლა მხარეების მიერ  (in_force)
+## [x] Art. 83. შესაძლო მტკიცებულებათა თაობაზე ინფორმაციის გაცვლა მხარეების მიერ  (in_force)
 
 - Look at: the PDF cross-check only matched it loosely (a table, or superscript digits in a different order): compare the numbers carefully, e.g. 125² vs 125
 - Ours has: 10 numbered parts, 0 lettered items
@@ -153,7 +152,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 98. გადაწყვეტილება საჩივარზე  (in_force)
+## [x] Art. 98. გადაწყვეტილება საჩივარზე  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 2 numbered parts, 2 lettered items
@@ -169,7 +168,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 113. გამოკითხვის წესი  (in_force)
+## [x] Art. 113. გამოკითხვის წესი  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 13 numbered parts, 0 lettered items
@@ -194,7 +193,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 121. პირადი ჩხრეკა  (in_force)
+## [x] Art. 121. პირადი ჩხრეკა  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 4 numbered parts, 0 lettered items
@@ -210,7 +209,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 143³. ფარული საგამოძიებო მოქმედების ჩატარების წესი  (in_force)
+## [x] Art. 143³. ფარული საგამოძიებო მოქმედების ჩატარების წესი  (in_force)
 
 - Look at: one of the longest articles: count the numbered parts and lettered items, check the last sentence
 - Ours has: 35 numbered parts, 24 lettered items
@@ -283,7 +282,7 @@ Removed parts: 5⁷. (ამოღებულია - 30.12.2021, №1314).; 5�
 
 Notes:
 
-## [ ] Art. 216. განაჩენის ასლების გადაცემა  (in_force)
+## [x] Art. 216. განაჩენის ასლების გადაცემა  (in_force)
 
 - Look at: the PDF cross-check only matched it loosely (a table, or superscript digits in a different order): compare the numbers carefully, e.g. 125² vs 125
 - Ours has: 3 numbered parts, 0 lettered items

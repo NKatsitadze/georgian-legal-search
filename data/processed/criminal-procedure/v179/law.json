@@ -37,6 +37,6 @@
  "raw_pdf": "20261201T210915Z_criminal-procedure-90034-v179_ac97b558.pdf",
  "raw_pdf_sha256": "ac97b558c450d3a9fcb360315f5695e911e248b281bc7fc93f63bc8e6b41ac05",
  "fetched_at": "2026-12-01T21:09:03.528279+00:00",
- "parser_version": "0.1.3",
+ "parser_version": "0.1.4",
  "embedding_model": "nkatsitadze/georgian-e5-small"
 }
