@@ -4,25 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>კანონების ძიება</title>
-<meta name="description" content="მოძებნეთ საქართველოს 7 კანონის მუხლები ჩვეულებრივი შეკითხვით. ძიება მუშაობს თქვენს ბრაუზერში.">
+<meta name="description" content="მოძებნეთ კანონის მუხლები ჩვეულებრივი შეკითხვით და ნახეთ ზუსტი ციტატები.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&family=Noto+Serif+Georgian:wght@400;600&display=swap">
 <link rel="stylesheet" href="style.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%2323508f%22/%3E%3Cpath d=%22M9 8h14M9 14h14M9 20h9%22 stroke=%22white%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%232F6FDB%22/%3E%3Cpath d=%22M9 8h14M9 14h14M9 20h9%22 stroke=%22white%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
 </head>
 <body>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#">კანონების ძიება</a>
-    <p class="lede">დასვით შეკითხვა ჩვეულებრივი სიტყვებით და ნახეთ, რომელი მუხლები ეხება მას საქართველოს 7 კანონში.</p>
+    <p class="lede">დასვით შეკითხვა ჩვეულებრივი სიტყვებით და ნახეთ, კანონის რომელი მუხლები ეხება მას.</p>
     <form id="form" role="search" autocomplete="off">
-      <label class="sr" for="q">შეკითხვა</label>
-      <input id="q" name="q" type="search" maxlength="500" placeholder="მაგ.: რამდენი დღით ადრე უნდა გამაფრთხილოს დამსაქმებელმა გათავისუფლებამდე?" enterkeyhint="search">
-      <button id="go" type="submit">ძიება</button>
+      <div class="searchbox">
+        <label class="sr" for="q">შეკითხვა</label>
+        <input id="q" name="q" type="search" maxlength="500" placeholder="მაგ.: რამდენი დღით ადრე უნდა გამაფრთხილოს დამსაქმებელმა გათავისუფლებამდე?" enterkeyhint="search">
+        <button id="clear" class="clear" type="button" aria-label="გასუფთავება" hidden>✕</button>
+        <button id="go" type="submit" aria-label="ძიება"><span class="go-text">ძიება</span><svg class="go-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
     </form>
-    <p class="privacy">შეკითხვა სამართლებრივ ტერმინებად გადაიწერება Claude-ის (Anthropic) დახმარებით; საიტი მას არ ინახავს. ნუ ჩაწერთ პირად მონაცემებს (სახელს, პირად ნომერს).</p>
+    <ol class="steps" id="steps" hidden aria-label="ძიების ეტაპები">
+      <li>მუხლების ძიება</li>
+      <li>დალაგება შესაბამისობით</li>
+      <li>ციტატების შერჩევა</li>
+    </ol>
     <div class="examples" id="examples" aria-label="შეკითხვების მაგალითები"></div>
+    <p class="privacy">შეკითხვა სამართლებრივ ტერმინებად გადაიწერება AI მოდელის (Anthropic, აშშ) დახმარებით; საიტი მას არ ინახავს. ნუ ჩაწერთ პირად მონაცემებს (სახელს, პირად ნომერს).</p>
     <p class="status" id="status" aria-live="polite"></p>
   </div>
 </header>
@@ -43,7 +51,7 @@
       ქვემდებარე აქტები და სასამართლო პრაქტიკა აქ არ არის.</p>
     <p>ძიება მუშაობს <b>თქვენს ბრაუზერში</b>: ბრაუზერი ერთხელ ჩამოტვირთავს ენობრივ მოდელს (დაახლ. 60 მბ), რომელიც
       შეკითხვის აზრს ადარებს მუხლების ტექსტს, და ამას ემატება სიტყვებით ძიება. გარდა ამისა, შეკითხვა იგზავნება
-      Anthropic-ის მოდელთან Claude (აშშ), რომელიც მას სამართლებრივ ტერმინებად გადმოწერს, რათა ძიებამ სწორი
+      AI მოდელთან (Anthropic, აშშ), რომელიც მას სამართლებრივ ტერმინებად გადმოწერს, რათა ძიებამ სწორი
       მუხლები იპოვოს. ეს საიტი შეკითხვებს არ ინახავს. შედეგებს AI არ წერს: ნაჩვენებია კანონის ოფიციალური ტექსტი.</p>
     <p class="fine" id="fresh"></p>
   </section>

@@ -17,6 +17,15 @@ const STATUS = { in_force: "მოქმედი", pending: "ჯერ არ �
 const $ = (s) => document.querySelector(s);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const say = (text, err) => { const s = $("#status"); s.textContent = text; s.classList.toggle("err", !!err); };
+// Progress steps under the search box: 1 search, 2 ordering, 3 quotes; 0 hides them.
+const steps = (n) => {
+  const ol = $("#steps");
+  ol.hidden = !n;
+  [...ol.children].forEach((li, i) => {
+    li.dataset.state = i + 1 < n ? "done" : i + 1 === n ? "active" : "pending";
+    if (i + 1 === n) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current");
+  });
+};
 
 let meta, extract, lawById = {};
 const articleCache = {};
@@ -115,20 +124,21 @@ async function search(q) {
   }
   $("#go").disabled = true;
   expanded = false;
+  steps(1);
   $("#answer").hidden = true; $("#answer").replaceChildren();
   const rewriting = getRewrite(q); // runs while the page prepares its own search
   try {
     if (!meta) { say("მონაცემები იტვირთება…"); await dataReady; }
     await loadModel();
-    say("ვეძებ…");
+    say(""); // the progress steps show what's happening now
     const qvec = await embed(q);
     const rw = await rewriting;
     const rwvec = rw ? await embed(rw) : null;
     let got = false;
     await ask({ q, qvec, rw, rwvec }, (ev) => {
       // First the fast search results, then (a few seconds later) the same search reordered by Claude.
-      if (ev.type === "results") { got = true; render(q, ev.items.slice(0, SHOW), rw); say("Claude ალაგებს შედეგებს შესაბამისობის მიხედვით…"); }
-      else if (ev.type === "reranked") { render(q, ev.items.slice(0, SHOW), rw, true); say("Claude არჩევს მუხლებიდან შესაბამის ციტატებს…"); }
+      if (ev.type === "results") { got = true; render(q, ev.items.slice(0, SHOW), rw); steps(2); }
+      else if (ev.type === "reranked") { render(q, ev.items.slice(0, SHOW), rw, true); steps(3); }
       else if (ev.type === "answer") renderAnswer(ev);
       else if (ev.type === "error") throw new Error(ev.error);
     });
@@ -137,7 +147,7 @@ async function search(q) {
   } catch (e) {
     console.error(e);
     if (!$("#status").classList.contains("err")) say("ძიება ვერ შესრულდა. სცადეთ თავიდან.", true);
-  } finally { $("#go").disabled = false; }
+  } finally { $("#go").disabled = false; steps(0); }
 }
 
 function render(q, hits, rw, reranked = false) {
@@ -146,10 +156,10 @@ function render(q, hits, rw, reranked = false) {
   if (!hits.length) { box.append(el("p", "note", "შესაბამისი მუხლი ვერ მოიძებნა. სცადეთ სხვა სიტყვებით.")); return; }
   if (rw) {
     const p = el("p", "rw");
-    p.append(el("span", "rw-label", "ძიებას დაემატა სამართლებრივი ტერმინები (Claude):"), " ", rw);
+    p.append(el("span", "rw-label", "ძიებას დაემატა სამართლებრივი ტერმინები:"), " ", rw);
     box.append(p);
   }
-  box.append(el("p", "more", (reranked ? "მუხლები დაალაგა Claude-მა: პირველი ყველაზე მეტად პასუხობს შეკითხვას. " : "ყველაზე შესაბამისი მუხლები, პირველი ყველაზე ახლოს არის შეკითხვასთან. ") + "წაიკითხეთ სრული ტექსტი: ერთი მუხლი შეიძლება სხვას მიუთითებდეს."));
+  box.append(el("p", "more", (reranked ? "მუხლები დალაგებულია შესაბამისობით: პირველი ყველაზე მეტად პასუხობს შეკითხვას. " : "ყველაზე შესაბამისი მუხლები, პირველი ყველაზე ახლოს არის შეკითხვასთან. ") + "წაიკითხეთ სრული ტექსტი: ერთი მუხლი შეიძლება სხვას მიუთითებდეს."));
   const extra = [];
   for (const h of hits) {
     const { article: aid, header, text, status, from } = h;
@@ -157,6 +167,7 @@ function render(q, hits, rw, reranked = false) {
     if (!law) continue;
     const title = header.split(" | ").pop();
     const card = el("article", "hit");
+    card.dataset.article = aid; // the answer box adds its citation number here (renderAnswer)
     const top = el("div", "hit-top");
     top.append(el("span", "law", law.short));
     const label = status === "pending" && from ? `ძალაში შედის ${fmtDate(from)}`
@@ -196,11 +207,18 @@ function renderAnswer(ev) {
   for (const p of ev.parts || []) {
     const item = el("div", "quote");
     const head = el("div", "quote-head");
-    head.append(el("span", "quote-label", p.label + " "));
-    const link = el("a", "quote-src", `[${p.n}] ${p.title}`); link.href = `#${p.article}`;
-    head.append(link);
+    const chip = el("a", "cite", String(p.n)); chip.href = `#${p.article}`; chip.setAttribute("aria-label", `წყარო ${p.n}`);
+    const link = el("a", "quote-src", p.title); link.href = `#${p.article}`;
+    head.append(chip, el("span", "quote-label", p.label), link);
     item.append(head, el("blockquote", null, p.quote));
     box.append(item);
+    // The same number on the article card the quote came from (matched by id, not position).
+    const card = [...document.querySelectorAll("#results .hit")].find((c) => c.dataset.article === p.article);
+    const top = card?.querySelector(".hit-top");
+    if (top && ![...top.querySelectorAll(".cite")].some((c) => c.textContent === String(p.n))) {
+      const mark = el("span", "cite", String(p.n)); mark.title = "ციტირებულია პასუხში";
+      top.prepend(mark);
+    }
   }
   box.append(el("p", "fine", "ციტატები სიტყვასიტყვით არის აღებული მოძიებული მუხლებიდან. ეს არის კანონის ტექსტი და არა იურიდიული რჩევა თქვენს საქმეზე; წაიკითხეთ მუხლი სრულად."));
   box.hidden = false;
@@ -272,13 +290,17 @@ function renderAbout() {
 // --- wiring ---
 const dataReady = loadData().catch((e) => { console.error(e); say("მონაცემები ვერ ჩაიტვირთა. განაახლეთ გვერდი.", true); });
 $("#form").addEventListener("submit", (e) => { e.preventDefault(); search($("#q").value); });
+// Clear button inside the search box: shown only when there is text.
+const syncClear = () => { $("#clear").hidden = !$("#q").value; };
+$("#q").addEventListener("input", syncClear);
+$("#clear").onclick = () => { $("#q").value = ""; syncClear(); $("#q").focus(); };
 // Start the model download as soon as the page has its data, so the first search doesn't wait for it.
 // Visitors who turned on data saving (Save-Data) get it only when they start typing.
 const preload = () => dataReady.then(() => meta && loadModel().catch(() => {}));
 if (navigator.connection?.saveData) $("#q").addEventListener("focus", preload, { once: true });
 else preload();
 const ex = $("#examples");
-EXAMPLES.forEach((t) => { const b = el("button", null, t); b.type = "button"; b.onclick = () => { $("#q").value = t; search(t); }; ex.append(b); });
+EXAMPLES.forEach((t) => { const b = el("button", null, t); b.type = "button"; b.onclick = () => { $("#q").value = t; syncClear(); search(t); }; ex.append(b); });
 $("#close").onclick = closeArticle;
 $("#sheet").addEventListener("click", (e) => { if (e.target.id === "sheet") closeArticle(); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#sheet").hidden) closeArticle(); });
