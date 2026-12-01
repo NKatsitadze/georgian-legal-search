@@ -1,5 +1,5 @@
-"""The laws in the dataset. The first 7 are v1 (IDs confirmed by Nika on 2026-11-24); batch 1 added 6 more
-(chosen by Nika on 2026-12-01; numbers read from each matsne page). See docs/matsne-structure.md.
+"""The laws in the dataset. The first 7 are v1 (IDs confirmed by Nika on 2026-11-24); batch 1 added 6 more and
+batch 2 the big codes (chosen by Nika on 2026-12-01; numbers read from each matsne page). See docs/matsne-structure.md.
 A law is added here only together with its processed data: the daily job (update.py) rebuilds every law listed."""
 
 from dataclasses import dataclass
@@ -32,5 +32,7 @@ LAWS = {
             "უცხოელთა და მოქალაქეობის არმქონე პირთა სამართლებრივი მდგომარეობის შესახებ", "structured"),
         Law("enforcement", 18442, "1908", "სააღსრულებო წარმოებათა შესახებ", "old"),
         Law("constitution", 30346, "786", "საქართველოს კონსტიტუცია", "old"),
+        # batch 2 (big codes, one at a time)
+        Law("criminal-code", 16426, "2287", "საქართველოს სისხლის სამართლის კოდექსი", "old"),
     ]
 }

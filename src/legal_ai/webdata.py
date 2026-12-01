@@ -27,14 +27,16 @@ OUT = ROOT / "web" / "data"
 # The laws on the site, in display order. A law is added here only with its processed data and a passed eye check:
 # the daily job builds the site from this list and crashes on a law without data.
 LAWS = ["constitution", "labor-code", "tax-code", "civil-code", "admin-offences-code", "consumer-rights",
-        "personal-data", "entrepreneurs", "state-pensions", "funded-pensions", "road-traffic", "aliens", "enforcement"]
+        "personal-data", "entrepreneurs", "state-pensions", "funded-pensions", "road-traffic", "aliens", "enforcement",
+        "criminal-code"]
 SHORT = {"labor-code": "შრომის კოდექსი", "tax-code": "საგადასახადო კოდექსი", "civil-code": "სამოქალაქო კოდექსი",
          "admin-offences-code": "ადმინისტრაციულ სამართალდარღვევათა კოდექსი",
          "consumer-rights": "მომხმარებლის უფლებების დაცვის შესახებ", "personal-data": "პერსონალურ მონაცემთა დაცვის შესახებ",
          "entrepreneurs": "მეწარმეთა შესახებ", "constitution": "საქართველოს კონსტიტუცია",
          "state-pensions": "სახელმწიფო პენსიის შესახებ", "funded-pensions": "დაგროვებითი პენსიის შესახებ",
          "road-traffic": "საგზაო მოძრაობის შესახებ", "aliens": "უცხოელთა სამართლებრივი მდგომარეობის შესახებ",
-         "enforcement": "სააღსრულებო წარმოებათა შესახებ"}
+         "enforcement": "სააღსრულებო წარმოებათა შესახებ",
+         "criminal-code": "სისხლის სამართლის კოდექსი"}
 REPEAL_ONLY = re.compile(r"^\s*მუხლი\s+\S+\s*\.?\s*\(\s*ამოღებულია\s*\)\s*$")
 
 

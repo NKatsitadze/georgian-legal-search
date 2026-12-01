@@ -244,3 +244,23 @@ dev (85 questions), cached rewrites
 |---|---|---|---|---|---|
 | pinecone original | 0.550 | 0.706 | 0.782 | 0.551 | 0.741 |
 | pinecone both_rw2x | 0.703 | 0.800 | 0.900 | 0.716 | 0.847 |
+
+## Pinecone search (2026-12-02 00:51), before the Criminal Code (5,186 - 599 records)
+
+dev (85 questions), cached rewrites
+| search | nDCG@10 | hit@5 | recall@20 | nDCG@10 pooled | hit@5 pooled |
+|---|---|---|---|---|---|
+| pinecone original | 0.550 | 0.706 | 0.782 | 0.551 | 0.741 |
+| pinecone both_rw2x | 0.703 | 0.800 | 0.900 | 0.716 | 0.847 |
+
+## Pinecone search (2026-12-02 00:53), after the Criminal Code (5,186 records)
+
+nDCG@10 0.703 -> 0.693, hit@5 0.800 -> 0.812, recall@20 unchanged. Dropping the Criminal Code's results from the
+rankings explains only -0.001 (2 questions, each with one Criminal Code article pushing the gold down one place); the
+rest is a reshuffle among the existing laws (in both directions). Accepted as a small drop.
+
+dev (85 questions), cached rewrites
+| search | nDCG@10 | hit@5 | recall@20 | nDCG@10 pooled | hit@5 pooled |
+|---|---|---|---|---|---|
+| pinecone original | 0.540 | 0.694 | 0.782 | 0.541 | 0.729 |
+| pinecone both_rw2x | 0.693 | 0.812 | 0.900 | 0.707 | 0.859 |

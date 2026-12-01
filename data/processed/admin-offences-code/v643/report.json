@@ -13,7 +13,7 @@
   "passed": true,
   "summary": "853 articles in HTML, 846 in PDF; 0 with different text (PDF: 305 pages, 18 page-break repeats removed)",
   "details": [
-   "same letters and digits, superscript placement differs in the PDF (allowed, added to the eye check): ['125', '125⁴', '208', '220', '239', '242', '261']"
+   "same letters and digits, superscript placement differs in the PDF (allowed, added to the eye check): ['125', '125⁴', '208', '220', '239', '261']"
   ],
   "flagged": [
    "125",
@@ -21,7 +21,6 @@
    "208",
    "220",
    "239",
-   "242",
    "261"
   ]
  },

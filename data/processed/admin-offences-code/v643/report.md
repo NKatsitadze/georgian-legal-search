@@ -1,6 +1,6 @@
 # Quality report: საქართველოს ადმინისტრაციულ სამართალდარღვევათა კოდექსი
 
-- Source: matsne.gov.ge document 28216, version 643 (consolidated 25/11/2026), parser 0.1.2
+- Source: matsne.gov.ge document 28216, version 643 (consolidated 25/11/2026), parser 0.1.3
 - **Automatic checks: ALL PASSED**; eye check: passed
 
 | # | check | result | summary |
@@ -18,7 +18,7 @@
 
 ## 2. HTML and PDF copies agree
 
-- same letters and digits, superscript placement differs in the PDF (allowed, added to the eye check): ['125', '125⁴', '208', '220', '239', '242', '261']
+- same letters and digits, superscript placement differs in the PDF (allowed, added to the eye check): ['125', '125⁴', '208', '220', '239', '261']
 
 ## 3. No gaps in numbering
 
@@ -94,9 +94,9 @@
 
 - dropped at edge: 9453
 - already spaced: 1201
-- removed (no space in PDF): 577
+- removed (no space in PDF): 578
 - removed (next to punctuation): 227
-- kept (PDF can't tell): 15
+- kept (PDF can't tell): 14
 - kept (space in PDF): 1
 
 ## Notes

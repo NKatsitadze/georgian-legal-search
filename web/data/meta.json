@@ -146,6 +146,17 @@
    "url": "https://matsne.gov.ge/ka/document/view/18442?publication=134",
    "articles": 230,
    "in_force": 164
+  },
+  {
+   "id": "criminal-code",
+   "title": "საქართველოს სისხლის სამართლის კოდექსი",
+   "short": "სისხლის სამართლის კოდექსი",
+   "matsne_id": 16426,
+   "version": 296,
+   "date": "25/06/2026",
+   "url": "https://matsne.gov.ge/ka/document/view/16426?publication=296",
+   "articles": 580,
+   "in_force": 528
   }
  ]
 }

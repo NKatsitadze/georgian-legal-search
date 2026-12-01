@@ -15,8 +15,9 @@ SUPERSCRIPT_DIGITS = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
 
 
 def clean(s: str) -> str:
-    """NFC, no zero-width characters, no non-breaking spaces, single spaces."""
-    s = unicodedata.normalize("NFC", s).translate(ZERO_WIDTH).replace("\xa0", " ")
+    """NFC, no zero-width characters, no non-breaking spaces or hyphens, single spaces."""
+    # (U+2011, the non-breaking hyphen: Criminal Code 59 "მე‑3")
+    s = unicodedata.normalize("NFC", s).translate(ZERO_WIDTH).replace("\xa0", " ").replace("\u2011", "-")
     s = re.sub(r"[ \t\r\f\v]+", " ", s)
     s = re.sub(r"\^(?:\s*\^)+", "^", s)  # nested/empty <sup> tags: "2^^1" -> "2^1"
     s = re.sub(r" *\^ *(\d+)", r"^\1", s)  # "3 ^1" / "3^ 1" -> "3^1"
@@ -81,7 +82,8 @@ CLOSING_START = re.compile(r"^(საქართველოს\s+პრეზ�
 #   საქართველოს 2013 წლის 12 ივნისის ორგანული კანონი №729 – ვებგვერდი, 04.07.2013წ.
 #   საქართველოს 2000 წლის 14 ივნისის კანონი №380 – სსმ I, №24, 30.06.2000წ., მუხ.65
 FOOTNOTE = re.compile(
-    r"^საქართველოს\s*(?:საკონსტიტუციო\s*სასამართლოს\s*)?\d{4}\s*წლის\s*\d{1,2}\s*\S+?\s*.{0,80}?№"
+    # (matsne's own misspellings "საქართველს" and "საამართლოს" are accepted: Criminal Code 43, 171, 381)
+    r"^საქართველო?ს\s*(?:საკონსტიტუციო\s*სას?ამართლოს\s*)?\d{4}\s*წლის\s*\d{1,2}\s*\S+?\s*.{0,80}?№"
     r".{0,160}?\d{1,2}\s*\.\s*\d{1,2}\s*\.?\s*\d{4}\s*(?:წ\s*\.?)?"  # ("30.052006წ." lacks a dot)
     # optional trailing reference: ", მუხ.65", ", გვ.83", ", მუხ.398-399"
     r"(?:\s*,?\s*(?:მუხ|გვ)\s*\.?\s*[\d\-–]+)*\s*[.;,]?$"  # ("29.06.2018წ," ends in a comma: Road Traffic 62)
@@ -108,14 +110,14 @@ FOOTNOTE_1991 = re.compile(
 #   "საქართველოს რესპუბლიკის სახელმწიფო საბჭოს 1992 წლის 3 აგვისტოს დეკრეტი – … კრებული, ტ.I, 1992 წ., მუხ.128"
 #   "საქართველოს რესპუბლიკის 1994 წლის 17 მარტის კანონი №436 – საქართველოს პარლამენტის უწყებები, №16, …"
 #   "საქართველოს საკონსტიტუციო სასამართლოს პლენუმის 2016 წლის 22 დეკემბრის განჩინება №1/16/770 – ვებგვერდი, …"
-_ISSUER = (r"საქართველოს\s*(?:სსრ\s*|რესპუბლიკის\s*)?"
+_ISSUER = (r"საქართველო?ს\s*(?:სსრ\s*|რესპუბლიკის\s*)?"
            r"(?:(?:უმაღლესი|უზენაესი)\s*საბჭოს\s*(?:პრეზიდიუმის\s*)?|სახელმწიფო\s*საბჭოს\s*|"
-           r"საკონსტიტუციო\s*სასამართლოს\s*(?:პლენუმის\s*)?)?")
+           r"საკონსტიტუციო\s*სას?ამართლოს\s*(?:პლენუმის\s*)?)?")
 _ACT = r"(?:ორგანული\s*)?(?:კანონი|ბრძანებულება|დეკრეტი|დადგენილება|გადაწყვეტილება|განჩინება)"
 _SOURCE = r"(?:უწყებ|კრებულ|ვებგვერდი|სსმ|მაცნე|გაზეთ|ბიულეტენ)"
 # (it must end the way citations end, with a year, a date or an article/page number, so a removed part that
 # quotes a decision inside brackets, "4. (ძალადაკარგულია - … ვებგვერდი, 09.01.2018წ.)", is not taken for one)
-FOOTNOTE_OLD = re.compile(rf"^{_ISSUER}\d{{4}}\s*წლის\s*\d{{1,2}}\s*\S+\s*{_ACT}\s*(?:№\s*\S+\s*)?[–-]\s*.{{0,120}}?{_SOURCE}"
+FOOTNOTE_OLD = re.compile(rf"^{_ISSUER}\d{{4}}\s*წლის\s*\d{{1,2}}\s*\S+\s*{_ACT}\s*(?:№\s*\S+(?:\s+\d\S*)*\s*)?[–-]\s*.{{0,120}}?{_SOURCE}"
                           rf".{{0,160}}?(?:\d{{4}}\s*(?:წწ?\s*\.?)?|(?:მუხ|გვ)\s*\.?\s*[\d\-–]+)\s*[.;]?$")
 # The same without a source, as matsne prints it in a few places ("საქართველოს რესპუბლიკის 1994 წლის 14 ივნისის
 # კანონი №519", Admin Offences 157, 209, 295): the whole line is only issuer, date, act and number.
@@ -140,8 +142,9 @@ FOOTNOTE_LIKE = re.compile(
 #   "4. (ამოღებულია - 29.09.2020, №7177) ."   "4^1. (ამოღებულია)"   "ბ) (ამოღებულია - 06.03.2024, №4056);"
 #   "ბ.ა) (ამოღებულია …);"   "7^1 . (ამოღებულია …)."   "5.^1 (ამოღებულია …)."   "ა^1 ) (ამოღებულია …);"
 _SUP = r"(?:\s*\^\d+)?"
-# (the last form, a letter label without ")", is a typo in the Tax Code: "დ^1 (ამოღებულია …)")
-_LABEL = rf"(?:\d+{_SUP}\s*\.{_SUP}|[ა-ჰ]+{_SUP}(?:\.[ა-ჰ]+{_SUP})*\s*\)|[ა-ჰ]{_SUP})"
+# (the last form, a letter label without ")", is a typo in the Tax Code: "დ^1 (ამოღებულია …)"; a number without
+# its dot is one in the Criminal Code: "7 (ამოღებულია - 01.06.2017, №944).", Art. 72)
+_LABEL = rf"(?:\d+{_SUP}\s*\.?{_SUP}|[ა-ჰ]+{_SUP}(?:\.[ა-ჰ]+{_SUP})*\s*\)|[ა-ჰ]{_SUP})"
 REMOVED_PART = re.compile(rf"^({_LABEL})\s*\(\s*(?:ამოღებულია|ძალადაკარგულია)[^)]*\)\s*[.;,]?\s*$")
 # Looser: any short label followed by a removal note. Used by the check that nothing removal-like is
 # left in the article text.

@@ -208,6 +208,24 @@ HTML-vs-PDF comparison could never see them:
 - matsne's own typos kept as published (`quality/source-typos.json`): Latin "X" as the multiplication sign in
   Road Traffic 19 ("0,175 მX0,115 მ"); "თავისუფლდება :" in Enforcement 38.
 
+## Learned from the Criminal Code (batch 2; 2026-12-02)
+| law_id | matsne ID | number | adopted | type | versions | newest version |
+|---|---|---|---|---|---|---|
+| criminal-code | 16426 | 2287 | 22/07/1999 | საქართველოს კანონი | 297 | 25/06/2026 |
+
+- **Footnotes can be misspelled by matsne**: "საქართველს 2006 წლის …" (Art. 43, 381) and "საკონსტიტუციო საამართლოს"
+  (Art. 171). The footnote patterns accept exactly these two misspellings.
+- **A case-number list can contain a space**: "განჩინება №3/2/771,775,776, 777,786,787,788 – ვებგვერდი, …" (Art. 273).
+- **A Constitutional Court note and its citation can share one line**: "(ძალადაკარგულად იქნა ცნობილი …) - საქართველოს
+  საკონსტიტუციო … ვებგვერდი, 19.07.2021წ." (Art. 171). Split into the court note and the footnote.
+- **A removed part can lack its dot**: "7 (ამოღებულია - 01.06.2017, №944)." (Art. 72).
+- **U+2011 (non-breaking hyphen)** in "მე‑3" (Art. 59); `clean()` turns it into "-".
+- **A bare chapter heading can take its title from an unusual paragraph**: "თავი XXXV" + a centered bold
+  "კიბერდანაშაული" (no `tavisataurixml` class); "კარი მეხუთე" + `<p class="tavixml">(ამოღებულია)</p>` without a link.
+- **The PDF can print a superscript at full size, only raised** (5 pt): "377" + raised "1" (Art. 377¹). Read as a
+  superscript when a digit sits >3 pt higher, right after a number. The same rule settled one doubtful space in Admin
+  Offences 239 ("157¹ –157⁴" -> "157¹–157⁴").
+
 ## Still to look at (when the parser meets them)
 - Tables (Tax Code has 406 table rows).
 - Repealed articles (ძალადაკარგულია) and removed parts (ამოღებულია): exact wording and layout.
