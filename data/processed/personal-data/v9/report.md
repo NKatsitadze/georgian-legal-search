@@ -1,6 +1,6 @@
 # Quality report: პერსონალურ მონაცემთა დაცვის შესახებ
 
-- Source: matsne.gov.ge document 5827307, version 9 (consolidated 10/06/2026), parser 0.1.1
+- Source: matsne.gov.ge document 5827307, version 9 (consolidated 10/06/2026), parser 0.1.4
 - **Automatic checks: ALL PASSED**; eye check: passed
 
 | # | check | result | summary |

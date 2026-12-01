@@ -27,11 +27,11 @@
   "14 ივნისი 2023 წ.",
   "N3144-XIმს-Xმპ"
  ],
- "raw_html": "20261124T153939Z_personal-data-5827307_8f433a23.html",
- "raw_html_sha256": "8f433a2317240e2f8dc3f9502b7ff310144d98853adaf13cec364c3807f108b6",
+ "raw_html": "20261130T141026Z_personal-data-5827307_6d7bb627.html",
+ "raw_html_sha256": "6d7bb627080f5c5e378468b6c86d15cf69371ce157d8f9d43299e443d8828423",
  "raw_pdf": "20261124T182542Z_personal-data-5827307-v9_6dbfdc34.pdf",
  "raw_pdf_sha256": "6dbfdc34ca990102e35dfb5fc6f87795be1757ceb63f2b6b7b74e4081c857eb2",
- "fetched_at": "2026-11-24T15:39:39.551964+00:00",
- "parser_version": "0.1.0",
+ "fetched_at": "2026-11-30T14:10:26.670623+00:00",
+ "parser_version": "0.1.4",
  "embedding_model": "nkatsitadze/georgian-e5-small"
 }

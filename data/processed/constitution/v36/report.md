@@ -1,6 +1,6 @@
 # Quality report: საქართველოს კონსტიტუცია
 
-- Source: matsne.gov.ge document 30346, version 36 (consolidated 29/06/2020), parser 0.1.2
+- Source: matsne.gov.ge document 30346, version 36 (consolidated 29/06/2020), parser 0.1.3
 - **Automatic checks: ALL PASSED**; eye check: passed
 
 | # | check | result | summary |

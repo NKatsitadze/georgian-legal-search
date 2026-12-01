@@ -145,7 +145,8 @@ _SUP = r"(?:\s*\^\d+)?"
 # (the last form, a letter label without ")", is a typo in the Tax Code: "დ^1 (ამოღებულია …)"; a number without
 # its dot is one in the Criminal Code: "7 (ამოღებულია - 01.06.2017, №944).", Art. 72)
 _LABEL = rf"(?:\d+{_SUP}\s*\.?{_SUP}|[ა-ჰ]+{_SUP}(?:\.[ა-ჰ]+{_SUP})*\s*\)|[ა-ჰ]{_SUP})"
-REMOVED_PART = re.compile(rf"^({_LABEL})\s*\(\s*(?:ამოღებულია|ძალადაკარგულია)[^)]*\)\s*[.;,]?\s*$")
+# (it can end in a doubled dot: "10. (ამოღებულია - 20.03.2020, №5862)..", Criminal Procedure 114)
+REMOVED_PART = re.compile(rf"^({_LABEL})\s*\(\s*(?:ამოღებულია|ძალადაკარგულია)[^)]*\)\s*(?:\.\.|[.;,])?\s*$")
 # Looser: any short label followed by a removal note. Used by the check that nothing removal-like is
 # left in the article text.
 REMOVED_LIKE = re.compile(r"^\S{1,14}\s*\(\s*(?:ამოღებულია|ძალადაკარგულია)")

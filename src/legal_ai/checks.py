@@ -164,7 +164,8 @@ def nothing_lost(doc: ParsedDoc) -> Check:
 # the 12 led to 3 real bugs (Constitutional Court notes left in Civil Code 254, 1290, 1455). ---
 
 TEXT_END = re.compile(r"[.;:»“”!?)]\s*$")
-PART_NUM = re.compile(r"^\s*(\d+)([¹²³⁴⁵⁶⁷⁸⁹⁰]*)\.\s")
+# (the space after the dot can be missing: "3.ოჯახის წევრი", "3.(ამოღებულია …)", Criminal Procedure 3 and 53)
+PART_NUM = re.compile(r"^\s*(\d+)([¹²³⁴⁵⁶⁷⁸⁹⁰]*)\.(?:\s|(?=[ა-ჰ(]))")
 PART_RANGE = re.compile(r"^\s*(\d+)\s*[–-]\s*(\d+)\.")
 REMOVED_NO_DOT = re.compile(r"^\s*(\d+)()\s*\((?:ამოღებულია|ძალადაკარგულია)")  # "7 (ამოღებულია …)": Criminal Code 72
 
@@ -282,7 +283,8 @@ def clean_characters(doc: ParsedDoc, known_typos: list[dict] | None = None) -> C
                 problems.append(f"Art. {article_display(a.key)}: not NFC")
             if re.search(r"[\u0000-\u0008\u000b-\u001f\u007f​-‍﻿]", p):
                 problems.append(f"Art. {article_display(a.key)}: control or zero-width character")
-            if re.search(r"[ა-ჰ][A-Za-z]|[A-Za-z][ა-ჰ]", p):
+            # (a law number is Latin Roman numerals + a Georgian suffix: "№76-Iს", Criminal Procedure 332¹)
+            if re.search(r"[ა-ჰ][A-Za-z]|[A-Za-z][ა-ჰ]", re.sub(r"№\s*\d+\s*[-–]\s*[IVXLC]+[ა-ჰ]+", "", p)):
                 typo = next((t for t in known_typos or [] if t["article"] == article_display(a.key) and t["text"] in p), None)
                 if typo:
                     accepted.append(f"Art. {article_display(a.key)}: known source typo kept as published: "

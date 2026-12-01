@@ -365,12 +365,7 @@ def parse_old_style(raw_html: str, matsne_id: int, spacing: PdfSpacing | None = 
         if not all_lines:
             continue
         yellow = _has_yellow(block)
-        notes = [{"label": clean(a.get("data-annotation") or ""), "url": a.get("href") or a.get("data-url") or ""}
-                 for a in block.xpath(ANNOTATION_XPATH)]
-        if notes and current is not None:
-            current.annotations.extend(notes)
-        elif notes:
-            anomalies.append(f"annotation link outside any article: {notes[0]['url']}")
+        notes = [_annotation(a) for a in block.xpath(ANNOTATION_XPATH)]
 
         # A heading link can share its paragraph with the article's text, separated by line breaks (Admin
         # Offences Art. 179¹⁰–179¹², version 643): the heading and the text are then handled as two parts.
@@ -550,6 +545,13 @@ def parse_old_style(raw_html: str, matsne_id: int, spacing: PdfSpacing | None = 
                     if line:
                         current.paragraphs.append(line)
 
+        # Annotation links belong to the article this block ends in: a link in an article's heading paragraph
+        # ("მუხლი 38. … #", Criminal Procedure Code) belongs to that new article, not to the one before it.
+        if notes and current is not None:
+            current.annotations.extend(notes)
+        elif notes:
+            anomalies.append(f"annotation link outside any article: {notes[0]['url']}")
+
     if pending is not None:
         anomalies.append(f"pending block never closed in {pending_target.key if pending_target else None}")
 
@@ -558,6 +560,18 @@ def parse_old_style(raw_html: str, matsne_id: int, spacing: PdfSpacing | None = 
     meta["pending_without_open_bracket"] = missing_open_bracket
     return ParsedDoc(meta, title_lines, articles, closing, anomalies, preamble_span, body_text, yellow_outside)
 
+
+
+def _annotation(a) -> dict:
+    """An annotation link as {label, url}. matsne sometimes swaps the two (label "http://hudoc…", link text a case
+    name: Criminal Procedure 15, Constitution 11) or leaves out the scheme ("hudoc.echr.coe.int/eng?i=001-76307")."""
+    label = clean(a.get("data-annotation") or "")
+    url = (a.get("href") or a.get("data-url") or "").strip()
+    if not re.match(r"https?://", url) and re.match(r"https?://\S+$", label):
+        label, url = clean(url), label
+    if re.match(r"(?:www\.)?[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}/\S*$", url):
+        url = "https://" + url
+    return {"label": label, "url": url}
 
 
 def _split_heading(block, lines: list[str], fix) -> list[list[str]]:

@@ -32,11 +32,11 @@
   "2010 წლის 17 დეკემბერი.",
   "№4113-რს"
  ],
- "raw_html": "20261124T153839Z_labor-code-1155567_18d6373a.html",
- "raw_html_sha256": "18d6373a46a16f9033ee14618817a31003920f9813a02845a230df06cedba504",
+ "raw_html": "20261130T140835Z_labor-code-1155567_5d0fbb5d.html",
+ "raw_html_sha256": "5d0fbb5d7905fa39e546ee917bfd6e16e0b26ef0bed2b47b09c2d6f7844645fc",
  "raw_pdf": "20261124T154056Z_labor-code-1155567-v29_5c011875.pdf",
  "raw_pdf_sha256": "5c011875ca43124fab3806a24c7d1867f90cfadad85033dca645bd9d154d72be",
- "fetched_at": "2026-11-24T15:38:39.527401+00:00",
- "parser_version": "0.1.0",
+ "fetched_at": "2026-11-30T14:08:35.331020+00:00",
+ "parser_version": "0.1.4",
  "embedding_model": "nkatsitadze/georgian-e5-small"
 }
