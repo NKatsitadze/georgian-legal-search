@@ -23,8 +23,8 @@ from .webdata import LAWS, latest
 
 OUT = ROOT / "release"
 HF_USER = "nkatsitadze"
-REPO = "https://github.com/NKatsitadze/georgian-legal-ai"
-SITE = "https://georgian-legal-ai-web.vercel.app"
+REPO = "https://github.com/NKatsitadze/georgian-legal-search"
+SITE = "https://georgian-legal-search.vercel.app"
 LAW_FIELDS = ["law_id", "matsne_id", "title", "number", "doc_type", "adopted", "publication_index", "publication_date",
               "versions_count", "fetched_at", "raw_html_sha256", "raw_pdf_sha256", "parser_version"]
 QUESTION_FIELDS = ["id", "question", "answer", "gold", "kind", "nc_kind", "style", "law_id", "split", "evidence"]

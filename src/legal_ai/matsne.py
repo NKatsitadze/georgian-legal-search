@@ -26,7 +26,7 @@ from urllib.parse import urljoin, urlparse
 
 BASE = "https://matsne.gov.ge"
 MIN_GAP_S = 12.0  # robots.txt Crawl-delay is 10; keep a margin
-USER_AGENT = "georgian-legal-ai/0.1 (non-commercial open dataset; polite crawler, 1 request per 12 s)"
+USER_AGENT = "georgian-legal-search/0.1 (non-commercial open dataset; polite crawler, 1 request per 12 s)"
 TIMEOUT_S = 90
 MAX_ATTEMPTS = 3
 RETRY_WAIT_S = 60

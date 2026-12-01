@@ -32,7 +32,7 @@ from .laws import LAWS
 from .matsne import RAW_DIR, fetch
 from .parse_html import read_meta
 
-REPO = "https://github.com/NKatsitadze/georgian-legal-ai/blob/main"
+REPO = "https://github.com/NKatsitadze/georgian-legal-search/blob/main"
 
 
 def current_version(law_id: str) -> int:
