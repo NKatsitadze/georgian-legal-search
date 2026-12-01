@@ -1,6 +1,6 @@
 # Quality report: მეწარმეთა შესახებ
 
-- Source: matsne.gov.ge document 5230186, version 13 (consolidated 26/11/2025), parser 0.1.1
+- Source: matsne.gov.ge document 5230186, version 13 (consolidated 26/11/2025), parser 0.1.4
 - **Automatic checks: ALL PASSED**; eye check: passed
 
 | # | check | result | summary |

@@ -1,6 +1,6 @@
 # Quality report: საქართველოს შრომის კოდექსი
 
-- Source: matsne.gov.ge document 1155567, version 29 (consolidated 16/09/2026), parser 0.1.1
+- Source: matsne.gov.ge document 1155567, version 29 (consolidated 16/09/2026), parser 0.1.4
 - **Automatic checks: ALL PASSED**; eye check: passed
 
 | # | check | result | summary |

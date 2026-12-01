@@ -28,11 +28,11 @@
   "29 მარტი 2022 წ.",
   "N1455-VIIIმს-Xმპ"
  ],
- "raw_html": "20261124T153927Z_consumer-rights-5420598_0815edcf.html",
- "raw_html_sha256": "0815edcf62661c7729424f288604c436c2e855070c91849891784fb48a7073a0",
+ "raw_html": "20261130T141014Z_consumer-rights-5420598_537b1abf.html",
+ "raw_html_sha256": "537b1abfe69d5112a1567e68d70d3fd6840064124e4cf71283d47077830b394c",
  "raw_pdf": "20261124T182530Z_consumer-rights-5420598-v3_f9827fe3.pdf",
  "raw_pdf_sha256": "f9827fe30a98c739112d3a4202a87b03ecbe65f817febc8f694c8b4ec151264c",
- "fetched_at": "2026-11-24T15:39:27.416090+00:00",
- "parser_version": "0.1.0",
+ "fetched_at": "2026-11-30T14:10:14.586064+00:00",
+ "parser_version": "0.1.4",
  "embedding_model": "nkatsitadze/georgian-e5-small"
 }

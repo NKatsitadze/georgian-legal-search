@@ -28,7 +28,7 @@ OUT = ROOT / "web" / "data"
 # the daily job builds the site from this list and crashes on a law without data.
 LAWS = ["constitution", "labor-code", "tax-code", "civil-code", "admin-offences-code", "consumer-rights",
         "personal-data", "entrepreneurs", "state-pensions", "funded-pensions", "road-traffic", "aliens", "enforcement",
-        "criminal-code"]
+        "criminal-code", "criminal-procedure"]
 SHORT = {"labor-code": "შრომის კოდექსი", "tax-code": "საგადასახადო კოდექსი", "civil-code": "სამოქალაქო კოდექსი",
          "admin-offences-code": "ადმინისტრაციულ სამართალდარღვევათა კოდექსი",
          "consumer-rights": "მომხმარებლის უფლებების დაცვის შესახებ", "personal-data": "პერსონალურ მონაცემთა დაცვის შესახებ",
@@ -36,7 +36,7 @@ SHORT = {"labor-code": "შრომის კოდექსი", "tax-code": "
          "state-pensions": "სახელმწიფო პენსიის შესახებ", "funded-pensions": "დაგროვებითი პენსიის შესახებ",
          "road-traffic": "საგზაო მოძრაობის შესახებ", "aliens": "უცხოელთა სამართლებრივი მდგომარეობის შესახებ",
          "enforcement": "სააღსრულებო წარმოებათა შესახებ",
-         "criminal-code": "სისხლის სამართლის კოდექსი"}
+         "criminal-code": "სისხლის სამართლის კოდექსი", "criminal-procedure": "სისხლის სამართლის საპროცესო კოდექსი"}
 REPEAL_ONLY = re.compile(r"^\s*მუხლი\s+\S+\s*\.?\s*\(\s*ამოღებულია\s*\)\s*$")
 
 

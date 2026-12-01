@@ -34,5 +34,6 @@ LAWS = {
         Law("constitution", 30346, "786", "საქართველოს კონსტიტუცია", "old"),
         # batch 2 (big codes, one at a time)
         Law("criminal-code", 16426, "2287", "საქართველოს სისხლის სამართლის კოდექსი", "old"),
+        Law("criminal-procedure", 90034, "1772", "საქართველოს სისხლის სამართლის საპროცესო კოდექსი", "old"),
     ]
 }

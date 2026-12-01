@@ -30,12 +30,14 @@ from .textnorm import article_display, article_slug, display_text
 ROOT = Path(__file__).resolve().parents[2]
 PROCESSED = ROOT / "data" / "processed"
 EYE_CHECK_DIR = ROOT / "quality" / "eye-check"
-PARSER_VERSION = "0.1.3"  # 0.1.1: Constitutional Court "void" notes (COURT_NOTE_VOID) leave the text;
+PARSER_VERSION = "0.1.4"  # 0.1.1: Constitutional Court "void" notes (COURT_NOTE_VOID) leave the text;
                           # Soviet-era signature blocks (CLOSING_START) go to closing_lines
                           # 0.1.2 (batch 1): exact rejoin of split text, footnotes ending in ",", "(ამოღებული",
                           # superscripts repeated across a PDF page break, loss of force read from its header field
                           # 0.1.3 (Criminal Code): footnote misspellings, a court note and its citation on one line,
                           # "7 (ამოღებულია …)", U+2011, chapter titles in centered paragraphs, full-size raised PDF digits
+                          # 0.1.4 (Criminal Procedure): annotation links in a heading paragraph go to that article;
+                          # swapped label/url and missing "https://" fixed; removed part ending in ".."
 EMBEDDING_MODEL = "nkatsitadze/georgian-e5-small"
 
 
