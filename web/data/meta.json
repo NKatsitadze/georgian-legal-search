@@ -1,9 +1,20 @@
 {
- "built": "2026-12-01",
- "checked": "2026-12-01",
+ "built": "2026-12-02",
+ "checked": "2026-12-02",
  "model": "nkatsitadze/georgian-e5-small-lite",
  "dims": 384,
  "laws": [
+  {
+   "id": "constitution",
+   "title": "საქართველოს კონსტიტუცია",
+   "short": "საქართველოს კონსტიტუცია",
+   "matsne_id": 30346,
+   "version": 36,
+   "date": "29/06/2020",
+   "url": "https://matsne.gov.ge/ka/document/view/30346?publication=36",
+   "articles": 78,
+   "in_force": 78
+  },
   {
    "id": "labor-code",
    "title": "საქართველოს შრომის კოდექსი",
@@ -80,6 +91,61 @@
    "url": "https://matsne.gov.ge/ka/document/view/5230186?publication=13",
    "articles": 256,
    "in_force": 256
+  },
+  {
+   "id": "state-pensions",
+   "title": "სახელმწიფო პენსიის შესახებ",
+   "short": "სახელმწიფო პენსიის შესახებ",
+   "matsne_id": 27946,
+   "version": 30,
+   "date": "28/04/2026",
+   "url": "https://matsne.gov.ge/ka/document/view/27946?publication=30",
+   "articles": 30,
+   "in_force": 22
+  },
+  {
+   "id": "funded-pensions",
+   "title": "დაგროვებითი პენსიის შესახებ",
+   "short": "დაგროვებითი პენსიის შესახებ",
+   "matsne_id": 4280127,
+   "version": 13,
+   "date": "16/09/2026",
+   "url": "https://matsne.gov.ge/ka/document/view/4280127?publication=13",
+   "articles": 60,
+   "in_force": 50
+  },
+  {
+   "id": "road-traffic",
+   "title": "საგზაო მოძრაობის შესახებ",
+   "short": "საგზაო მოძრაობის შესახებ",
+   "matsne_id": 2169396,
+   "version": 36,
+   "date": "25/06/2026",
+   "url": "https://matsne.gov.ge/ka/document/view/2169396?publication=36",
+   "articles": 69,
+   "in_force": 69
+  },
+  {
+   "id": "aliens",
+   "title": "უცხოელთა და მოქალაქეობის არმქონე პირთა სამართლებრივი მდგომარეობის შესახებ",
+   "short": "უცხოელთა სამართლებრივი მდგომარეობის შესახებ",
+   "matsne_id": 2278806,
+   "version": 23,
+   "date": "25/06/2026",
+   "url": "https://matsne.gov.ge/ka/document/view/2278806?publication=23",
+   "articles": 98,
+   "in_force": 97
+  },
+  {
+   "id": "enforcement",
+   "title": "სააღსრულებო წარმოებათა შესახებ",
+   "short": "სააღსრულებო წარმოებათა შესახებ",
+   "matsne_id": 18442,
+   "version": 134,
+   "date": "10/11/2026",
+   "url": "https://matsne.gov.ge/ka/document/view/18442?publication=134",
+   "articles": 230,
+   "in_force": 164
   }
  ]
 }

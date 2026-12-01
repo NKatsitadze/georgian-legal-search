@@ -1,7 +1,7 @@
 # Quality report: სახელმწიფო პენსიის შესახებ
 
 - Source: matsne.gov.ge document 27946, version 30 (consolidated 28/04/2026), parser 0.1.2
-- **Automatic checks: ALL PASSED**; eye check: not done yet
+- **Automatic checks: ALL PASSED**; eye check: passed
 
 | # | check | result | summary |
 |---|---|---|---|
@@ -14,7 +14,7 @@
 | 7 | Clean characters | ✅ pass | NFC, no control/zero-width characters, no mixed-script words, no stray brackets, only expected punctuation, no spaces next to punctuation (text, titles, pending text, removed parts); 0 known source typos |
 | 8 | Chunks fit the search model | ✅ pass | 25 chunks; tokens median 167, max 485 (limit 512); 3 articles split into several chunks |
 | 9 | Changes since the previous version explained | ✅ pass | first version: nothing to compare |
-| 10 | Checked by eye (manual) | ⏳ waiting | 10 sample articles listed in quality/eye-check/state-pensions-v30.md; waiting for a person to check |
+| 10 | Checked by eye (manual) | ✅ pass | 10 sample articles listed in quality/eye-check/state-pensions-v30.md; done |
 
 ## 5. Status markers
 

@@ -26,11 +26,11 @@ here it's written ¹.
 Tick a box as `[x]` when the article is fine; otherwise write what's wrong under "Notes". At the end set
 the result line to `Result: PASS` (all fine) or `Result: FAIL` (anything wrong).
 
-Result: (not checked yet)
+Result: PASS
 
-Checked by:
+Checked by: Nika, 2026-12-01 (10/10 fine, on the review page; a quick look, about 9 s per article)
 
-## [ ] Art. 5. კანონში გამოყენებული ტერმინები  (in_force)
+## [x] Art. 5. კანონში გამოყენებული ტერმინები  (in_force)
 
 - Look at: one of the longest articles: count the numbered parts and lettered items, check the last sentence
 - Ours has: 101 numbered parts, 6 lettered items
@@ -150,7 +150,7 @@ Checked by:
 
 Notes:
 
-## [ ] Art. 8. საგზაო მოძრაობის უსაფრთხოების მდგომარეობის ძირითადი მაჩვენებლების სახელმწიფოებრივი აღრიცხვის ორგანიზება  (in_force)
+## [x] Art. 8. საგზაო მოძრაობის უსაფრთხოების მდგომარეობის ძირითადი მაჩვენებლების სახელმწიფოებრივი აღრიცხვის ორგანიზება  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 3 numbered parts, 0 lettered items
@@ -165,7 +165,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 11. პერიოდული ტექნიკური ინსპექტირება  (in_force)
+## [x] Art. 11. პერიოდული ტექნიკური ინსპექტირება  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 10 numbered parts, 0 lettered items
@@ -187,7 +187,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 11¹. გზისპირა ზონაში საგზაო ინსპექტირება  (in_force)
+## [x] Art. 11¹. გზისპირა ზონაში საგზაო ინსპექტირება  (in_force)
 
 - Look at: inserted article (superscript number): check it is a separate article, not merged with its neighbor
 - Ours has: 3 numbered parts, 7 lettered items
@@ -209,7 +209,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 19. სატრანსპორტო საშუალებაზე დასამაგრებელი საცნობი ნიშნები  (in_force)
+## [x] Art. 19. სატრანსპორტო საშუალებაზე დასამაგრებელი საცნობი ნიშნები  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 3 numbered parts, 12 lettered items
@@ -236,7 +236,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 41. სამარშრუტო სატრანსპორტო საშუალებასთან დაკავშირებული სპეციალური წესები  (in_force)
+## [x] Art. 41. სამარშრუტო სატრანსპორტო საშუალებასთან დაკავშირებული სპეციალური წესები  (in_force)
 
 - Look at: numbered parts look off (missing [5]): compare the parts with matsne
 - Ours has: 8 numbered parts, 4 lettered items
@@ -261,7 +261,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 48. ხმოვანი და მანათობელი სიგნალები  (in_force)
+## [x] Art. 48. ხმოვანი და მანათობელი სიგნალები  (in_force)
 
 - Look at: the text ends without punctuation: check the last sentence is complete and nothing (a note, a heading) is glued on
 - Ours has: 4 numbered parts, 2 lettered items
@@ -279,7 +279,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 50. ზოგიერთი საგზაო მოძრაობის მონაწილისა და სატრანსპორტო საშუალების განათების სხვა პირობები  (in_force)
+## [x] Art. 50. ზოგიერთი საგზაო მოძრაობის მონაწილისა და სატრანსპორტო საშუალების განათების სხვა პირობები  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 5 numbered parts, 2 lettered items
@@ -298,7 +298,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 60. მძღოლთა მოსამზადებელი დაწესებულება  (in_force)
+## [x] Art. 60. მძღოლთა მოსამზადებელი დაწესებულება  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 2 numbered parts, 0 lettered items
@@ -312,7 +312,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 62. გარდამავალი დებულებანი  (in_force)
+## [x] Art. 62. გარდამავალი დებულებანი  (in_force)
 
 - Look at: has removed parts: check the list matches matsne's "(ამოღებულია …)" lines
 - Ours has: 7 numbered parts, 0 lettered items

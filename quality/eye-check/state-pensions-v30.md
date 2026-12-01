@@ -26,11 +26,11 @@ here it's written ¹.
 Tick a box as `[x]` when the article is fine; otherwise write what's wrong under "Notes". At the end set
 the result line to `Result: PASS` (all fine) or `Result: FAIL` (anything wrong).
 
-Result: (not checked yet)
+Result: PASS
 
-Checked by:
+Checked by: Nika, 2026-12-01 (10/10 fine, on the review page; a quick look, about 9 s per article)
 
-## [ ] Art. 2. კანონმდებლობა პენსიის შესახებ  (in_force)
+## [x] Art. 2. კანონმდებლობა პენსიის შესახებ  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 0 numbered parts, 0 lettered items
@@ -43,7 +43,7 @@ Checked by:
 
 Notes:
 
-## [ ] Art. 3. კანონის ძირითადი პრინციპები  (in_force)
+## [x] Art. 3. კანონის ძირითადი პრინციპები  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 0 numbered parts, 6 lettered items
@@ -62,7 +62,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 4. ტერმინთა განმარტება  (in_force)
+## [x] Art. 4. ტერმინთა განმარტება  (in_force)
 
 - Look at: has removed parts: check the list matches matsne's "(ამოღებულია …)" lines
 - Ours has: 0 numbered parts, 9 lettered items
@@ -86,7 +86,7 @@ Removed parts: დ) (ამოღებულია – 24.04.2012, №6061);; �
 
 Notes:
 
-## [ ] Art. 6. (ამოღებულია)  (repealed)
+## [x] Art. 6. (ამოღებულია)  (repealed)
 
 - Look at: repealed: matsne should show only the heading with "(ამოღებულია)", no text
 - Ours has: no text
@@ -99,7 +99,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 12. პენსიონერის უფლება-მოვალეობები  (in_force)
+## [x] Art. 12. პენსიონერის უფლება-მოვალეობები  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 2 numbered parts, 5 lettered items
@@ -118,7 +118,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 17. პენსიის შეწყვეტა  (in_force)
+## [x] Art. 17. პენსიის შეწყვეტა  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 2 numbered parts, 8 lettered items
@@ -140,7 +140,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 22. 2012 წლის 1 სექტემბრამდე მოპოვებულ უფლებათა შენარჩუნება  (in_force)
+## [x] Art. 22. 2012 წლის 1 სექტემბრამდე მოპოვებულ უფლებათა შენარჩუნება  (in_force)
 
 - Look at: one of the longest articles: count the numbered parts and lettered items, check the last sentence
 - Ours has: 4 numbered parts, 0 lettered items
@@ -156,7 +156,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 24¹. ზედმეტად გაცემული პენსიის ლეგალიზაცია  (in_force)
+## [x] Art. 24¹. ზედმეტად გაცემული პენსიის ლეგალიზაცია  (in_force)
 
 - Look at: inserted article (superscript number): check it is a separate article, not merged with its neighbor
 - Ours has: 3 numbered parts, 0 lettered items
@@ -171,7 +171,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 28. ძალადაკარგული ნორმატიული აქტები  (in_force)
+## [x] Art. 28. ძალადაკარგული ნორმატიული აქტები  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 0 numbered parts, 3 lettered items
@@ -187,7 +187,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 29. კანონის ამოქმედება  (in_force)
+## [x] Art. 29. კანონის ამოქმედება  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 0 numbered parts, 0 lettered items

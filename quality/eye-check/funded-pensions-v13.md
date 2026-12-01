@@ -26,11 +26,11 @@ here it's written ¹.
 Tick a box as `[x]` when the article is fine; otherwise write what's wrong under "Notes". At the end set
 the result line to `Result: PASS` (all fine) or `Result: FAIL` (anything wrong).
 
-Result: (not checked yet)
+Result: PASS
 
-Checked by:
+Checked by: Nika, 2026-12-01 (10/10 fine, on the review page; a quick look, about 9 s per article)
 
-## [ ] Art. 2. ტერმინთა განმარტება  (in_force)
+## [x] Art. 2. ტერმინთა განმარტება  (in_force)
 
 - Look at: has removed parts: check the list matches matsne's "(ამოღებულია …)" lines
 - Ours has: 0 numbered parts, 38 lettered items
@@ -94,7 +94,7 @@ Removed parts: უ) (ამოღებულია - 27.06.2024, №4312);; ღ
 
 Notes:
 
-## [ ] Art. 6. (ამოღებულია)  (repealed)
+## [x] Art. 6. (ამოღებულია)  (repealed)
 
 - Look at: repealed: matsne should show only the heading with "(ამოღებულია)", no text
 - Ours has: no text
@@ -107,7 +107,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 7¹. (ამოღებულია)  (repealed)
+## [x] Art. 7¹. (ამოღებულია)  (repealed)
 
 - Look at: inserted article (superscript number): check it is a separate article, not merged with its neighbor
 - Ours has: no text
@@ -120,7 +120,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 9. მმართველობითი საბჭო  (in_force)
+## [x] Art. 9. მმართველობითი საბჭო  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 18 numbered parts, 19 lettered items
@@ -169,7 +169,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 16. აუთსორსინგული მომსახურება  (in_force)
+## [x] Art. 16. აუთსორსინგული მომსახურება  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 7 numbered parts, 4 lettered items
@@ -192,7 +192,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 21. დაგროვებით საპენსიო სქემაში მონაწილეობა  (in_force)
+## [x] Art. 21. დაგროვებით საპენსიო სქემაში მონაწილეობა  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 4 numbered parts, 0 lettered items
@@ -208,7 +208,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 27. საპენსიო აქტივების ინვესტირება  (in_force)
+## [x] Art. 27. საპენსიო აქტივების ინვესტირება  (in_force)
 
 - Look at: one of the longest articles: count the numbered parts and lettered items, check the last sentence
 - Ours has: 33 numbered parts, 48 lettered items
@@ -317,7 +317,7 @@ Removed parts: 1. (ამოღებულია - 27.06.2024, №4312).; 2. (�
 
 Notes:
 
-## [ ] Art. 31. მონაწილის წინაშე წლიური ანგარიშგება  (in_force)
+## [x] Art. 31. მონაწილის წინაშე წლიური ანგარიშგება  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 2 numbered parts, 0 lettered items
@@ -331,7 +331,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 32. პენსიის დანიშვნა და გაცემა საპენსიო ასაკში  (in_force)
+## [x] Art. 32. პენსიის დანიშვნა და გაცემა საპენსიო ასაკში  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 13 numbered parts, 0 lettered items
@@ -358,7 +358,7 @@ Removed parts: 11. (ამოღებულია - 01.11.2023, №3601).; 12. 
 
 Notes:
 
-## [ ] Art. 37⁹. განუხორციელებელი საპენსიო შენატანისა და მიუღებელი სარგებლის განაწილვადება (ეტაპობრივი გადახდა)  (pending)
+## [x] Art. 37⁹. განუხორციელებელი საპენსიო შენატანისა და მიუღებელი სარგებლის განაწილვადება (ეტაპობრივი გადახდა)  (pending)
 
 - Look at: has text that takes effect later (yellow on matsne): check the date, and that the future text is under "Pending", not in the current text
 - Ours has: no text

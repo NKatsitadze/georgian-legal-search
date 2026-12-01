@@ -183,6 +183,15 @@ HTML-vs-PDF comparison could never see them:
   Art. 314. Now part of `CLOSING_START`.
 
 ## Learned from batch 1 (State Pensions, Funded Pensions, Road Traffic, Aliens, Enforcement, Constitution; 2026-12-01)
+| law_id | matsne ID | number | adopted | type | versions | newest version |
+|---|---|---|---|---|---|---|
+| constitution | 30346 | 786 | 24/08/1995 | საქართველოს რესპუბლიკის კონსტიტუციური კანონი | 37 | 29/06/2020 |
+| state-pensions | 27946 | 2442 | 23/12/2005 | საქართველოს კანონი | 31 | 28/04/2026 |
+| funded-pensions | 4280127 | 3303-რს | 21/07/2018 | საქართველოს კანონი | 14 | 16/09/2026 |
+| road-traffic | 2169396 | 1830-რს | 24/12/2013 | საქართველოს კანონი | 37 | 25/06/2026 |
+| aliens | 2278806 | 2045-IIს | 05/03/2014 | საქართველოს კანონი | 24 | 25/06/2026 |
+| enforcement | 18442 | 1908 | 16/04/1999 | საქართველოს კანონი | 135 | 10/11/2026 |
+
 - **"ძალის დაკარგვის" also occurs in law text** (Constitution: "…ძალის დაკარგვის სხვა, გვიანდელ ვადას"). A law that
   really lost force has the header field "ძალის დაკარგვის თარიღი 01/10/2010" (seen on the expired 1998 Criminal
   Procedure Code, 31882); `read_meta` now matches that label with its date.

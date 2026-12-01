@@ -1,12 +1,14 @@
 # Datasheet: Georgian laws dataset (v0)
 
-Seven Georgian laws from the official legislative database, matsne.gov.ge, split into articles and search
+Thirteen Georgian laws from the official legislative database, matsne.gov.ge, split into articles and search
 chunks. Every article keeps its status (in force, repealed, or not yet in force), the version it came
 from, and a link to that exact version on matsne.
 
 **Status:** v0, built 2026-11-24/25, not yet published. Before publishing (Phase 7): confirm the
 license for our additions and ask the Legislative Herald for a written OK (see "Legal status").
-**Quality:** all 10 quality checks pass for all 7 laws; see [quality/REPORT.md](quality/REPORT.md).
+**Quality:** all 10 quality checks pass for all 13 laws; see [quality/REPORT.md](quality/REPORT.md). The first 7
+laws are v0 (2026-11-24/25); batch 1 (Constitution, State Pensions, Funded Pensions, Road Traffic, Aliens,
+Enforcement) was added on 2026-12-01.
 
 > **matsne.gov.ge is the authoritative source.** This dataset is a copy made for search and research.
 > It is not legal advice, and it can be behind the official text. For anything that matters, read the law
@@ -26,17 +28,24 @@ A non-commercial open project.
 
 | law | Georgian title | matsne ID | version | consolidated on | articles | in force | repealed | future only | chunks |
 |---|---|---|---|---|---|---|---|---|---|
+| constitution | საქართველოს კონსტიტუცია | 30346 | 36 | 29/06/2020 | 78 | 78 | 0 | 0 | 87 |
 | labor-code | საქართველოს შრომის კოდექსი | 1155567 | 29 | 16/09/2026 | 93 | 88 | 5 | 0 | 111 |
 | tax-code | საქართველოს საგადასახადო კოდექსი | 1043717 | 248 | 28/10/2026 | 368 | 305 | 63 | 0 | 637 |
 | civil-code | საქართველოს სამოქალაქო კოდექსი | 31702 | 140 | 25/06/2026 | 1,598 | 1,413 | 185 | 0 | 1,467 |
-| admin-offences-code | საქართველოს ადმინისტრაციულ სამართალდარღვევათა კოდექსი | 28216 | 642 | 13/10/2026 | 850 | 653 | 181 | 16 | 1,020 |
+| admin-offences-code | საქართველოს ადმინისტრაციულ სამართალდარღვევათა კოდექსი | 28216 | 643 | 25/11/2026 | 853 | 653 | 181 | 19 | 1,031 |
 | consumer-rights | მომხმარებლის უფლებების დაცვის შესახებ | 5420598 | 3 | 15/12/2023 | 39 | 39 | 0 | 0 | 64 |
 | personal-data | პერსონალურ მონაცემთა დაცვის შესახებ | 5827307 | 9 | 10/06/2026 | 90 | 82 | 8 | 0 | 134 |
 | entrepreneurs | მეწარმეთა შესახებ | 5230186 | 13 | 26/11/2025 | 256 | 256 | 0 | 0 | 323 |
-| **total** | | | | | **3,294** | **2,836** | **442** | **16** | **3,756** |
+| state-pensions | სახელმწიფო პენსიის შესახებ | 27946 | 30 | 28/04/2026 | 30 | 22 | 8 | 0 | 25 |
+| funded-pensions | დაგროვებითი პენსიის შესახებ | 4280127 | 13 | 16/09/2026 | 60 | 50 | 9 | 1 | 111 |
+| road-traffic | საგზაო მოძრაობის შესახებ | 2169396 | 36 | 25/06/2026 | 69 | 69 | 0 | 0 | 201 |
+| aliens | უცხოელთა და მოქალაქეობის არმქონე პირთა სამართლებრივი მდგომარეობის შესახებ | 2278806 | 23 | 25/06/2026 | 98 | 97 | 1 | 0 | 153 |
+| enforcement | სააღსრულებო წარმოებათა შესახებ | 18442 | 134 | 10/11/2026 | 230 | 164 | 66 | 0 | 243 |
+| **total** | | | | | **3,862** | **3,316** | **526** | **20** | **4,587** |
 
 - **Version** is matsne's number for the consolidated version (0 = oldest). Each law is the newest
-  consolidated version available when downloaded (2026-11-24).
+  consolidated version available when downloaded (2026-11-24 for the first 7, 2026-12-01 for batch 1); the daily
+  job keeps them current.
 - **Repealed** articles are kept, with an empty text and status `repealed`, so the numbering stays
   complete and a citation to a repealed article can be recognized.
 - **Future only**: articles that exist only as text not yet in force (e.g. Administrative Offences
@@ -134,7 +143,7 @@ Repealed articles have no chunks.
    | 7 | clean characters: NFC, no control characters, no mixed scripts, only expected punctuation, no stray spaces next to punctuation |
    | 8 | every chunk fits the search model's 512 tokens |
    | 9 | changes since the previous version listed (from the first update on) |
-   | 10 | a person compared sample articles with matsne: 80 articles over the 7 laws |
+   | 10 | a person compared sample articles with matsne: 80 articles over the first 7 laws, 60 over batch 1 |
 
 Rebuild one law with `uv run python -m legal_ai.build <law_id>`, and the overall report with
 `uv run python -m legal_ai.quality_report`.
@@ -149,11 +158,13 @@ Rebuild one law with `uv run python -m legal_ai.build <law_id>`, and the overall
 - **Spacing** follows the PDF where it can be decided and the web page elsewhere. Letters and digits are
   checked against the PDF; spacing is checked only by rules.
 - **Eye check depth varies.** For Consumer Rights, Entrepreneurs and Personal Data the review was quick
-  (about 1–3 seconds per article); for those laws the automatic HTML-vs-PDF comparison is the main evidence.
+  (about 1–3 seconds per article), and the batch-1 laws and Admin Offences v643 got a quick look too (about
+  9 seconds per article, side by side with matsne's text on the review page, 2026-12-01); for those laws the
+  automatic checks (HTML vs PDF, and the pattern checks for mistakes both copies share) are the main evidence.
 - **Cross-references** between articles are not extracted yet.
 - **Inserted article numbers and vector search:** the search model's tokenizer reads "3¹" as "31".
   Use `article_id` (or keyword search) to look up an article by number.
-- Only 7 laws. Questions about anything else are out of scope.
+- Only 13 laws, no bylaws or court practice. Questions about anything else are out of scope.
 
 ## 6. Intended use
 
@@ -173,7 +184,7 @@ studying Georgian legal language; tracking how the laws change (from Phase 5 on)
   Art. 8(1)(a), excludes official documents such as laws.
 - **matsne holds a database right** (same law, Art. 54–56) against copying all or a substantial part of
   its database. A lawful user may extract and re-use insubstantial parts for any purpose (Art. 55(1)).
-  7 laws out of matsne's large collection, downloaded once at the requested crawl rate, is an
+  13 laws out of matsne's large collection, downloaded once at the requested crawl rate, is an
   insubstantial part in our reading. This is our reading, not legal advice. A written confirmation from
   the Legislative Herald will be requested before publishing.
 - **Our additions** (structure, IDs, metadata, chunks, vectors, quality reports): license to be decided

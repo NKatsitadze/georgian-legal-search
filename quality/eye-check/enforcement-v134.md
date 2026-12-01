@@ -26,11 +26,11 @@ here it's written ¹.
 Tick a box as `[x]` when the article is fine; otherwise write what's wrong under "Notes". At the end set
 the result line to `Result: PASS` (all fine) or `Result: FAIL` (anything wrong).
 
-Result: (not checked yet)
+Result: PASS
 
-Checked by:
+Checked by: Nika, 2026-12-01 (10/10 fine, on the review page; a quick look, about 9 s per article)
 
-## [ ] Art. 2. აღსრულების ქვემდებარე აქტები  (in_force)
+## [x] Art. 2. აღსრულების ქვემდებარე აქტები  (in_force)
 
 - Look at: one of the longest articles: count the numbered parts and lettered items, check the last sentence
 - Ours has: 0 numbered parts, 37 lettered items
@@ -80,7 +80,7 @@ Checked by:
 
 Notes:
 
-## [ ] Art. 2¹. იძულებითი აღსრულების ღონისძიებების განხორციელების შეზღუდვა  (in_force)
+## [x] Art. 2¹. იძულებითი აღსრულების ღონისძიებების განხორციელების შეზღუდვა  (in_force)
 
 - Look at: the text ends without punctuation: check the last sentence is complete and nothing (a note, a heading) is glued on
 - Ours has: 14 numbered parts, 0 lettered items
@@ -109,7 +109,7 @@ Removed parts: 8. (ამოღებულია - 14.07.2020, №6810).
 
 Notes:
 
-## [ ] Art. 3. სააღსრულებო დაწესებულებები  (in_force)
+## [x] Art. 3. სააღსრულებო დაწესებულებები  (in_force)
 
 - Look at: has removed parts: check the list matches matsne's "(ამოღებულია …)" lines
 - Ours has: 9 numbered parts, 0 lettered items
@@ -132,7 +132,7 @@ Removed parts: 2. (ამოღებულია).
 
 Notes:
 
-## [ ] Art. 6. (ამოღებულია)  (repealed)
+## [x] Art. 6. (ამოღებულია)  (repealed)
 
 - Look at: repealed: matsne should show only the heading with "(ამოღებულია)", no text
 - Ours has: no text
@@ -145,7 +145,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 14¹. (ამოღებულია)  (repealed)
+## [x] Art. 14¹. (ამოღებულია)  (repealed)
 
 - Look at: inserted article (superscript number): check it is a separate article, not merged with its neighbor
 - Ours has: no text
@@ -158,7 +158,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 14⁹. სააღსრულებო საქმიანობის ლიცენზიის გაცემაზე უარის თქმის საფუძვლები  (in_force)
+## [x] Art. 14⁹. სააღსრულებო საქმიანობის ლიცენზიის გაცემაზე უარის თქმის საფუძვლები  (in_force)
 
 - Look at: the PDF cross-check only matched it loosely (a table, or superscript digits in a different order): compare the numbers carefully, e.g. 125² vs 125
 - Ours has: 2 numbered parts, 9 lettered items
@@ -181,7 +181,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 14¹⁵. სააღსრულებო საქმიანობის უფლების შეჩერების ან სააღსრულებო საქმიანობის ლიცენზიის გაუქმების შემთხვევაში შეჩერებული საქმეების აღსრულების წესი  (in_force)
+## [x] Art. 14¹⁵. სააღსრულებო საქმიანობის უფლების შეჩერების ან სააღსრულებო საქმიანობის ლიცენზიის გაუქმების შემთხვევაში შეჩერებული საქმეების აღსრულების წესი  (in_force)
 
 - Look at: the PDF cross-check only matched it loosely (a table, or superscript digits in a different order): compare the numbers carefully, e.g. 125² vs 125
 - Ours has: 3 numbered parts, 0 lettered items
@@ -196,7 +196,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 25. აღსრულების დაწყება  (in_force)
+## [x] Art. 25. აღსრულების დაწყება  (in_force)
 
 - Look at: the PDF cross-check only matched it loosely (a table, or superscript digits in a different order): compare the numbers carefully, e.g. 125² vs 125
 - Ours has: 15 numbered parts, 6 lettered items
@@ -231,7 +231,7 @@ Removed parts: 5. (ამოღებულია - 11.12.2015, №4628).
 
 Notes:
 
-## [ ] Art. 78. სეკვესტრი  (in_force)
+## [x] Art. 78. სეკვესტრი  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 12 numbered parts, 3 lettered items
@@ -258,7 +258,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 90¹. მშენებლობის შეჩერების, უნებართვო დემონტაჟის შეჩერების, საქართველოს კანონმდებლობის დარღვევით აშენებული შენობა-ნაგებობების მთლიანად ან ნაწილობრივ დემონტაჟის და მშენებარე შენობა-ნაგებობების მშენებლობის მთლიანად ან ნაწილობრივ შეჩერების და დემონტაჟის, სამშენებლო სამართალდარღვევისათვის ჯარიმის დაკისრების შესახებ დადგენილების აღსრულება  (in_force)
+## [x] Art. 90¹. მშენებლობის შეჩერების, უნებართვო დემონტაჟის შეჩერების, საქართველოს კანონმდებლობის დარღვევით აშენებული შენობა-ნაგებობების მთლიანად ან ნაწილობრივ დემონტაჟის და მშენებარე შენობა-ნაგებობების მშენებლობის მთლიანად ან ნაწილობრივ შეჩერების და დემონტაჟის, სამშენებლო სამართალდარღვევისათვის ჯარიმის დაკისრების შესახებ დადგენილების აღსრულება  (in_force)
 
 - Look at: the text ends without punctuation: check the last sentence is complete and nothing (a note, a heading) is glued on
 - Ours has: 5 numbered parts, 0 lettered items

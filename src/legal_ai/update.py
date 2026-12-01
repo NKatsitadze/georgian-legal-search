@@ -1,4 +1,4 @@
-"""Daily update (Phase 5): check matsne for new versions of the 7 laws and publish them when the automatic checks pass.
+"""Daily update (Phase 5): check matsne for new versions of the laws (laws.LAWS) and publish them when the automatic checks pass.
 
     uv run python -m legal_ai.update            # check, rebuild, print the issues it would open
     uv run python -m legal_ai.update --issues   # also open GitHub issues (the daily workflow, needs `gh`)
@@ -10,7 +10,7 @@ newer consolidated version than data/processed:
   - a check fails: keep the old version live, remove the failed build, and open an issue with the report.
 Then rebuild web/data and bring the Pinecone search index up to date (pinecone_sync.sync: uploads every law whose
 records changed since the last sync, so a failed day is repaired the next day; needs PINECONE_API_KEY). The "last
-checked" date on the site moves only if all 7 laws were checked. When a new version was published and HF_TOKEN is
+checked" date on the site moves only if all laws were checked. When a new version was published and HF_TOKEN is
 set (GitHub secret), the Hugging Face dataset nkatsitadze/georgian-laws is updated too.
 Decision (2026-11-30): new versions go live automatically when checks 1–9 pass; the eye check follows via issue.
 """

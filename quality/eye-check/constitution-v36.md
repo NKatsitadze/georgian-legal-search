@@ -26,11 +26,11 @@ here it's written ¹.
 Tick a box as `[x]` when the article is fine; otherwise write what's wrong under "Notes". At the end set
 the result line to `Result: PASS` (all fine) or `Result: FAIL` (anything wrong).
 
-Result: (not checked yet)
+Result: PASS
 
-Checked by:
+Checked by: Nika, 2026-12-01 (10/10 fine, on the review page; a quick look, about 9 s per article)
 
-## [ ] Art. 9. ადამიანის ღირსების ხელშეუვალობა  (in_force)
+## [x] Art. 9. ადამიანის ღირსების ხელშეუვალობა  (in_force)
 
 - Look at: had matsne "#" link marks: check no "#" or link text is left in the text
 - Ours has: 2 numbered parts, 0 lettered items
@@ -44,7 +44,7 @@ Checked by:
 
 Notes:
 
-## [ ] Art. 18. სამართლიანი ადმინისტრაციული წარმოების, საჯარო ინფორმაციის ხელმისაწვდომობის, ინფორმაციული თვითგამორკვევისა და საჯარო ხელისუფლების მიერ მიყენებული ზიანის ანაზღაურების უფლებები  (in_force)
+## [x] Art. 18. სამართლიანი ადმინისტრაციული წარმოების, საჯარო ინფორმაციის ხელმისაწვდომობის, ინფორმაციული თვითგამორკვევისა და საჯარო ხელისუფლების მიერ მიყენებული ზიანის ანაზღაურების უფლებები  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 4 numbered parts, 0 lettered items
@@ -60,7 +60,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 29. გარემოს დაცვის უფლება  (in_force)
+## [x] Art. 29. გარემოს დაცვის უფლება  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 2 numbered parts, 0 lettered items
@@ -74,7 +74,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 30. ქორწინების უფლება, დედათა და ბავშვთა უფლებები  (in_force)
+## [x] Art. 30. ქორწინების უფლება, დედათა და ბავშვთა უფლებები  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 2 numbered parts, 0 lettered items
@@ -88,7 +88,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 36. პარლამენტის სტატუსი და უფლებამოსილება  (in_force)
+## [x] Art. 36. პარლამენტის სტატუსი და უფლებამოსილება  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 2 numbered parts, 0 lettered items
@@ -102,7 +102,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 60. საქართველოს საკონსტიტუციო სასამართლო  (in_force)
+## [x] Art. 60. საქართველოს საკონსტიტუციო სასამართლო  (in_force)
 
 - Look at: one of the longest articles: count the numbered parts and lettered items, check the last sentence
 - Ours has: 7 numbered parts, 10 lettered items
@@ -131,7 +131,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 64. იუსტიციის უმაღლესი საბჭო  (in_force)
+## [x] Art. 64. იუსტიციის უმაღლესი საბჭო  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 4 numbered parts, 0 lettered items
@@ -147,7 +147,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 69. სახელმწიფო აუდიტის სამსახური  (in_force)
+## [x] Art. 69. სახელმწიფო აუდიტის სამსახური  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 6 numbered parts, 0 lettered items
@@ -165,7 +165,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 77. კონსტიტუციის გადასინჯვის წესი  (in_force)
+## [x] Art. 77. კონსტიტუციის გადასინჯვის წესი  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 7 numbered parts, 0 lettered items
@@ -184,7 +184,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 78. ევროპულ და ევროატლანტიკურ სტრუქტურებში ინტეგრაცია  (in_force)
+## [x] Art. 78. ევროპულ და ევროატლანტიკურ სტრუქტურებში ინტეგრაცია  (in_force)
 
 - Look at: the text ends without punctuation: check the last sentence is complete and nothing (a note, a heading) is glued on
 - Ours has: 0 numbered parts, 0 lettered items

@@ -1,7 +1,7 @@
 # Quality report: უცხოელთა და მოქალაქეობის არმქონე პირთა სამართლებრივი მდგომარეობის შესახებ
 
 - Source: matsne.gov.ge document 2278806, version 23 (consolidated 25/06/2026), parser 0.1.2
-- **Automatic checks: ALL PASSED**; eye check: not done yet
+- **Automatic checks: ALL PASSED**; eye check: passed
 
 | # | check | result | summary |
 |---|---|---|---|
@@ -14,7 +14,7 @@
 | 7 | Clean characters | ✅ pass | NFC, no control/zero-width characters, no mixed-script words, no stray brackets, only expected punctuation, no spaces next to punctuation (text, titles, pending text, removed parts); 0 known source typos |
 | 8 | Chunks fit the search model | ✅ pass | 153 chunks; tokens median 377, max 508 (limit 512); 34 articles split into several chunks |
 | 9 | Changes since the previous version explained | ✅ pass | first version: nothing to compare |
-| 10 | Checked by eye (manual) | ⏳ waiting | 10 sample articles listed in quality/eye-check/aliens-v23.md; waiting for a person to check |
+| 10 | Checked by eye (manual) | ✅ pass | 10 sample articles listed in quality/eye-check/aliens-v23.md; done |
 
 ## 5. Status markers
 

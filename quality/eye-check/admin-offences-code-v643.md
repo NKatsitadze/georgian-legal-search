@@ -26,11 +26,11 @@ here it's written ¹.
 Tick a box as `[x]` when the article is fine; otherwise write what's wrong under "Notes". At the end set
 the result line to `Result: PASS` (all fine) or `Result: FAIL` (anything wrong).
 
-Result: (not checked yet)
+Result: PASS
 
-Checked by:
+Checked by: Nika, 2026-12-01 (10/10 fine, on the review page; a quick look, about 9 s per article)
 
-## [ ] Art. 3. (ამოღებულია)  (repealed)
+## [x] Art. 3. (ამოღებულია)  (repealed)
 
 - Look at: repealed: matsne should show only the heading with "(ამოღებულია)", no text
 - Ours has: no text
@@ -43,7 +43,7 @@ Checked by:
 
 Notes:
 
-## [ ] Art. 38. ადმინისტრაციული სახდელის დადების ვადები  (in_force)
+## [x] Art. 38. ადმინისტრაციული სახდელის დადების ვადები  (in_force)
 
 - Look at: has text that takes effect later (yellow on matsne): check the date, and that the future text is under "Pending", not in the current text
 - Ours has: 9 numbered parts, 0 lettered items
@@ -71,7 +71,7 @@ Pending from 2030-01-01:
 
 Notes:
 
-## [ ] Art. 44². უკანონო სამედიცინო/საექიმო საქმიანობა  (in_force)
+## [x] Art. 44². უკანონო სამედიცინო/საექიმო საქმიანობა  (in_force)
 
 - Look at: has text that takes effect later (yellow on matsne): check the date, and that the future text is under "Pending", not in the current text
 - Ours has: 4 numbered parts, 0 lettered items
@@ -104,7 +104,7 @@ Pending from 2027-07-01:
 
 Notes:
 
-## [ ] Art. 60. წყალსარგებლობის წესების დარღვევა  (in_force)
+## [x] Art. 60. წყალსარგებლობის წესების დარღვევა  (in_force)
 
 - Look at: has text that takes effect later (yellow on matsne): check the date, and that the future text is under "Pending", not in the current text
 - Ours has: 3 numbered parts, 0 lettered items
@@ -137,7 +137,7 @@ Pending from 2027-09-01:
 
 Notes:
 
-## [ ] Art. 125. სატრანსპორტო საშუალების მძღოლის მიერ საგზაო მოძრაობის წესების დარღვევა  (in_force)
+## [x] Art. 125. სატრანსპორტო საშუალების მძღოლის მიერ საგზაო მოძრაობის წესების დარღვევა  (in_force)
 
 - Look at: the PDF cross-check only matched it loosely (a table, or superscript digits in a different order): compare the numbers carefully, e.g. 125² vs 125
 - Ours has: 52 numbered parts, 6 lettered items
@@ -249,7 +249,7 @@ Removed parts: 3. (ამოღებულია – 02.05.2014, №2375).; 2. 
 
 Notes:
 
-## [ ] Art. 125⁴. მუნიციპალიტეტის ადმინისტრაციულ საზღვრებში ავტოსატრანსპორტო საშუალებების პარკირების წესების დარღვევა  (in_force)
+## [x] Art. 125⁴. მუნიციპალიტეტის ადმინისტრაციულ საზღვრებში ავტოსატრანსპორტო საშუალებების პარკირების წესების დარღვევა  (in_force)
 
 - Look at: the PDF cross-check only matched it loosely (a table, or superscript digits in a different order): compare the numbers carefully, e.g. 125² vs 125
 - Ours has: 15 numbered parts, 0 lettered items
@@ -285,7 +285,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 208. რაიონული (საქალაქო) სასამართლოს განსჯადი ადმინისტრაციულ სამართალდარღვევათა საქმეები  (in_force)
+## [x] Art. 208. რაიონული (საქალაქო) სასამართლოს განსჯადი ადმინისტრაციულ სამართალდარღვევათა საქმეები  (in_force)
 
 - Look at: the PDF cross-check only matched it loosely (a table, or superscript digits in a different order): compare the numbers carefully, e.g. 125² vs 125
 - Ours has: 0 numbered parts, 0 lettered items
@@ -310,7 +310,7 @@ Pending from 2030-01-01:
 
 Notes:
 
-## [ ] Art. 220. საქართველოს თავდაცვის სამინისტრო  (in_force)
+## [x] Art. 220. საქართველოს თავდაცვის სამინისტრო  (in_force)
 
 - Look at: the PDF cross-check only matched it loosely (a table, or superscript digits in a different order): compare the numbers carefully, e.g. 125² vs 125
 - Ours has: 2 numbered parts, 4 lettered items
@@ -328,7 +328,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 239. ადმინისტრაციული სამართალდარღვევის ოქმი  (in_force)
+## [x] Art. 239. ადმინისტრაციული სამართალდარღვევის ოქმი  (in_force)
 
 - Look at: the PDF cross-check only matched it loosely (a table, or superscript digits in a different order): compare the numbers carefully, e.g. 125² vs 125
 - Ours has: 72 numbered parts, 0 lettered items
@@ -447,7 +447,7 @@ Pending from 2028-04-01:
 
 Notes:
 
-## [ ] Art. 242. შემთხვევები, როდესაც ადმინისტრაციული სამართალდარღვევის ჩადენისას ოქმი არ შედგება  (in_force)
+## [x] Art. 242. შემთხვევები, როდესაც ადმინისტრაციული სამართალდარღვევის ჩადენისას ოქმი არ შედგება  (in_force)
 
 - Look at: the PDF cross-check only matched it loosely (a table, or superscript digits in a different order): compare the numbers carefully, e.g. 125² vs 125
 - Ours has: 28 numbered parts, 0 lettered items

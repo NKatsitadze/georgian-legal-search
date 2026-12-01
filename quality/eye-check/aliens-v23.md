@@ -26,11 +26,11 @@ here it's written ¹.
 Tick a box as `[x]` when the article is fine; otherwise write what's wrong under "Notes". At the end set
 the result line to `Result: PASS` (all fine) or `Result: FAIL` (anything wrong).
 
-Result: (not checked yet)
+Result: PASS
 
-Checked by:
+Checked by: Nika, 2026-12-01 (10/10 fine, on the review page; a quick look, about 9 s per article)
 
-## [ ] Art. 5. საქართველოში შემოსვლისა და ყოფნის საფუძვლები  (in_force)
+## [x] Art. 5. საქართველოში შემოსვლისა და ყოფნის საფუძვლები  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 0 numbered parts, 5 lettered items
@@ -48,7 +48,7 @@ Checked by:
 
 Notes:
 
-## [ ] Art. 8. საქართველოს ვიზის მიღებისათვის საჭირო პროცედურები  (in_force)
+## [x] Art. 8. საქართველოს ვიზის მიღებისათვის საჭირო პროცედურები  (in_force)
 
 - Look at: has removed parts: check the list matches matsne's "(ამოღებულია …)" lines
 - Ours has: 10 numbered parts, 0 lettered items
@@ -72,7 +72,7 @@ Removed parts: 5. (ამოღებულია - 08.05.2015, №3602).; 6. (�
 
 Notes:
 
-## [ ] Art. 10. საქართველოს სავიზო ვალდებულებებისაგან გათავისუფლება  (in_force)
+## [x] Art. 10. საქართველოს სავიზო ვალდებულებებისაგან გათავისუფლება  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 6 numbered parts, 2 lettered items
@@ -92,7 +92,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 14. საქართველოში ბინადრობის ნებართვის გამცემი ორგანო და ბინადრობის ნებართვის გაცემის ზოგადი პირობები  (in_force)
+## [x] Art. 14. საქართველოში ბინადრობის ნებართვის გამცემი ორგანო და ბინადრობის ნებართვის გაცემის ზოგადი პირობები  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 6 numbered parts, 0 lettered items
@@ -112,7 +112,7 @@ Removed parts: 3. (ამოღებულია - 08.05.2015, №3602).
 
 Notes:
 
-## [ ] Art. 16¹. საქართველოს მოქალაქის მეუღლის ბინადრობის ნებართვის გაცემისა და ქორწინების ნამდვილობის შემოწმების წესები  (in_force)
+## [x] Art. 16¹. საქართველოს მოქალაქის მეუღლის ბინადრობის ნებართვის გაცემისა და ქორწინების ნამდვილობის შემოწმების წესები  (in_force)
 
 - Look at: inserted article (superscript number): check it is a separate article, not merged with its neighbor
 - Ours has: 6 numbered parts, 0 lettered items
@@ -130,7 +130,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 21. საქართველოში ყოფნის ვადის შეწყვეტა  (in_force)
+## [x] Art. 21. საქართველოში ყოფნის ვადის შეწყვეტა  (in_force)
 
 - Look at: one of the longest articles: count the numbered parts and lettered items, check the last sentence
 - Ours has: 12 numbered parts, 18 lettered items
@@ -172,7 +172,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 21². ამ კანონის საფუძველზე საქართველოს ვიზის გაცემაზე ან საქართველოში შემოსვლაზე უარის თქმასთან დაკავშირებით მიღებული გადაწყვეტილების, აგრეთვე სააგენტოს მიერ ამ კანონის საფუძველზე მიღებული გადაწყვეტილების გასაჩივრების წესი  (in_force)
+## [x] Art. 21². ამ კანონის საფუძველზე საქართველოს ვიზის გაცემაზე ან საქართველოში შემოსვლაზე უარის თქმასთან დაკავშირებით მიღებული გადაწყვეტილების, აგრეთვე სააგენტოს მიერ ამ კანონის საფუძველზე მიღებული გადაწყვეტილების გასაჩივრების წესი  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 3 numbered parts, 0 lettered items
@@ -187,7 +187,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 45. (ამოღებულია)  (repealed)
+## [x] Art. 45. (ამოღებულია)  (repealed)
 
 - Look at: repealed: matsne should show only the heading with "(ამოღებულია)", no text
 - Ours has: no text
@@ -200,7 +200,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 54¹. უცხოელის მიმალვის საფრთხე  (in_force)
+## [x] Art. 54¹. უცხოელის მიმალვის საფრთხე  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 0 numbered parts, 15 lettered items
@@ -228,7 +228,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 64¹. საქართველოდან გაძევების მიზნით უცხოელის დროებითი მოთავსების იზოლატორში მოთავსება  (in_force)
+## [x] Art. 64¹. საქართველოდან გაძევების მიზნით უცხოელის დროებითი მოთავსების იზოლატორში მოთავსება  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 4 numbered parts, 0 lettered items

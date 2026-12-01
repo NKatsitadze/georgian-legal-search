@@ -1,7 +1,7 @@
 # Quality report: საქართველოს კონსტიტუცია
 
 - Source: matsne.gov.ge document 30346, version 36 (consolidated 29/06/2020), parser 0.1.2
-- **Automatic checks: ALL PASSED**; eye check: not done yet
+- **Automatic checks: ALL PASSED**; eye check: passed
 
 | # | check | result | summary |
 |---|---|---|---|
@@ -14,7 +14,7 @@
 | 7 | Clean characters | ✅ pass | NFC, no control/zero-width characters, no mixed-script words, no stray brackets, only expected punctuation, no spaces next to punctuation (text, titles, pending text, removed parts); 0 known source typos |
 | 8 | Chunks fit the search model | ✅ pass | 87 chunks; tokens median 219, max 505 (limit 512); 9 articles split into several chunks |
 | 9 | Changes since the previous version explained | ✅ pass | first version: nothing to compare |
-| 10 | Checked by eye (manual) | ⏳ waiting | 10 sample articles listed in quality/eye-check/constitution-v36.md; waiting for a person to check |
+| 10 | Checked by eye (manual) | ✅ pass | 10 sample articles listed in quality/eye-check/constitution-v36.md; done |
 
 ## 3. No gaps in numbering
 

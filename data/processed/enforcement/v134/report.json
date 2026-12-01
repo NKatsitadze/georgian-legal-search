@@ -90,8 +90,8 @@
  {
   "number": 10,
   "name": "Checked by eye (manual)",
-  "passed": null,
-  "summary": "10 sample articles listed in quality/eye-check/enforcement-v134.md; waiting for a person to check",
+  "passed": true,
+  "summary": "10 sample articles listed in quality/eye-check/enforcement-v134.md; done",
   "details": [],
   "flagged": []
  }

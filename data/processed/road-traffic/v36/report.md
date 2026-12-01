@@ -1,7 +1,7 @@
 # Quality report: საგზაო მოძრაობის შესახებ
 
 - Source: matsne.gov.ge document 2169396, version 36 (consolidated 25/06/2026), parser 0.1.2
-- **Automatic checks: ALL PASSED**; eye check: not done yet
+- **Automatic checks: ALL PASSED**; eye check: passed
 
 | # | check | result | summary |
 |---|---|---|---|
@@ -14,7 +14,7 @@
 | 7 | Clean characters | ✅ pass | NFC, no control/zero-width characters, no mixed-script words, no stray brackets, only expected punctuation, no spaces next to punctuation (text, titles, pending text, removed parts); 1 known source typos |
 | 8 | Chunks fit the search model | ✅ pass | 201 chunks; tokens median 431, max 507 (limit 512); 43 articles split into several chunks |
 | 9 | Changes since the previous version explained | ✅ pass | first version: nothing to compare |
-| 10 | Checked by eye (manual) | ⏳ waiting | 10 sample articles listed in quality/eye-check/road-traffic-v36.md; waiting for a person to check |
+| 10 | Checked by eye (manual) | ✅ pass | 10 sample articles listed in quality/eye-check/road-traffic-v36.md; done |
 
 ## 3. No gaps in numbering
 

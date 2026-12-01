@@ -1,7 +1,7 @@
 # Quality report: სააღსრულებო წარმოებათა შესახებ
 
 - Source: matsne.gov.ge document 18442, version 134 (consolidated 10/11/2026), parser 0.1.2
-- **Automatic checks: ALL PASSED**; eye check: not done yet
+- **Automatic checks: ALL PASSED**; eye check: passed
 
 | # | check | result | summary |
 |---|---|---|---|
@@ -14,7 +14,7 @@
 | 7 | Clean characters | ✅ pass | NFC, no control/zero-width characters, no mixed-script words, no stray brackets, only expected punctuation, no spaces next to punctuation (text, titles, pending text, removed parts); 1 known source typos |
 | 8 | Chunks fit the search model | ✅ pass | 243 chunks; tokens median 317, max 508 (limit 512); 48 articles split into several chunks |
 | 9 | Changes since the previous version explained | ✅ pass | first version: nothing to compare |
-| 10 | Checked by eye (manual) | ⏳ waiting | 10 sample articles listed in quality/eye-check/enforcement-v134.md; waiting for a person to check |
+| 10 | Checked by eye (manual) | ✅ pass | 10 sample articles listed in quality/eye-check/enforcement-v134.md; done |
 
 ## 2. HTML and PDF copies agree
 
