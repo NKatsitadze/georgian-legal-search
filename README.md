@@ -2,7 +2,7 @@
 
 Search Georgian law by asking in everyday Georgian, and get the answer as word-for-word quotes from the law,
 each one checked against the article text in code
-([georgian-legal-search.vercel.app](https://georgian-legal-search.vercel.app)). It shows what the law texts say
+([georgian-legal-search-web.vercel.app](https://georgian-legal-search-web.vercel.app)). It shows what the law texts say
 and is not legal advice. The site is built on an open, checked dataset of 7 Georgian laws and a public benchmark
 for Georgian legal search, both published here.
 

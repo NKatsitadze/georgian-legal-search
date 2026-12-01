@@ -4,8 +4,8 @@ const bypass = async (page, url) => { if (process.env.VERCEL_BYPASS) await page.
 const browser = await puppeteer.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", headless: true });
 const page = await browser.newPage();
 const errors = []; page.on("pageerror", (e) => errors.push(e.message)); page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
-await bypass(page, process.argv[3] || "https://georgian-legal-search.vercel.app/");
-await page.goto(process.argv[3] || "https://georgian-legal-search.vercel.app/", { waitUntil: "networkidle0" }); // optional URL argument
+await bypass(page, process.argv[3] || "https://georgian-legal-search-web.vercel.app/");
+await page.goto(process.argv[3] || "https://georgian-legal-search-web.vercel.app/", { waitUntil: "networkidle0" }); // optional URL argument
 await page.$eval("#q", (e) => { e.value = "მანქანამ დამარტყა, მისი ბრალი იყო, ადგილზე შევთანხმდით რომ ამინაზღაურებდა და წავედით, მას შემდეგ 1 კვირა გავიდა ვურეკავ ტელეფონზე და არ იღებს."; });
 const t0 = Date.now();
 await page.click("#go");

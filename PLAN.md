@@ -538,7 +538,7 @@ A separate script runs daily on GitHub Actions:
 Headless Chrome smoke test (`experiments/apppath/smoke.mjs`, desktop + phone): first search ~9 s including
 the one-time model download, later searches ~40 ms, no page errors. Example questions on the page were
 chosen from ones that find the right article (an online-return example did not and was replaced).
-Hosted on Vercel (https://georgian-legal-search.vercel.app, root directory `web`), deployed on every push.
+Hosted on Vercel (https://georgian-legal-search-web.vercel.app, root directory `web`), deployed on every push.
 Open: Nika's read of the Georgian UI text.
 
 **AI rewrite (2026-11-30, option 2 light).** Story-style questions ("a car hit me, he doesn't answer the phone")
