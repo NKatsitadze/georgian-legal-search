@@ -228,3 +228,19 @@ answers (the full run was stopped at 83 of 107 to save cost), 22/22 "not covered
 article quoted whenever one was given (pilot 20/20), $0.001 and ~3 s per answer. The 20-answer review by Nika
 was skipped at his request. Spending on stage 4 experiments: about $22, most of it on Sonnet judge runs and the
 Sonnet writer, which measured noise or could never be shipped (see the cost rule in CLAUDE.md).
+
+## Pinecone search (2026-12-02 00:21): before batch 1 (7 laws in the index)
+
+dev (85 questions), cached rewrites
+| search | nDCG@10 | hit@5 | recall@20 | nDCG@10 pooled | hit@5 pooled |
+|---|---|---|---|---|---|
+| pinecone original | 0.555 | 0.694 | 0.794 | 0.560 | 0.729 |
+| pinecone both_rw2x | 0.703 | 0.800 | 0.900 | 0.718 | 0.847 |
+
+## Pinecone search (2026-12-02 00:23): after batch 1 (13 laws in the index; questions labeled on the first 7)
+
+dev (85 questions), cached rewrites
+| search | nDCG@10 | hit@5 | recall@20 | nDCG@10 pooled | hit@5 pooled |
+|---|---|---|---|---|---|
+| pinecone original | 0.550 | 0.706 | 0.782 | 0.551 | 0.741 |
+| pinecone both_rw2x | 0.703 | 0.800 | 0.900 | 0.716 | 0.847 |
