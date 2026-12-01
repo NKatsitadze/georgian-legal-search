@@ -1,4 +1,4 @@
-<title>Matsne Eye Check</title>
+<title>Batch 1 Eye Check</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&family=Noto+Serif+Georgian:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -131,7 +131,7 @@ textarea { width: 100%; min-height: 64px; resize: vertical; font: inherit; color
 <header class="top">
   <div class="brand">
     <h1>Matsne Eye Check</h1>
-    <span class="sub">Phase 1 dataset · 10 articles per law · matsne's official text next to ours</span>
+    <span class="sub">6 new laws + Administrative Offences v643 · 10 articles per law · matsne's official text next to ours</span>
     <span class="status" id="status">Loading…</span>
   </div>
   <nav class="tabs" id="tabs" role="tablist" aria-label="Laws"></nav>
@@ -151,7 +151,8 @@ textarea { width: 100%; min-height: 64px; resize: vertical; font: inherit; color
   const SHORT = {
     "admin-offences-code": "Administrative Offences", "tax-code": "Tax Code", "civil-code": "Civil Code",
     "personal-data": "Personal Data", "entrepreneurs": "Entrepreneurs", "consumer-rights": "Consumer Rights",
-    "labor-code": "Labor Code",
+    "labor-code": "Labor Code", "state-pensions": "State Pensions", "funded-pensions": "Funded Pensions",
+    "road-traffic": "Road Traffic", "aliens": "Aliens", "enforcement": "Enforcement", "constitution": "Constitution",
   };
   const ALLOWED = new Set(["P","DIV","SPAN","B","STRONG","I","EM","U","SUP","SUB","BR","TABLE","TBODY","THEAD","TR","TD","TH","CENTER","UL","OL","LI"]);
   const STYLE_OK = /^(background(-color)?|color|font-weight|font-style|text-decoration|text-align)$/i;
@@ -277,7 +278,7 @@ textarea { width: 100%; min-height: 64px; resize: vertical; font: inherit; color
       [ok, bad].forEach(b => b.disabled = true);
       bar.prepend(el("div", "notice", "You can read this page but not record verdicts."));
     }
-    bar.append(el("div", "help", "Keys: Y looks right · N something's wrong · J next · K previous · 1–6 switch law"));
+    bar.append(el("div", "help", "Keys: Y looks right · N something's wrong · J next · K previous · 1–7 switch law"));
     box.append(bar);
 
     ok.onclick = () => save(it, "ok", note.value);

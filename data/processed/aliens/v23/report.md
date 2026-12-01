@@ -1,0 +1,26 @@
+# Quality report: უცხოელთა და მოქალაქეობის არმქონე პირთა სამართლებრივი მდგომარეობის შესახებ
+
+- Source: matsne.gov.ge document 2278806, version 23 (consolidated 25/06/2026), parser 0.1.2
+- **Automatic checks: ALL PASSED**; eye check: passed
+
+| # | check | result | summary |
+|---|---|---|---|
+| 1 | Right document | ✅ pass | საქართველოს კანონი №2045-IIს, version 23 of 24 (25/06/2026) |
+| 2 | HTML and PDF copies agree | ✅ pass | 98 articles in HTML, 98 in PDF; 0 with different text (PDF: 58 pages, 0 page-break repeats removed) |
+| 3 | No gaps in numbering | ✅ pass | articles 1–74, 24 inserted (superscript) |
+| 4 | Nothing lost | ✅ pass | 182,936 characters in the body; every line filed in one field; 0 anomalies |
+| 5 | Status markers | ✅ pass | 97 in force, 1 repealed, 0 not yet in force; 9 removed parts; 0 pending blocks |
+| 6 | Footnotes and removed items separated | ✅ pass | 159 footnotes and 9 removed items moved out of the article text; 0 Constitutional Court notes kept apart |
+| 7 | Clean characters | ✅ pass | NFC, no control/zero-width characters, no mixed-script words, no stray brackets, only expected punctuation, no spaces next to punctuation (text, titles, pending text, removed parts); 0 known source typos |
+| 8 | Chunks fit the search model | ✅ pass | 153 chunks; tokens median 377, max 508 (limit 512); 34 articles split into several chunks |
+| 9 | Changes since the previous version explained | ✅ pass | first version: nothing to compare |
+| 10 | Checked by eye (manual) | ✅ pass | 10 sample articles listed in quality/eye-check/aliens-v23.md; done |
+
+## 5. Status markers
+
+- repealed: 45
+
+## Doubtful spaces (decided with the PDF)
+
+- dropped at edge: 366
+- removed (no space in PDF): 1

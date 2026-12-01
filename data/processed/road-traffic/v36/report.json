@@ -1,0 +1,92 @@
+[
+ {
+  "number": 1,
+  "name": "Right document",
+  "passed": true,
+  "summary": "საქართველოს კანონი №1830-რს, version 36 of 37 (25/06/2026)",
+  "details": [],
+  "flagged": []
+ },
+ {
+  "number": 2,
+  "name": "HTML and PDF copies agree",
+  "passed": true,
+  "summary": "69 articles in HTML, 69 in PDF; 0 with different text (PDF: 80 pages, 0 page-break repeats removed)",
+  "details": [],
+  "flagged": []
+ },
+ {
+  "number": 3,
+  "name": "No gaps in numbering",
+  "passed": true,
+  "summary": "articles 1–64, 5 inserted (superscript)",
+  "details": [
+   "flagged for the eye check: Art. 41: numbered parts look off (missing [5]): compare the parts with matsne",
+   "flagged for the eye check: Art. 48: the text ends without punctuation: check the last sentence is complete and nothing (a note, a heading) is glued on"
+  ],
+  "flagged": [
+   "41",
+   "48"
+  ]
+ },
+ {
+  "number": 4,
+  "name": "Nothing lost",
+  "passed": true,
+  "summary": "251,890 characters in the body; every line filed in one field; 0 anomalies",
+  "details": [],
+  "flagged": []
+ },
+ {
+  "number": 5,
+  "name": "Status markers",
+  "passed": true,
+  "summary": "69 in force, 0 repealed, 0 not yet in force; 2 removed parts; 0 pending blocks",
+  "details": [
+   "repealed: "
+  ],
+  "flagged": []
+ },
+ {
+  "number": 6,
+  "name": "Footnotes and removed items separated",
+  "passed": true,
+  "summary": "88 footnotes and 2 removed items moved out of the article text; 0 Constitutional Court notes kept apart",
+  "details": [],
+  "flagged": []
+ },
+ {
+  "number": 7,
+  "name": "Clean characters",
+  "passed": true,
+  "summary": "NFC, no control/zero-width characters, no mixed-script words, no stray brackets, only expected punctuation, no spaces next to punctuation (text, titles, pending text, removed parts); 1 known source typos",
+  "details": [
+   "Art. 19: known source typo kept as published: «მX0,115» (Latin capital 'X' used as the multiplication sign in matsne's text (HTML and PDF: '0,175 მX0,115 მ'); kept as published)"
+  ],
+  "flagged": []
+ },
+ {
+  "number": 8,
+  "name": "Chunks fit the search model",
+  "passed": true,
+  "summary": "201 chunks; tokens median 431, max 507 (limit 512); 43 articles split into several chunks",
+  "details": [],
+  "flagged": []
+ },
+ {
+  "number": 9,
+  "name": "Changes since the previous version explained",
+  "passed": true,
+  "summary": "first version: nothing to compare",
+  "details": [],
+  "flagged": []
+ },
+ {
+  "number": 10,
+  "name": "Checked by eye (manual)",
+  "passed": true,
+  "summary": "10 sample articles listed in quality/eye-check/road-traffic-v36.md; done",
+  "details": [],
+  "flagged": []
+ }
+]

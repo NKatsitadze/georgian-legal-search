@@ -257,8 +257,9 @@ def render(rows: list[dict]) -> str:
         "",
         "## Known limitations",
         "",
-        "- Only these 7 laws; no subordinate acts (their consolidated versions are a paid matsne service), no "
-        "court practice, no Constitutional Court decisions (none were seen marked in these versions).",
+        f"- Only these {len(rows)} laws; no subordinate acts (their consolidated versions are a paid matsne service), no "
+        "court practice, no Constitutional Court decisions (only the notes matsne attaches to articles, kept in "
+        "`court_notes`).",
         "- Dates are per **consolidated version of the whole law**, not per article: matsne does not give an "
         "effective date for each article. Future dates are stored where matsne states them.",
         "- A consolidated version can lag behind the official publication of an amendment.",

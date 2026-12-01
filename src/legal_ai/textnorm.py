@@ -42,7 +42,9 @@ ARTICLE_HEAD = re.compile(r"^\[?\s*მუხლი\s*(\d+)(?:\s*\^\s*(\d+))?\s*(
 REPEALED_WORDS = re.compile(r"ამოღებულია|ძალადაკარგულია|ძალადაკარგულად")
 # A repealed article's title IS the marker: "(ამოღებულია)", "( ამოღებულია )", "(ძალადაკარგულია - …)". A real title
 # can contain the word: "ანდერძის ძალადაკარგულად გამოცხადების საფუძვლები" (Civil Code 1402, in force).
-REPEALED_TITLE = re.compile(r"^\(?\s*(?:ამოღებულია|ძალადაკარგულია)\b")
+# matsne also misspells the marker once as "(ამოღებული" (Enforcement 95, HTML and PDF): accepted only as the
+# whole title in brackets, since "ამოღებული …" ("seized …") can start a real title.
+REPEALED_TITLE = re.compile(r"^\(?\s*(?:ამოღებულია|ძალადაკარგულია)\b|^\(\s*ამოღებული\s*\)?\s*$")
 
 
 def article_key(base: str | int, sup: str | int | None) -> tuple[int, int]:
@@ -82,7 +84,7 @@ FOOTNOTE = re.compile(
     r"^საქართველოს\s*(?:საკონსტიტუციო\s*სასამართლოს\s*)?\d{4}\s*წლის\s*\d{1,2}\s*\S+?\s*.{0,80}?№"
     r".{0,160}?\d{1,2}\s*\.\s*\d{1,2}\s*\.?\s*\d{4}\s*(?:წ\s*\.?)?"  # ("30.052006წ." lacks a dot)
     # optional trailing reference: ", მუხ.65", ", გვ.83", ", მუხ.398-399"
-    r"(?:\s*,?\s*(?:მუხ|გვ)\s*\.?\s*[\d\-–]+)*\s*[.;]?$"
+    r"(?:\s*,?\s*(?:მუხ|გვ)\s*\.?\s*[\d\-–]+)*\s*[.;,]?$"  # ("29.06.2018წ," ends in a comma: Road Traffic 62)
 )
 def compact_numbers(s: str) -> str:
     """Remove spaces inside numbers and dates: matsne's HTML sometimes splits "№1588" into "№1 58 8"

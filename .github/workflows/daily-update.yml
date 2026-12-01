@@ -1,4 +1,4 @@
-# Daily law update (Phase 5, decision 2026-11-30): check matsne for new versions of the 7 laws; publish a new
+# Daily law update (Phase 5, decision 2026-11-30): check matsne for new versions of the laws; publish a new
 # version when the automatic checks 1–9 pass and open an issue for the eye check (check 10); a failed check keeps
 # the old version live and opens an issue. The Pinecone search index is synced in the same run; the commit
 # makes Vercel redeploy the site (with the updated BM25 vocabulary, web/api/_bm25.json).

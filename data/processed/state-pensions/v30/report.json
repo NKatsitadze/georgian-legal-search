@@ -1,0 +1,84 @@
+[
+ {
+  "number": 1,
+  "name": "Right document",
+  "passed": true,
+  "summary": "საქართველოს კანონი №2442, version 30 of 31 (28/04/2026)",
+  "details": [],
+  "flagged": []
+ },
+ {
+  "number": 2,
+  "name": "HTML and PDF copies agree",
+  "passed": true,
+  "summary": "30 articles in HTML, 30 in PDF; 0 with different text (PDF: 7 pages, 0 page-break repeats removed)",
+  "details": [],
+  "flagged": []
+ },
+ {
+  "number": 3,
+  "name": "No gaps in numbering",
+  "passed": true,
+  "summary": "articles 1–29, 1 inserted (superscript)",
+  "details": [],
+  "flagged": []
+ },
+ {
+  "number": 4,
+  "name": "Nothing lost",
+  "passed": true,
+  "summary": "23,548 characters in the body; every line filed in one field; 0 anomalies",
+  "details": [],
+  "flagged": []
+ },
+ {
+  "number": 5,
+  "name": "Status markers",
+  "passed": true,
+  "summary": "22 in force, 8 repealed, 0 not yet in force; 4 removed parts; 0 pending blocks",
+  "details": [
+   "repealed: 6, 8, 9, 11, 20, 23, 26, 27"
+  ],
+  "flagged": []
+ },
+ {
+  "number": 6,
+  "name": "Footnotes and removed items separated",
+  "passed": true,
+  "summary": "62 footnotes and 4 removed items moved out of the article text; 0 Constitutional Court notes kept apart",
+  "details": [],
+  "flagged": []
+ },
+ {
+  "number": 7,
+  "name": "Clean characters",
+  "passed": true,
+  "summary": "NFC, no control/zero-width characters, no mixed-script words, no stray brackets, only expected punctuation, no spaces next to punctuation (text, titles, pending text, removed parts); 0 known source typos",
+  "details": [],
+  "flagged": []
+ },
+ {
+  "number": 8,
+  "name": "Chunks fit the search model",
+  "passed": true,
+  "summary": "25 chunks; tokens median 167, max 485 (limit 512); 3 articles split into several chunks",
+  "details": [],
+  "flagged": []
+ },
+ {
+  "number": 9,
+  "name": "Changes since the previous version explained",
+  "passed": true,
+  "summary": "first version: nothing to compare",
+  "details": [],
+  "flagged": []
+ },
+ {
+  "number": 10,
+  "name": "Checked by eye (manual)",
+  "passed": true,
+  "summary": "10 sample articles listed in quality/eye-check/state-pensions-v30.md; done",
+  "details": [],
+  "flagged": []
+ }
+]

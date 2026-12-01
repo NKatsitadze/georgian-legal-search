@@ -52,5 +52,23 @@
     "article": "239",
     "text": "პირები .",
     "reason": "space before/after punctuation in matsne's own text (HTML and PDF); kept as published"
+  },
+  {
+    "law_id": "road-traffic",
+    "versions": [
+      36
+    ],
+    "article": "19",
+    "text": "მX0,115",
+    "reason": "Latin capital 'X' used as the multiplication sign in matsne's text (HTML and PDF: '0,175 მX0,115 მ'); kept as published"
+  },
+  {
+    "law_id": "enforcement",
+    "versions": [
+      134
+    ],
+    "article": "38",
+    "text": "თავისუფლდება :",
+    "reason": "space before/after punctuation in matsne's own text (HTML and PDF); kept as published"
   }
 ]

@@ -8,6 +8,7 @@ HTML reader, never its output. Superscripts are rebuilt from the font size and p
 from __future__ import annotations
 
 import re
+from collections import Counter
 from dataclasses import dataclass
 
 import pdfplumber
@@ -146,8 +147,11 @@ def parse_pdf(path) -> PdfDoc:
             # Superscript digits left at the bottom of the previous page: either orphans found next to other
             # words, or a last line made only of digits.
             carry = orphans_from_prev
-            if not carry and lines and re.fullmatch(r"\d{1,2}", lines[-1]):
-                carry = [lines.pop()]
+            separate = False  # True: the carried numbers are separate superscripts, not one split number
+            # (several numbers on that last line are separate superscripts of one line, e.g. "13 13")
+            if not carry and lines and re.fullmatch(r"\d{1,2}(?: \d{1,2})*", lines[-1]):
+                carry = lines.pop().split()
+                separate = len(carry) > 1
             orphans_from_prev = page_orphans
             if carry and page_lines and page_lines[0][1] < 6:
                 # A line straddling the page break: its raised digit stays on the previous page while the
@@ -155,10 +159,13 @@ def parse_pdf(path) -> PdfDoc:
                 # has that superscript, the digit was drawn on both pages: drop the copy; otherwise reattach.
                 first = page_lines[0][0]
                 base = re.match(r"^(\[?\s*მუხლი\s*\d+|\d+|[ა-ჰ])", first)
-                if base and first[base.end():].startswith(f"^{''.join(carry)}"):
+                # (several digits are a copy too when each is a superscript of that line: "13 13" at the foot
+                # of a page, then "მუხლი 90¹³. … VII¹³ თავით …" at the top of the next, Enforcement 90¹³)
+                if base and (first[base.end():].startswith(f"^{''.join(carry)}")
+                             or (separate and not Counter(carry) - Counter(re.findall(r"\^(\d+)", first)))):
                     dropped_repeats += 1
                     carry = []
-                elif base and re.match(r"\s?[.)(]", first[base.end():]):
+                elif base and not separate and re.match(r"\s?[.)(]", first[base.end():]):
                     page_lines[0] = (f"{base.group(1)}^{''.join(carry)}{first[base.end():]}", page_lines[0][1])
                     reattached += 1
                     carry = []

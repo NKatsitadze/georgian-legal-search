@@ -1,0 +1,44 @@
+{
+ "law_id": "state-pensions",
+ "matsne_id": 27946,
+ "title": "სახელმწიფო პენსიის შესახებ",
+ "number": "2442",
+ "adopted": "23/12/2005",
+ "doc_type": "საქართველოს კანონი",
+ "registration_code": "280.060.000.05.001.002.060",
+ "version_label": "კონსოლიდირებული ვერსია (საბოლოო)",
+ "versions_count": 31,
+ "publication_date": "28/04/2026",
+ "publication_index": 30,
+ "pdf_path": "/ka/document/download/27946/30/ge/pdf",
+ "lost_force": false,
+ "unanchored_headings": [],
+ "doubtful_spaces": {
+  "dropped at edge": 177,
+  "already spaced": 30,
+  "removed (no space in PDF)": 6,
+  "kept (space in PDF)": 1,
+  "removed (next to punctuation)": 1
+ },
+ "pending_without_open_bracket": [],
+ "title_lines": [
+  "სახელმწიფო პენსიის შესახებ",
+  "საქართველოს კანონი",
+  "სახელმწიფო პენსიის შესახებ",
+  "ამ კანონის მიზანია საქართველოს კონსტიტუციით გარანტირებული საქართველოს ხანდაზმულ მოქალაქეთა სოციალურ-ეკონომიკური უფლებების რეალიზაცია და სახელმწიფო პენსიის (შემდგომ – პენსია) დაწესება არსებული რესურსების ფარგლებში."
+ ],
+ "closing_lines": [
+  "საქართველოს პრეზიდენტი",
+  "მ. სააკაშვილი",
+  "თბილისი,",
+  "2005 წლის 23 დეკემბერი.",
+  "№2442-რს"
+ ],
+ "raw_html": "20261201T194232Z_state-pensions-27946_2f8666ec.html",
+ "raw_html_sha256": "2f8666ecb3e40513a44081093dfdd16ceeafa5e6eaff09b3ae3071cfef84d639",
+ "raw_pdf": "20261201T194424Z_state-pensions-27946-v30_f2467ef6.pdf",
+ "raw_pdf_sha256": "f2467ef69e3d967faed905e6d0b5cdbc2d063ddfc5b69f32bf02e7888cc598d4",
+ "fetched_at": "2026-12-01T19:42:32.109614+00:00",
+ "parser_version": "0.1.2",
+ "embedding_model": "nkatsitadze/georgian-e5-small"
+}

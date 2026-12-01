@@ -30,8 +30,10 @@ from .textnorm import article_display, article_slug, display_text
 ROOT = Path(__file__).resolve().parents[2]
 PROCESSED = ROOT / "data" / "processed"
 EYE_CHECK_DIR = ROOT / "quality" / "eye-check"
-PARSER_VERSION = "0.1.1"  # 0.1.1: Constitutional Court "void" notes (COURT_NOTE_VOID) leave the text;
+PARSER_VERSION = "0.1.2"  # 0.1.1: Constitutional Court "void" notes (COURT_NOTE_VOID) leave the text;
                           # Soviet-era signature blocks (CLOSING_START) go to closing_lines
+                          # 0.1.2 (batch 1): exact rejoin of split text, footnotes ending in ",", "(ამოღებული",
+                          # superscripts repeated across a PDF page break, loss of force read from its header field
 EMBEDDING_MODEL = "nkatsitadze/georgian-e5-small"
 
 

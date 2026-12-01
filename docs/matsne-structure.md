@@ -182,6 +182,32 @@ HTML-vs-PDF comparison could never see them:
   საბჭოს პრეზიდიუმის თავმჯდომარე პ. გილაშვილი … თბილისი, 1984 წლის 15 დეკემბერი. №161", which was glued to
   Art. 314. Now part of `CLOSING_START`.
 
+## Learned from batch 1 (State Pensions, Funded Pensions, Road Traffic, Aliens, Enforcement, Constitution; 2026-12-01)
+| law_id | matsne ID | number | adopted | type | versions | newest version |
+|---|---|---|---|---|---|---|
+| constitution | 30346 | 786 | 24/08/1995 | საქართველოს რესპუბლიკის კონსტიტუციური კანონი | 37 | 29/06/2020 |
+| state-pensions | 27946 | 2442 | 23/12/2005 | საქართველოს კანონი | 31 | 28/04/2026 |
+| funded-pensions | 4280127 | 3303-რს | 21/07/2018 | საქართველოს კანონი | 14 | 16/09/2026 |
+| road-traffic | 2169396 | 1830-რს | 24/12/2013 | საქართველოს კანონი | 37 | 25/06/2026 |
+| aliens | 2278806 | 2045-IIს | 05/03/2014 | საქართველოს კანონი | 24 | 25/06/2026 |
+| enforcement | 18442 | 1908 | 16/04/1999 | საქართველოს კანონი | 135 | 10/11/2026 |
+
+- **"ძალის დაკარგვის" also occurs in law text** (Constitution: "…ძალის დაკარგვის სხვა, გვიანდელ ვადას"). A law that
+  really lost force has the header field "ძალის დაკარგვის თარიღი 01/10/2010" (seen on the expired 1998 Criminal
+  Procedure Code, 31882); `read_meta` now matches that label with its date.
+- **The Constitution's type is "საქართველოს რესპუბლიკის კონსტიტუციური კანონი"**, number 786 (adopted 24/08/1995); it
+  passes check 1's "კანონი" rule as is.
+- **Splitting a block where a footnote may start must rejoin exactly**: "„საქართველოს 2012 წლის … შესახებ“" inside a
+  sentence was split before "საქართველოს 2012 წლის" and rejoined with a space ("„ საქართველოს", State Pensions 22).
+- **A footnote can end in a comma**: "… №2713 - ვებგვერდი, 29.06.2018წ," (Road Traffic 62).
+- **A repealed marker can be misspelled**: Enforcement 95's title is "(ამოღებული" (HTML and PDF). Accepted only as the
+  whole bracketed title.
+- **Superscripts can repeat across a PDF page break as a line of several numbers**: "13 13" at the foot of page 68,
+  then "მუხლი 90¹³. … VII¹³ თავით" at the top of page 69 (Enforcement). Dropped when each number is a superscript of
+  that first line.
+- matsne's own typos kept as published (`quality/source-typos.json`): Latin "X" as the multiplication sign in
+  Road Traffic 19 ("0,175 მX0,115 მ"); "თავისუფლდება :" in Enforcement 38.
+
 ## Still to look at (when the parser meets them)
 - Tables (Tax Code has 406 table rows).
 - Repealed articles (ძალადაკარგულია) and removed parts (ამოღებულია): exact wording and layout.

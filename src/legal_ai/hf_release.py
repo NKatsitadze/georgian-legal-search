@@ -3,7 +3,8 @@
     uv run python -m legal_ai.hf_release            # build release/georgian-laws and release/georgian-legal-retrieval
     uv run python -m legal_ai.hf_release --upload   # also upload to huggingface.co/datasets/nkatsitadze/...
 
-georgian-laws            the 7 laws split by article, current consolidated versions (follows the daily updates)
+georgian-laws            the site's laws (webdata.LAWS) split by article, current consolidated versions (follows the
+                         daily updates)
 georgian-legal-retrieval the frozen benchmark in MTEB/BEIR format (corpus, queries, qrels with pooled labels), plus
                          all 298 verified questions with their reference answers
 
@@ -44,9 +45,11 @@ ATTRIBUTION = ("Source of the law texts: Legislative Herald of Georgia (სა�
                "[matsne.gov.ge](https://matsne.gov.ge). Every article links to the exact consolidated version it was "
                "taken from. The texts are unchanged, including matsne's own typos.")
 
-LEGAL = """**Legal status.** Laws and other official documents are not protected by copyright in Georgia (Law on
+def legal(n_laws: int) -> str:
+    """The legal note; `n_laws`: how many laws that dataset takes (the benchmark stays on the 7 laws of v1)."""
+    return f"""**Legal status.** Laws and other official documents are not protected by copyright in Georgia (Law on
 Copyright and Neighbouring Rights, Art. 8(1)(a)). matsne.gov.ge, as a database maker, holds a separate database
-right (Art. 54); this dataset takes 7 laws, an insubstantial part of that collection, which lawful users may
+right (Art. 54); this dataset takes {n_laws} laws, an insubstantial part of that collection, which lawful users may
 extract and re-use (Art. 55(1)). If the Legislative Herald objects to any part, we will remove it. Our own additions (structure, metadata, questions, labels) are licensed CC BY 4.0; the code is
 MIT. This is the project's reading of the law, not legal advice."""
 
@@ -79,7 +82,7 @@ def laws_release() -> None:
 language:
 - ka
 license: cc-by-4.0
-pretty_name: Georgian laws (7 laws, split by article)
+pretty_name: Georgian laws ({len(laws)} laws, split by article)
 task_categories:
 - text-retrieval
 - question-answering
@@ -107,7 +110,7 @@ configs:
 
 # Georgian laws, split by article
 
-Seven Georgian laws from their official consolidated texts, one record per article, with version dates, status
+{len(laws)} Georgian laws from their official consolidated texts, one record per article, with version dates, status
 (in force / repealed / not yet in force), future text with its effective date, amendment footnotes and a link to
 the exact version on matsne.gov.ge. Built for search and retrieval-augmented generation (RAG) in Georgian.
 
@@ -129,7 +132,7 @@ changes and passes all automatic quality checks.
   `publication_index`, `publication_date`, `source_url`, `text_sha256`.
 - `chunks` ({len(chunks):,} rows): search-ready chunks (`header` + `text`, at most 512 tokens of the
   georgian-e5-small tokenizer), long articles split at part boundaries, future text as separate chunks.
-- `laws` (7 rows): which matsne document and version each law comes from, with fingerprints of the downloaded files.
+- `laws` ({len(laws)} rows): which matsne document and version each law comes from, with fingerprints of the downloaded files.
 
 Full field reference: [DATASHEET.md]({REPO}/blob/main/DATASHEET.md).
 
@@ -144,11 +147,11 @@ Quality report: [quality/REPORT.md]({REPO}/blob/main/quality/REPORT.md).
 
 ## Limitations
 
-- Only these 7 laws: no subordinate acts, no court practice.
+- Only these {len(laws)} laws: no subordinate acts, no court practice.
 - Consolidated versions can appear on matsne a few days after an amendment is adopted.
 - matsne's own typos are kept as published (listed in `quality/source-typos.json` in the repository).
 
-{LEGAL}
+{legal(len(laws))}
 
 {NOT_ADVICE}
 
@@ -160,7 +163,7 @@ Quality report: [quality/REPORT.md]({REPO}/blob/main/quality/REPORT.md).
 - Search model: [nkatsitadze/georgian-e5-small](https://huggingface.co/nkatsitadze/georgian-e5-small)
 """
     (out / "README.md").write_text(card, encoding="utf-8")
-    print(f"georgian-laws: {len(articles):,} articles, {len(chunks):,} chunks, 7 laws -> {out.relative_to(ROOT)}")
+    print(f"georgian-laws: {len(articles):,} articles, {len(chunks):,} chunks, {len(laws)} laws -> {out.relative_to(ROOT)}")
 
 
 def retrieval_release() -> None:
@@ -271,7 +274,7 @@ Scoring is per article (a hit is any part of a correct article). All runs, confi
 - Long articles are single documents here; models with a short input limit see only their beginning.
 - The snapshot is frozen: labels refer to the law versions above, not to later amendments.
 
-{LEGAL}
+{legal(7)}
 
 {NOT_ADVICE}
 

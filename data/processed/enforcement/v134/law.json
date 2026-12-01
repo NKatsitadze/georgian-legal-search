@@ -1,0 +1,44 @@
+{
+ "law_id": "enforcement",
+ "matsne_id": 18442,
+ "title": "სააღსრულებო წარმოებათა შესახებ",
+ "number": "1908",
+ "adopted": "16/04/1999",
+ "doc_type": "საქართველოს კანონი",
+ "registration_code": "070.000.000.05.001.000.518",
+ "version_label": "კონსოლიდირებული ვერსია (საბოლოო)",
+ "versions_count": 135,
+ "publication_date": "10/11/2026",
+ "publication_index": 134,
+ "pdf_path": "/ka/document/download/18442/134/ge/pdf",
+ "lost_force": false,
+ "unanchored_headings": [
+  "მუხლი 91^16. ფაქტების კონსტატაცია საჯარო ადგილებში"
+ ],
+ "doubtful_spaces": {
+  "dropped at edge": 1991,
+  "already spaced": 186,
+  "removed (no space in PDF)": 16,
+  "removed (next to punctuation)": 50,
+  "kept (space in PDF)": 3
+ },
+ "pending_without_open_bracket": [],
+ "title_lines": [
+  "სააღსრულებო წარმოებათა შესახებ",
+  "საქართველოს კანონი",
+  "სააღსრულებო წარმოებათა შესახებ"
+ ],
+ "closing_lines": [
+  "საქართველოს პრეზიდენტი ედუარდ შევარდნაძე.",
+  "თბილისი,",
+  "1999 წლის 16 აპრილი.",
+  "№1908-IIს"
+ ],
+ "raw_html": "20261201T194320Z_enforcement-18442_8f78d911.html",
+ "raw_html_sha256": "8f78d911441a3a18370274a6b373e344d23f7c73f7fc017e3816f26ba46056d1",
+ "raw_pdf": "20261201T194512Z_enforcement-18442-v134_025a312c.pdf",
+ "raw_pdf_sha256": "025a312c75e5cda9632d98f73b59e3889ff09493b80c8e8218c43ab5c41342f5",
+ "fetched_at": "2026-12-01T19:43:20.572564+00:00",
+ "parser_version": "0.1.2",
+ "embedding_model": "nkatsitadze/georgian-e5-small"
+}
