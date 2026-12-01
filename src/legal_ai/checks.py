@@ -166,6 +166,7 @@ def nothing_lost(doc: ParsedDoc) -> Check:
 TEXT_END = re.compile(r"[.;:»“”!?)]\s*$")
 PART_NUM = re.compile(r"^\s*(\d+)([¹²³⁴⁵⁶⁷⁸⁹⁰]*)\.\s")
 PART_RANGE = re.compile(r"^\s*(\d+)\s*[–-]\s*(\d+)\.")
+REMOVED_NO_DOT = re.compile(r"^\s*(\d+)()\s*\((?:ამოღებულია|ძალადაკარგულია)")  # "7 (ამოღებულია …)": Criminal Code 72
 
 
 def _lines(text: str) -> list[str]:
@@ -178,7 +179,7 @@ def _part_numbers(lines: list[str]) -> set[int]:
     for line in lines:
         if m := PART_RANGE.match(line):
             out |= set(range(int(m.group(1)), int(m.group(2)) + 1))
-        elif (m := PART_NUM.match(line)) and not m.group(2):
+        elif (m := PART_NUM.match(line) or REMOVED_NO_DOT.match(line)) and not m.group(2):
             out.add(int(m.group(1)))
     return out
 

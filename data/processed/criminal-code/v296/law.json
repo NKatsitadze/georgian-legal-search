@@ -1,0 +1,46 @@
+{
+ "law_id": "criminal-code",
+ "matsne_id": 16426,
+ "title": "საქართველოს სისხლის სამართლის კოდექსი",
+ "number": "2287",
+ "adopted": "22/07/1999",
+ "doc_type": "საქართველოს კანონი",
+ "registration_code": "080.000.000.05.001.000.648",
+ "version_label": "კონსოლიდირებული ვერსია (საბოლოო)",
+ "versions_count": 297,
+ "publication_date": "25/06/2026",
+ "publication_index": 296,
+ "pdf_path": "/ka/document/download/16426/296/ge/pdf",
+ "lost_force": false,
+ "unanchored_headings": [
+  "მუხლი 330^2. წვრთნის ჩატარება და ინსტრუქტაჟის გაწევა ტერორისტულისაქმიანობის განხ"
+ ],
+ "doubtful_spaces": {
+  "dropped at edge": 4157,
+  "already spaced": 1352,
+  "removed (no space in PDF)": 120,
+  "kept (PDF can't tell)": 36,
+  "removed (next to punctuation)": 47,
+  "kept (space in PDF)": 31
+ },
+ "pending_without_open_bracket": [],
+ "title_lines": [
+  "საქართველოს სისხლის სამართლის კოდექსი",
+  "საქართველოს კანონი",
+  "საქართველოს სისხლის სამართლის კოდექსი",
+  "ზოგადი ნაწილი"
+ ],
+ "closing_lines": [
+  "საქართველოს პრეზიდენტი ედუარდ შევარდნაძე",
+  "თბილისი,",
+  "1999 წლის 22 ივლისი.",
+  "№2287-რს"
+ ],
+ "raw_html": "20261201T203232Z_criminal-code-16426_ad7c3acc.html",
+ "raw_html_sha256": "ad7c3accc8d87d1a54a460c5e87f26d2a80f926cd126844dbde21451c5905137",
+ "raw_pdf": "20261201T203243Z_criminal-code-16426-v296_da55d49b.pdf",
+ "raw_pdf_sha256": "da55d49befca22cb85596f21323299685ee2000fadc07b6825b5c22b799562a4",
+ "fetched_at": "2026-12-01T20:32:32.586795+00:00",
+ "parser_version": "0.1.3",
+ "embedding_model": "nkatsitadze/georgian-e5-small"
+}

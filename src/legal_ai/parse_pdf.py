@@ -122,7 +122,10 @@ def _page_lines(page) -> tuple[list[tuple[str, float]], list[str]]:
         out = ""
         prev = None
         for w in row:
-            is_sup = w["text"].isdigit() and w["size"] < 0.88 * body and prev is not None and w["bottom"] < prev["bottom"] - 0.5
+            # (or a full-size digit raised well above the number it follows: Criminal Code "377" + raised "1")
+            is_sup = (w["text"].isdigit() and prev is not None and w["bottom"] < prev["bottom"] - 0.5
+                      and (w["size"] < 0.88 * body or (w["bottom"] < prev["bottom"] - 3
+                                                       and 0 <= w["x0"] - prev["x1"] < 1 and prev["text"][-1:].isdigit())))
             gap = (w["x0"] - prev["x1"]) if prev else 0
             if is_sup:
                 out += f"^{w['text']}"

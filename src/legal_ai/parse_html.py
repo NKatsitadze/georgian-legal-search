@@ -471,8 +471,13 @@ def parse_old_style(raw_html: str, matsne_id: int, spacing: PdfSpacing | None = 
                 continue
 
             cls = block.get("class") or ""
-            if (current is None and hierarchy and "sataurixml" in cls and not in_closing and pending is None
+            # A bare heading ("თავი XXXV") can also get its title from a centered paragraph ("კიბერდანაშაული") or
+            # a chapter-styled one without a link ("კარი მეხუთე" + "(ამოღებულია)"): Criminal Code.
+            centered = block.get("align") == "center" or re.search(r"text-align:\s*center", block.get("style") or "")
+            title_like = "sataurixml" in cls or (awaiting_title and (centered or cls in ("tavixml", "karixml")))
+            if (current is None and hierarchy and title_like and not in_closing and pending is None
                     and not is_footnote(text)):
+                awaiting_title = False
                 # the title of the chapter heading just above it ("თავი I" + "ზოგადი დებულებანი")
                 level, head = hierarchy[-1]
                 hierarchy[-1] = (level, f"{head}. {text}" if not head.endswith(".") else f"{head} {text}")
@@ -524,6 +529,13 @@ def parse_old_style(raw_html: str, matsne_id: int, spacing: PdfSpacing | None = 
                 own(current, block)
                 if block.tag == "tr":
                     current.has_table = True
+                # a court note and its citation on one line: "(ძალადაკარგულად იქნა ცნობილი …) - საქართველოს
+                # საკონსტიტუციო სასამართლოს 2021 წლის … ვებგვერდი, 19.07.2021წ." (Criminal Code 171)
+                both = re.match(r"^(\(.*\)\s*[-–])\s*(საქართველ.*)$", line)
+                if (both and is_footnote(both.group(2))
+                        and (COURT_NOTE.search(both.group(1)) or COURT_NOTE_VOID.search(both.group(1)))):
+                    current.amendment_refs.append(compact_numbers(both.group(2)))
+                    line = both.group(1)
                 if is_footnote(line):
                     current.amendment_refs.append(compact_numbers(line))
                 elif REMOVED_PART.match(line):
