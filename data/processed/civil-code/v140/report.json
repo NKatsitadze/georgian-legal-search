@@ -20,8 +20,12 @@
   "name": "No gaps in numbering",
   "passed": true,
   "summary": "articles 1–1520, 78 inserted (superscript)",
-  "details": [],
-  "flagged": []
+  "details": [
+   "flagged for the eye check: Art. 904: numbered parts look off (missing [1]): compare the parts with matsne"
+  ],
+  "flagged": [
+   "904"
+  ]
  },
  {
   "number": 4,
@@ -65,7 +69,7 @@
   "number": 6,
   "name": "Footnotes and removed items separated",
   "passed": true,
-  "summary": "871 footnotes and 18 removed items moved out of the article text; 1 Constitutional Court notes kept apart",
+  "summary": "871 footnotes and 18 removed items moved out of the article text; 4 Constitutional Court notes kept apart",
   "details": [],
   "flagged": []
  },

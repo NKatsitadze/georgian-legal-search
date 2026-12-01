@@ -30,8 +30,18 @@
   "name": "No gaps in numbering",
   "passed": true,
   "summary": "articles 1–314, 539 inserted (superscript)",
-  "details": [],
-  "flagged": []
+  "details": [
+   "flagged for the eye check: Art. 64¹: the text ends without punctuation: check the last sentence is complete and nothing (a note, a heading) is glued on",
+   "flagged for the eye check: Art. 86¹: the text ends without punctuation: check the last sentence is complete and nothing (a note, a heading) is glued on",
+   "flagged for the eye check: Art. 100²: the text ends without punctuation: check the last sentence is complete and nothing (a note, a heading) is glued on",
+   "flagged for the eye check: Art. 115¹: the text ends without punctuation: check the last sentence is complete and nothing (a note, a heading) is glued on"
+  ],
+  "flagged": [
+   "64¹",
+   "86¹",
+   "100²",
+   "115¹"
+  ]
  },
  {
   "number": 4,
@@ -136,11 +146,8 @@
   "number": 9,
   "name": "Changes since the previous version explained",
   "passed": true,
-  "summary": "3 added, 2 changed, 0 removed",
-  "details": [
-   "added: ['admin-offences-code:179.10', 'admin-offences-code:179.11', 'admin-offences-code:179.12']",
-   "changed: ['admin-offences-code:105.2', 'admin-offences-code:179.5']"
-  ],
+  "summary": "first version: nothing to compare",
+  "details": [],
   "flagged": []
  },
  {

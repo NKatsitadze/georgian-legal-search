@@ -69,8 +69,11 @@ def display_text(s: str) -> str:
 HIERARCHY_LEVELS = {"წიგნი": 0, "ნაწილი": 1, "კარი": 2, "თავი": 3, "ქვეთავი": 4, "განყოფილება": 4}
 HIERARCHY_HEAD = re.compile(r"^\[?\s*(" + "|".join(HIERARCHY_LEVELS) + r")\s+\S+")
 
-# Signature block at the end of a law ("საქართველოს პრეზიდენტი მ. სააკაშვილი", "თბილისი, …").
-CLOSING_START = re.compile(r"^(საქართველოს\s+პრეზიდენტი|საქართველოს\s+პარლამენტის\s+თავმჯდომარე)\b")
+# Signature block at the end of a law ("საქართველოს პრეზიდენტი მ. სააკაშვილი", "თბილისი, …"). Soviet-era laws
+# are signed by the Presidium of the Supreme Soviet (Admin Offences Code, 1984: "საქართველოს სსრ უმაღლესი საბჭოს
+# პრეზიდიუმის თავმჯდომარე პ. გილაშვილი"; found 2026-12-01 by the "ends without punctuation" flag).
+CLOSING_START = re.compile(r"^(საქართველოს\s+პრეზიდენტი|საქართველოს\s+პარლამენტის\s+თავმჯდომარე"
+                           r"|საქართველოს\s+სსრ\s+უმაღლესი\s+საბჭოს\s+პრეზიდიუმის\s+თავმჯდომარე)\b")
 
 # Amendment footnote, e.g.
 #   საქართველოს 2013 წლის 12 ივნისის ორგანული კანონი №729 – ვებგვერდი, 04.07.2013წ.
@@ -162,3 +165,9 @@ def parse_georgian_date(year: str, day: str, month_word: str) -> date | None:
 # e.g. Civil Code 185: "… (არაკონსტიტუციურად იქნა ცნობილი 185-ე მუხლის ის ნორმატიული შინაარსი, … ) -".
 # It is not law text: it is kept in `court_notes`.
 COURT_NOTE = re.compile(r"\s*\(((?:არაკონსტიტუციურად|საკონსტიტუციო\s+სასამართლოს)[^()]*(?:\([^()]*\)[^()]*)*)\)\s*[-–]?\s*$")
+# The same kind of note when the Court voided a part: Civil Code 254 "… (ძალადაკარგულად იქნა ცნობილი 254-ე
+# მუხლის მე-6 ნაწილი) -", 1290 and 1455 "(ძალადაკარგულია 1290-ე მუხლის ის ნორმატიული შინაარსი, …) -"
+# (found 2026-12-01 by the "ends without punctuation" flag). Words must follow directly and the line must end
+# in ") -": "(ძალადაკარგულია - 15.12.2022, №2400)" style markers are something else and must not match.
+COURT_NOTE_VOID = re.compile(
+    r"\s*\((ძალადაკარგულ(?:ად\s+იქნა\s+ცნობილი|ია)\s+(?![-–])[^()]*(?:\([^()]*\)[^()]*)*)\)\s*[-–]\s*$")

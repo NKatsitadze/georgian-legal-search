@@ -1,6 +1,6 @@
 # Quality report: საქართველოს სამოქალაქო კოდექსი
 
-- Source: matsne.gov.ge document 31702, version 140 (consolidated 25/06/2026), parser 0.1.0
+- Source: matsne.gov.ge document 31702, version 140 (consolidated 25/06/2026), parser 0.1.1
 - **Automatic checks: ALL PASSED**; eye check: passed
 
 | # | check | result | summary |
@@ -10,11 +10,15 @@
 | 3 | No gaps in numbering | ✅ pass | articles 1–1520, 78 inserted (superscript) |
 | 4 | Nothing lost | ✅ pass | 726,768 characters in the body; every line filed in one field; 0 anomalies |
 | 5 | Status markers | ✅ pass | 1413 in force, 185 repealed, 0 not yet in force; 18 removed parts; 20 pending blocks |
-| 6 | Footnotes and removed items separated | ✅ pass | 871 footnotes and 18 removed items moved out of the article text; 1 Constitutional Court notes kept apart |
+| 6 | Footnotes and removed items separated | ✅ pass | 871 footnotes and 18 removed items moved out of the article text; 4 Constitutional Court notes kept apart |
 | 7 | Clean characters | ✅ pass | NFC, no control/zero-width characters, no mixed-script words, no stray brackets, only expected punctuation, no spaces next to punctuation (text, titles, pending text, removed parts); 0 known source typos |
 | 8 | Chunks fit the search model | ✅ pass | 1467 chunks; tokens median 135, max 508 (limit 512); 48 articles split into several chunks |
 | 9 | Changes since the previous version explained | ✅ pass | first version: nothing to compare |
 | 10 | Checked by eye (manual) | ✅ pass | 10 sample articles listed in quality/eye-check/civil-code-v140.md; done |
+
+## 3. No gaps in numbering
+
+- flagged for the eye check: Art. 904: numbered parts look off (missing [1]): compare the parts with matsne
 
 ## 5. Status markers
 

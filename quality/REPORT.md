@@ -1,22 +1,22 @@
 # Quality report: Georgian laws dataset v0
 
-Generated 2026-11-25 by `uv run python -m legal_ai.quality_report` from the builds in
+Generated 2026-12-01 by `uv run python -m legal_ai.quality_report` from the builds in
 `data/processed/`. Each law also has its own detailed report (`data/processed/<law>/v<n>/report.md`).
 
 ## Result
 
-**All 10 checks pass for all 7 laws.** 3,294 articles (2,836 in force, 442 repealed, 16 that exist only as future text), 61 blocks of text not yet in force, 3,756 search chunks.
+**Automatic checks pass; eye checks pending for: admin-offences-code.** 3,297 articles (2,836 in force, 442 repealed, 19 that exist only as future text), 72 blocks of text not yet in force, 3,767 search chunks.
 
 | law | matsne ID | version used | consolidated | articles | in force | repealed | future only | pending blocks | removed parts | footnotes | chunks | checks |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | labor-code | 1155567 | 29 of 0–29 | 16/09/2026 | 93 | 88 | 5 | 0 | 0 | 5 | 120 | 111 | 10/10 |
 | tax-code | 1043717 | 248 of 0–248 | 28/10/2026 | 368 | 305 | 63 | 0 | 3 | 168 | 1,428 | 637 | 10/10 |
 | civil-code | 31702 | 140 of 0–140 | 25/06/2026 | 1,598 | 1,413 | 185 | 0 | 20 | 18 | 871 | 1,467 | 10/10 |
-| admin-offences-code | 28216 | 642 of 0–642 | 13/10/2026 | 850 | 653 | 181 | 16 | 38 | 117 | 3,826 | 1,020 | 10/10 |
+| admin-offences-code | 28216 | 643 of 0–643 | 25/11/2026 | 853 | 653 | 181 | 19 | 49 | 117 | 3,835 | 1,031 | 9/10 |
 | consumer-rights | 5420598 | 3 of 0–3 | 15/12/2023 | 39 | 39 | 0 | 0 | 0 | 0 | 8 | 64 | 10/10 |
 | personal-data | 5827307 | 9 of 0–9 | 10/06/2026 | 90 | 82 | 8 | 0 | 0 | 0 | 49 | 134 | 10/10 |
 | entrepreneurs | 5230186 | 13 of 0–13 | 26/11/2025 | 256 | 256 | 0 | 0 | 0 | 0 | 26 | 323 | 10/10 |
-| **total** | | | | **3,294** | **2,836** | **442** | **16** | **61** | **308** | **6,328** | **3,756** | |
+| **total** | | | | **3,297** | **2,836** | **442** | **19** | **72** | **308** | **6,337** | **3,767** | |
 
 All files were downloaded from matsne.gov.ge on 2026-11-24. "Future only" articles have no text in force yet; their future text is in `pending`. "Footnotes" are the notes naming the amending laws, kept out of the article text.
 
@@ -33,7 +33,7 @@ All files were downloaded from matsne.gov.ge on 2026-11-24. "Future only" articl
 | 7 | Clean characters | labor-code: ✅; tax-code: ✅; civil-code: ✅; admin-offences-code: ✅; consumer-rights: ✅; personal-data: ✅; entrepreneurs: ✅ |
 | 8 | Chunks fit the search model | labor-code: ✅; tax-code: ✅; civil-code: ✅; admin-offences-code: ✅; consumer-rights: ✅; personal-data: ✅; entrepreneurs: ✅ |
 | 9 | Changes since the previous version explained | labor-code: ✅; tax-code: ✅; civil-code: ✅; admin-offences-code: ✅; consumer-rights: ✅; personal-data: ✅; entrepreneurs: ✅ |
-| 10 | Checked by eye (manual) | labor-code: ✅; tax-code: ✅; civil-code: ✅; admin-offences-code: ✅; consumer-rights: ✅; personal-data: ✅; entrepreneurs: ✅ |
+| 10 | Checked by eye (manual) | labor-code: ✅; tax-code: ✅; civil-code: ✅; admin-offences-code: ⏳ pending; consumer-rights: ✅; personal-data: ✅; entrepreneurs: ✅ |
 
 What the main checks mean in practice:
 
@@ -41,17 +41,17 @@ What the main checks mean in practice:
   - labor-code: 93 articles in HTML, 93 in PDF; 0 with different text (PDF: 42 pages, 2 page-break repeats removed)
   - tax-code: 368 articles in HTML, 368 in PDF; 0 with different text (PDF: 211 pages, 5 page-break repeats removed)
   - civil-code: 1598 articles in HTML, 1598 in PDF; 0 with different text (PDF: 200 pages, 3 page-break repeats removed)
-  - admin-offences-code: 850 articles in HTML, 846 in PDF; 0 with different text (PDF: 303 pages, 17 page-break repeats removed)
+  - admin-offences-code: 853 articles in HTML, 846 in PDF; 0 with different text (PDF: 305 pages, 18 page-break repeats removed)
   - consumer-rights: 39 articles in HTML, 39 in PDF; 0 with different text (PDF: 25 pages, 0 page-break repeats removed)
   - personal-data: 90 articles in HTML, 90 in PDF; 0 with different text (PDF: 56 pages, 0 page-break repeats removed)
   - entrepreneurs: 256 articles in HTML, 256 in PDF; 0 with different text (PDF: 102 pages, 1 page-break repeats removed)
-  - Articles matched only loosely (same letters and digit counts, but the PDF reader placed a raised digit or a table cell differently): tax-code 6, admin-offences-code 5. All of them were put into the eye-check sample first.
-  - admin-offences-code has 4 fewer articles in the PDF count: new future articles that sit in one bracket with the article before them (e.g. 103³ and 103⁴) are read into that article's span by the PDF reader, and their text is compared there.
+  - Articles matched only loosely (same letters and digit counts, but the PDF reader placed a raised digit or a table cell differently): tax-code 6, admin-offences-code 7. All of them were put into the eye-check sample first.
+  - admin-offences-code has 7 fewer articles in the PDF count: new future articles that sit in one bracket with the article before them (e.g. 103³ and 103⁴) are read into that article's span by the PDF reader, and their text is compared there.
 - **Nothing lost (4).** Every line of the document body ends up in exactly one field (article text, title, footnotes, removed parts, pending text, closing block):
   - labor-code: 120,187 characters in the body; every line filed in one field; 0 anomalies
   - tax-code: 873,087 characters in the body; every line filed in one field; 0 anomalies
   - civil-code: 726,768 characters in the body; every line filed in one field; 0 anomalies
-  - admin-offences-code: 1,281,860 characters in the body; every line filed in one field; 0 anomalies
+  - admin-offences-code: 1,287,873 characters in the body; every line filed in one field; 0 anomalies
   - consumer-rights: 76,613 characters in the body; every line filed in one field; 0 anomalies
   - personal-data: 173,556 characters in the body; every line filed in one field; 0 anomalies
   - entrepreneurs: 329,925 characters in the body; every line filed in one field; 0 anomalies
@@ -67,7 +67,7 @@ Automatic checks compare our text with matsne's own HTML and PDF, so they cannot
 | labor-code | 20/20 | PASS | Nika, 2026-11-24 (all 20 articles fine, no notes) |
 | tax-code | 10/10 | PASS | Nika, 2026-11-24 (10/10 fine, on the review page) |
 | civil-code | 10/10 | PASS | Nika, 2026-11-24 (10/10 fine, on the review page; Art. 172 was flagged, then confirmed fine, see its notes) |
-| admin-offences-code | 10/10 | PASS | Nika, 2026-11-24 (10/10 fine, on the review page) |
+| admin-offences-code | 0/10 | (not | ## [ ] Art. 3. (ამოღებულია)  (repealed) |
 | consumer-rights | 10/10 | PASS | Nika, 2026-11-24 (10/10 fine, on the review page; quick check, about 1–2 s per article) |
 | personal-data | 10/10 | PASS | Nika, 2026-11-24 (10/10 fine, on the review page; quick check, about 3 s per article) |
 | entrepreneurs | 10/10 | PASS | Nika, 2026-11-24 (10/10 fine, on the review page; quick check, about 2 s per article) |

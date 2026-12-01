@@ -1,6 +1,6 @@
 # Quality report: საქართველოს საგადასახადო კოდექსი
 
-- Source: matsne.gov.ge document 1043717, version 248 (consolidated 28/10/2026), parser 0.1.0
+- Source: matsne.gov.ge document 1043717, version 248 (consolidated 28/10/2026), parser 0.1.1
 - **Automatic checks: ALL PASSED**; eye check: passed
 
 | # | check | result | summary |
@@ -19,6 +19,11 @@
 ## 2. HTML and PDF copies agree
 
 - tables with the same characters in a different reading order (allowed): ['101', '111', '188', '188¹', '197', '204']
+
+## 3. No gaps in numbering
+
+- flagged for the eye check: Art. 16: the text ends without punctuation: check the last sentence is complete and nothing (a note, a heading) is glued on
+- flagged for the eye check: Art. 275: the text ends without punctuation: check the last sentence is complete and nothing (a note, a heading) is glued on
 
 ## 5. Status markers
 

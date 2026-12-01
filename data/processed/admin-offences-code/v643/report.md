@@ -1,6 +1,6 @@
 # Quality report: საქართველოს ადმინისტრაციულ სამართალდარღვევათა კოდექსი
 
-- Source: matsne.gov.ge document 28216, version 643 (consolidated 25/11/2026), parser 0.1.0
+- Source: matsne.gov.ge document 28216, version 643 (consolidated 25/11/2026), parser 0.1.1
 - **Automatic checks: ALL PASSED**; eye check: not done yet
 
 | # | check | result | summary |
@@ -13,12 +13,19 @@
 | 6 | Footnotes and removed items separated | ✅ pass | 3835 footnotes and 117 removed items moved out of the article text; 0 Constitutional Court notes kept apart |
 | 7 | Clean characters | ✅ pass | NFC, no control/zero-width characters, no mixed-script words, no stray brackets, only expected punctuation, no spaces next to punctuation (text, titles, pending text, removed parts); 7 known source typos |
 | 8 | Chunks fit the search model | ✅ pass | 1031 chunks; tokens median 315, max 508 (limit 512); 160 articles split into several chunks |
-| 9 | Changes since the previous version explained | ✅ pass | 3 added, 2 changed, 0 removed |
+| 9 | Changes since the previous version explained | ✅ pass | first version: nothing to compare |
 | 10 | Checked by eye (manual) | ⏳ waiting | 10 sample articles listed in quality/eye-check/admin-offences-code-v643.md; waiting for a person to check |
 
 ## 2. HTML and PDF copies agree
 
 - same letters and digits, superscript placement differs in the PDF (allowed, added to the eye check): ['125', '125⁴', '208', '220', '239', '242', '261']
+
+## 3. No gaps in numbering
+
+- flagged for the eye check: Art. 64¹: the text ends without punctuation: check the last sentence is complete and nothing (a note, a heading) is glued on
+- flagged for the eye check: Art. 86¹: the text ends without punctuation: check the last sentence is complete and nothing (a note, a heading) is glued on
+- flagged for the eye check: Art. 100²: the text ends without punctuation: check the last sentence is complete and nothing (a note, a heading) is glued on
+- flagged for the eye check: Art. 115¹: the text ends without punctuation: check the last sentence is complete and nothing (a note, a heading) is glued on
 
 ## 5. Status markers
 
@@ -82,11 +89,6 @@
 - Art. 238: known source spacing kept as published: «ორგანო ( თანამდებობის»
 - Art. 239: known source spacing kept as published: «13² .»
 - Art. 239: known source spacing kept as published: «პირები .»
-
-## 9. Changes since the previous version explained
-
-- added: ['admin-offences-code:179.10', 'admin-offences-code:179.11', 'admin-offences-code:179.12']
-- changed: ['admin-offences-code:105.2', 'admin-offences-code:179.5']
 
 ## Doubtful spaces (decided with the PDF)
 

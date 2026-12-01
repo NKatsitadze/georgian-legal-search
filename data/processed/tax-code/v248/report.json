@@ -29,8 +29,14 @@
   "name": "No gaps in numbering",
   "passed": true,
   "summary": "articles 1–310, 58 inserted (superscript)",
-  "details": [],
-  "flagged": []
+  "details": [
+   "flagged for the eye check: Art. 16: the text ends without punctuation: check the last sentence is complete and nothing (a note, a heading) is glued on",
+   "flagged for the eye check: Art. 275: the text ends without punctuation: check the last sentence is complete and nothing (a note, a heading) is glued on"
+  ],
+  "flagged": [
+   "16",
+   "275"
+  ]
  },
  {
   "number": 4,
