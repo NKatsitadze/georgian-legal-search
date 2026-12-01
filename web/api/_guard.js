@@ -1,10 +1,12 @@
 // Checks shared by every server function: POST only, our own pages only, a per-visitor request limit, and a
 // valid Georgian question. Questions are never logged or stored.
-const PRODUCTION = "georgian-legal-ai-web.vercel.app";
+const PRODUCTION = "georgian-legal-search.vercel.app";
 
 function allowedHosts() {
   // Vercel sets these to the deployment's own hostnames, so preview deployments can call their own functions.
-  return [PRODUCTION, "localhost", process.env.VERCEL_URL, process.env.VERCEL_BRANCH_URL].filter(Boolean);
+  // VERCEL_PROJECT_PRODUCTION_URL is the project's production domain, which keeps working if the name changes.
+  return [PRODUCTION, "localhost", process.env.VERCEL_URL, process.env.VERCEL_BRANCH_URL,
+    process.env.VERCEL_PROJECT_PRODUCTION_URL].filter(Boolean);
 }
 
 function allowedOrigin(origin) {

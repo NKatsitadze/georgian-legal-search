@@ -1,5 +1,5 @@
 {
-  "name": "georgian-legal-ai-web",
+  "name": "georgian-legal-search-web",
   "private": true,
   "type": "module",
   "description": "Search site: static page + Vercel functions in api/ (rewrite, ask) over a Pinecone index.",

@@ -1,9 +1,10 @@
-# Georgian Legal AI
+# Georgian Legal Search
 
-An open, checked dataset of 7 Georgian laws, a public benchmark for Georgian legal search, and a search site
-built on them ([georgian-legal-ai-web.vercel.app](https://georgian-legal-ai-web.vercel.app)). The site finds the
-articles that answer a question asked in everyday Georgian and quotes the relevant sentences word for word; it
-shows what the law texts say and is not legal advice.
+Search Georgian law by asking in everyday Georgian, and get the answer as word-for-word quotes from the law,
+each one checked against the article text in code
+([georgian-legal-search.vercel.app](https://georgian-legal-search.vercel.app)). It shows what the law texts say
+and is not legal advice. The site is built on an open, checked dataset of 7 Georgian laws and a public benchmark
+for Georgian legal search, both published here.
 
 **Laws (official consolidated texts from [matsne.gov.ge](https://matsne.gov.ge)):** Labor Code, Tax Code,
 Civil Code, Code of Administrative Offences, Law on Consumer Rights Protection, Law on Personal Data
@@ -55,7 +56,7 @@ Building the laws (`uv run python -m legal_ai.build <law_id>`) downloads from ma
 
 - **Code:** MIT ([LICENSE](LICENSE)).
 - **Our own additions** (questions, answers, relevance labels, structure and metadata): CC BY 4.0. Please credit
-  "Georgian Legal AI (github.com/NKatsitadze/georgian-legal-ai)".
+  "Georgian Legal Search (github.com/NKatsitadze/georgian-legal-search)".
 - **The law texts** are not protected by copyright in Georgia (Law on Copyright and Neighbouring Rights,
   Art. 8(1)(a)). Source: Legislative Herald of Georgia, [matsne.gov.ge](https://matsne.gov.ge), which holds a
   database right (Art. 54); this project uses 7 laws, an insubstantial part (Art. 55(1)). If the Legislative
