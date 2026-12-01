@@ -5,7 +5,7 @@ and the plan was reviewed (2026-11-24). Phase 1 (the dataset) is done
 (2026-11-25): all 7 laws pass all 10 checks; see [DATASHEET.md](DATASHEET.md),
 [quality/REPORT.md](quality/REPORT.md) and [docs/matsne-structure.md](docs/matsne-structure.md). Phase 2: 298 verified test questions in `testset/questions.jsonl` (107 dev / 191 test); Phase 2 is done
 (Latin-script/typo subsets dropped: v1 expects Georgian script). Phase 3 (search) is done (2026-11-30): see
-`experiments/RESULTS-pooled.md`. Site: https://georgian-legal-search.vercel.app (Vercel, root `web`). Since
+`experiments/RESULTS-pooled.md`. Site: https://georgian-legal-search-web.vercel.app (Vercel, root `web`). Since
 2026-12-01 (plan: `~/.claude/plans/splendid-fluttering-cocoa.md`, results: `experiments/pinecone/RESULTS.md`):
 the browser embeds the question (e5-lite); `web/api/rewrite.js` (Haiku rewrite); `web/api/ask.js` streams
 Pinecone search (`_search.js`: dense + our BM25 as sparse vectors, RRF, date filter) → Haiku rerank of the top 50

@@ -1,6 +1,6 @@
 // Checks shared by every server function: POST only, our own pages only, a per-visitor request limit, and a
 // valid Georgian question. Questions are never logged or stored.
-const PRODUCTION = "georgian-legal-search.vercel.app";
+const PRODUCTION = "georgian-legal-search-web.vercel.app";
 
 function allowedHosts() {
   // Vercel sets these to the deployment's own hostnames, so preview deployments can call their own functions.
