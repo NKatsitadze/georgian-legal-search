@@ -30,7 +30,8 @@ from .textnorm import article_display, article_slug, display_text
 ROOT = Path(__file__).resolve().parents[2]
 PROCESSED = ROOT / "data" / "processed"
 EYE_CHECK_DIR = ROOT / "quality" / "eye-check"
-PARSER_VERSION = "0.1.0"
+PARSER_VERSION = "0.1.1"  # 0.1.1: Constitutional Court "void" notes (COURT_NOTE_VOID) leave the text;
+                          # Soviet-era signature blocks (CLOSING_START) go to closing_lines
 EMBEDDING_MODEL = "nkatsitadze/georgian-e5-small"
 
 
@@ -139,7 +140,13 @@ Checked by:
 """
 
 
-def pick_eye_check(law: Law, articles: list[dict], version: int, flagged: list[str] | None = None,
+LOOSE_PDF_MATCH = ("the PDF cross-check only matched it loosely (a table, or superscript digits in a different "
+                   "order): compare the numbers carefully, e.g. 125² vs 125")
+MAX_FLAGGED = 6  # flagged articles in the sample; any others are listed as optional, so a noisy rule can't
+                 # turn one eye check into dozens of articles
+
+
+def pick_eye_check(law: Law, articles: list[dict], version: int, flagged: list[tuple[str, str]] | None = None,
                    n: int = 10) -> list[tuple[dict, str]]:
     """About 10 articles where a person adds the most: risky ones first, random ones only to fill up.
 
@@ -157,9 +164,9 @@ def pick_eye_check(law: Law, articles: list[dict], version: int, flagged: list[s
                 k -= 1
 
     by_number = {a["number_display"]: a for a in articles}
-    take([by_number[x] for x in (flagged or []) if x in by_number], 3,
-         "the PDF cross-check only matched it loosely (a table, or superscript digits in a different order): "
-         "compare the numbers carefully, e.g. 125² vs 125")
+    for number, why in (flagged or [])[:MAX_FLAGGED]:  # flagged by an automatic check: these come first
+        if number in by_number:
+            take([by_number[number]], 1, why)
     take([a for a in articles if a["pending"] or a["status"] == "pending"], 3,
          "has text that takes effect later (yellow on matsne): check the date, and that the future text is "
          "under \"Pending\", not in the current text")
@@ -181,7 +188,7 @@ def pick_eye_check(law: Law, articles: list[dict], version: int, flagged: list[s
 
 
 def eye_check_sample(law: Law, articles: list[dict], version: int, n: int = 10,
-                     flagged: list[str] | None = None) -> tuple[Path, bool | None]:
+                     flagged: list[tuple[str, str]] | None = None) -> tuple[Path, bool | None]:
     """Write (or read the verdict of) the eye-check file for one law version."""
     path = EYE_CHECK_DIR / f"{law.law_id}-v{version}.md"
     if path.exists():  # keep the reviewer's work; read the verdict
@@ -195,7 +202,8 @@ def eye_check_sample(law: Law, articles: list[dict], version: int, n: int = 10,
         return sum(1 for p in a["text"].split("\n") if re.match(r"^\d+[¹²³⁴⁵⁶⁷⁸⁹]*\.", p))
 
     lines = [EYE_CHECK_INTRO.format(title=law.title, version=version)]
-    for a, why in pick_eye_check(law, articles, version, flagged, n):
+    sample = pick_eye_check(law, articles, version, flagged, n)
+    for a, why in sample:
         counts = f"{parts(a)} numbered parts, {items(a)} lettered items" if a["text"] else "no text"
         lines += [f"## [ ] Art. {a['number_display']}. {a['title']}  ({a['status']})", "",
                   f"- Look at: {why}", f"- Ours has: {counts}",
@@ -206,6 +214,14 @@ def eye_check_sample(law: Law, articles: list[dict], version: int, n: int = 10,
         for p in a["pending"]:
             lines += ["", f"Pending from {p['effective_from']}:", "```", p["text"], "```"]
         lines += ["", "Notes:", ""]
+    in_sample = {a["number_display"] for a, _ in sample}
+    by_number = {a["number_display"]: a for a in articles}
+    extra = [(x, why) for x, why in (flagged or []) if x not in in_sample and x in by_number]
+    if extra:
+        lines += ["## Also flagged (optional)", "",
+                  "More articles an automatic check flagged. Not part of the result; look if you have time.", ""]
+        lines += [f"- Art. {x}: {why} ({by_number[x]['source_url']})" for x, why in extra]
+        lines.append("")
     EYE_CHECK_DIR.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return path, None
@@ -267,14 +283,19 @@ def build(law_id: str) -> bool:
                 if prev_dirs else None)
 
     agree = checks.html_pdf_agree(doc, pdf)
-    eye_path, eye_done = eye_check_sample(law, articles, version, flagged=agree.flagged)
+    numbering = checks.numbering(doc)
+    text_flags = checks.text_flags(articles)  # shapes that are usually mistakes: shown under check 3
+    numbering.flagged = [x for x, _ in text_flags]
+    numbering.details += [f"flagged for the eye check: Art. {x}: {why}" for x, why in text_flags]
+    flagged = [(x, LOOSE_PDF_MATCH) for x in agree.flagged] + text_flags
+    eye_path, eye_done = eye_check_sample(law, articles, version, flagged=flagged)
     results = [
         checks.right_document(law, doc, int(re.search(r"/(\d+)/ge/pdf", pdf_row["url"]).group(1))),
         agree,
-        checks.numbering(doc),
+        numbering,
         checks.nothing_lost(doc),
-        checks.status_markers(doc),
-        checks.footnotes_separated(doc),
+        checks.status_markers(doc, articles),
+        checks.footnotes_separated(doc, articles),
         checks.clean_characters(doc, _known_typos(law_id, version)),
         checks.chunk_limits(articles, chunks, MAX_TOKENS),
         checks.version_changes(previous, articles),

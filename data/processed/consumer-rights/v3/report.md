@@ -1,6 +1,6 @@
 # Quality report: მომხმარებლის უფლებების დაცვის შესახებ
 
-- Source: matsne.gov.ge document 5420598, version 3 (consolidated 15/12/2023), parser 0.1.0
+- Source: matsne.gov.ge document 5420598, version 3 (consolidated 15/12/2023), parser 0.1.1
 - **Automatic checks: ALL PASSED**; eye check: passed
 
 | # | check | result | summary |

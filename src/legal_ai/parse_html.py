@@ -18,7 +18,7 @@ from collections import Counter
 
 from .spacing import MARK, PdfSpacing, resolve
 from .textnorm import (
-    ARTICLE_HEAD, CLOSING_START, COURT_NOTE, FOOTNOTE_LIKE, compact_numbers, is_footnote, HIERARCHY_HEAD, HIERARCHY_LEVELS, PENDING_END,
+    ARTICLE_HEAD, CLOSING_START, COURT_NOTE, COURT_NOTE_VOID, FOOTNOTE_LIKE, compact_numbers, is_footnote, HIERARCHY_HEAD, HIERARCHY_LEVELS, PENDING_END,
     REMOVED_PART, REPEALED_TITLE, REPEALED_WORDS, article_display, article_key, clean, parse_georgian_date,
 )
 
@@ -527,7 +527,7 @@ def parse_old_style(raw_html: str, matsne_id: int, spacing: PdfSpacing | None = 
                 else:
                     if FOOTNOTE_LIKE.search(line):
                         anomalies.append(f"footnote-like line kept as text in {current.key}: {line[:100]}")
-                    note = COURT_NOTE.search(line)
+                    note = COURT_NOTE.search(line) or COURT_NOTE_VOID.search(line)
                     if note:
                         current.court_notes.append(note.group(1).strip())
                         line = line[:note.start()].rstrip()

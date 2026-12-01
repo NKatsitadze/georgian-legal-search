@@ -1,6 +1,6 @@
 # Quality report: მეწარმეთა შესახებ
 
-- Source: matsne.gov.ge document 5230186, version 13 (consolidated 26/11/2025), parser 0.1.0
+- Source: matsne.gov.ge document 5230186, version 13 (consolidated 26/11/2025), parser 0.1.1
 - **Automatic checks: ALL PASSED**; eye check: passed
 
 | # | check | result | summary |
@@ -15,6 +15,11 @@
 | 8 | Chunks fit the search model | ✅ pass | 323 chunks; tokens median 280, max 508 (limit 512); 48 articles split into several chunks |
 | 9 | Changes since the previous version explained | ✅ pass | first version: nothing to compare |
 | 10 | Checked by eye (manual) | ✅ pass | 10 sample articles listed in quality/eye-check/entrepreneurs-v13.md; done |
+
+## 3. No gaps in numbering
+
+- flagged for the eye check: Art. 5: the text ends without punctuation: check the last sentence is complete and nothing (a note, a heading) is glued on
+- flagged for the eye check: Art. 25: the text ends without punctuation: check the last sentence is complete and nothing (a note, a heading) is glued on
 
 ## 5. Status markers
 

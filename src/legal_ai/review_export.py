@@ -17,7 +17,8 @@ from pathlib import Path
 
 import lxml.html
 
-from .build import EYE_CHECK_DIR, PROCESSED, ROOT, eye_check_sample, pick_eye_check
+from . import checks
+from .build import EYE_CHECK_DIR, LOOSE_PDF_MATCH, PROCESSED, ROOT, eye_check_sample, pick_eye_check
 from .laws import LAWS
 from .matsne import RAW_DIR
 from .parse_html import parse_old_style
@@ -65,7 +66,8 @@ def export(law_ids: list[str]) -> None:
         meta = json.loads((d / "law.json").read_text(encoding="utf-8"))
         articles = [json.loads(x) for x in (d / "articles.jsonl").read_text(encoding="utf-8").splitlines()]
         report = json.loads((d / "report.json").read_text(encoding="utf-8"))
-        flagged = next(c.get("flagged", []) for c in report if c["number"] == 2)
+        loose = next(c.get("flagged", []) for c in report if c["number"] == 2)
+        flagged = [(x, LOOSE_PDF_MATCH) for x in loose] + checks.text_flags(articles)  # same order as build
 
         md = EYE_CHECK_DIR / f"{law_id}-v{version}.md"
         if md.exists() and not re.search(r"^Result:\s*(PASS|FAIL)", md.read_text(encoding="utf-8"), re.M):

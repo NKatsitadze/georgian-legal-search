@@ -35,11 +35,11 @@
   "1997 წლის 26 ივნისი.",
   "№786-IIს"
  ],
- "raw_html": "20261124T153904Z_civil-code-31702_34f8c03d.html",
- "raw_html_sha256": "34f8c03db72209c8b261c06e8ae7424cd00dd27167b65f0179a5f94fb8f1f904",
+ "raw_html": "20261130T140859Z_civil-code-31702_84fbd4b0.html",
+ "raw_html_sha256": "84fbd4b08ce1bfc1ad72701b641320dd9ef83ab31475ea919d1d75a4dd656cb0",
  "raw_pdf": "20261124T175701Z_civil-code-31702-v140_d9fa2d36.pdf",
  "raw_pdf_sha256": "d9fa2d36a85eecc0cb06b0f1a09fa8d30d91ee166e00080d222d13b2220fb9be",
- "fetched_at": "2026-11-24T15:39:04.275102+00:00",
- "parser_version": "0.1.0",
+ "fetched_at": "2026-11-30T14:08:59.270527+00:00",
+ "parser_version": "0.1.1",
  "embedding_model": "nkatsitadze/georgian-e5-small"
 }

@@ -55,6 +55,9 @@ def collect() -> list[dict]:
         meta = json.loads((d / "law.json").read_text(encoding="utf-8"))
         arts, chunks = _jsonl(d / "articles.jsonl"), _jsonl(d / "chunks.jsonl")
         checks = json.loads((d / "report.json").read_text(encoding="utf-8"))
+        eye = _eye(law_id, meta["publication_index"])
+        # The eye check (10) is done after the build, so report.json can hold None; the file has the verdict.
+        checks[-1]["passed"] = {"PASS": True, "FAIL": False}.get(eye["result"])
         status = Counter(a["status"] for a in arts)
         tokens = [c["token_count"] for c in chunks]
         rows.append({
@@ -71,8 +74,9 @@ def collect() -> list[dict]:
             "chars": sum(len(a["text"]) for a in arts),
             "chunks": len(chunks), "pending_chunks": sum(c["status"] == "pending" for c in chunks),
             "tok_median": int(statistics.median(tokens)), "tok_max": max(tokens),
-            "checks": checks, "passed": sum(c["passed"] for c in checks),
-            "eye": _eye(law_id, meta["publication_index"]),
+            "checks": checks, "passed": sum(c["passed"] is True for c in checks),
+            "failed": sum(c["passed"] is False for c in checks), "pending": sum(c["passed"] is None for c in checks),
+            "eye": eye,
         })
     return rows
 
@@ -93,7 +97,10 @@ def render(rows: list[dict]) -> str:
         "",
         "## Result",
         "",
-        ("**All 10 checks pass for all 7 laws.**" if all_ok else "**Some checks fail: not releasable.**")
+        (f"**All {len(rows[0]['checks'])} checks pass for all {len(rows)} laws.**" if all_ok
+         else "**Some checks fail: not releasable.**" if any(r["failed"] for r in rows)
+         else "**Automatic checks pass; eye checks pending for: "
+              + ", ".join(r["law_id"] for r in rows if r["pending"]) + ".**")
         + f" {_fmt(total('articles'))} articles ({_fmt(total('in_force'))} in force, "
         f"{_fmt(total('repealed'))} repealed, {total('future_only')} that exist only as future text), "
         f"{total('pending_blocks')} blocks of text not yet in force, {_fmt(total('chunks'))} search chunks.",
@@ -122,7 +129,8 @@ def render(rows: list[dict]) -> str:
         "|---|---|---|",
     ]
     for i, c in enumerate(rows[0]["checks"]):
-        per = "; ".join(f"{r['law_id']}: {'✅' if r['checks'][i]['passed'] else '❌'}" for r in rows)
+        mark = {True: "✅", False: "❌", None: "⏳ pending"}
+        per = "; ".join(f"{r['law_id']}: {mark[r['checks'][i]['passed']]}" for r in rows)
         L.append(f"| {c['number']} | {c['name']} | {per} |")
     L += [
         "",
@@ -270,8 +278,10 @@ def render(rows: list[dict]) -> str:
 def main() -> None:
     rows = collect()
     OUT.write_text(render(rows), encoding="utf-8")
-    bad = [r["law_id"] for r in rows if r["passed"] != len(r["checks"])]
-    print(f"→ {OUT.relative_to(ROOT)}" + (f"; FAILING: {', '.join(bad)}" if bad else "; all checks pass"))
+    bad = [r["law_id"] for r in rows if r["failed"]]
+    pending = [r["law_id"] for r in rows if r["pending"]]
+    print(f"→ {OUT.relative_to(ROOT)}" + (f"; FAILING: {', '.join(bad)}" if bad else "; no failing checks")
+          + (f"; eye check pending: {', '.join(pending)}" if pending else ""))
     sys.exit(1 if bad else 0)
 
 

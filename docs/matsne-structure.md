@@ -171,6 +171,17 @@ The agents drafting questions read hundreds of articles closely and flagged odd 
   "ძალადაკარგულად" ("ანდერძის ძალადაკარგულად გამოცხადების საფუძვლები", Civil 1402): matching the word anywhere
   wrongly repealed 3 Civil Code articles.
 
+## Learned from the pattern checks (2026-12-01)
+The new "ends without punctuation" flag (check 3) found two things both matsne copies share, so the
+HTML-vs-PDF comparison could never see them:
+- **Constitutional Court notes also start with "ძალადაკარგულ…"**, not only "არაკონსტიტუციურად"/"საკონსტიტუციო
+  სასამართლოს": Civil 254 "(ძალადაკარგულად იქნა ცნობილი 254-ე მუხლის მე-6 ნაწილი) -", Civil 1290 and 1455
+  "(ძალადაკარგულია … ნორმატიული შინაარსი …) -". They now go to `court_notes` (`COURT_NOTE_VOID`). Words follow
+  the opening word and the line ends in ") -"; "(ძალადაკარგულია - date, №…)" markers are something else.
+- **Soviet-era signature blocks**: the 1984 Administrative Offences Code ends with "საქართველოს სსრ უმაღლესი
+  საბჭოს პრეზიდიუმის თავმჯდომარე პ. გილაშვილი … თბილისი, 1984 წლის 15 დეკემბერი. №161", which was glued to
+  Art. 314. Now part of `CLOSING_START`.
+
 ## Still to look at (when the parser meets them)
 - Tables (Tax Code has 406 table rows).
 - Repealed articles (ძალადაკარგულია) and removed parts (ამოღებულია): exact wording and layout.
