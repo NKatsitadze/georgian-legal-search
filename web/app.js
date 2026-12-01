@@ -2,6 +2,10 @@
 // the server (api/ask.js, over Pinecone), together with the AI rewrite (api/rewrite.js).
 const TRANSFORMERS = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2";
 const SHOW = 10; // articles per search
+// Shown before "show more". Dev questions (Haiku reranking): the first correct article is in the top 5 for 95%
+// of them and in the top 10 for 98%, so 6-10 stay one click away instead of being cut.
+const FIRST = 5;
+let expanded = false; // the visitor opened articles 6-10 for this search (kept when the reranked list replaces it)
 const EXAMPLES = [
   "რამდენი დღით ადრე უნდა გამაფრთხილოს დამსაქმებელმა გათავისუფლებამდე?",
   "რამდენი დღე შვებულება მეკუთვნის წელიწადში?",
@@ -110,6 +114,7 @@ async function search(q) {
     return;
   }
   $("#go").disabled = true;
+  expanded = false;
   $("#answer").hidden = true; $("#answer").replaceChildren();
   const rewriting = getRewrite(q); // runs while the page prepares its own search
   try {
@@ -145,6 +150,7 @@ function render(q, hits, rw, reranked = false) {
     box.append(p);
   }
   box.append(el("p", "more", (reranked ? "მუხლები დაალაგა Claude-მა: პირველი ყველაზე მეტად პასუხობს შეკითხვას. " : "ყველაზე შესაბამისი მუხლები, პირველი ყველაზე ახლოს არის შეკითხვასთან. ") + "წაიკითხეთ სრული ტექსტი: ერთი მუხლი შეიძლება სხვას მიუთითებდეს."));
+  const extra = [];
   for (const h of hits) {
     const { article: aid, header, text, status, from } = h;
     const law = lawById[h.law] || lawById[aid.split(":")[0]];
@@ -168,7 +174,14 @@ function render(q, hits, rw, reranked = false) {
     const src = el("a", null, "matsne-ზე ↗"); src.href = law.url; src.target = "_blank"; src.rel = "noopener";
     act.append(open, src);
     card.append(act);
+    if (box.querySelectorAll(".hit").length >= FIRST) { card.hidden = !expanded; extra.push(card); }
     box.append(card);
+  }
+  if (extra.length && !expanded) {
+    const more = el("button", "show-more", `კიდევ ${extra.length} მუხლის ნახვა`); more.type = "button";
+    more.onclick = () => { expanded = true; extra.forEach((c) => { c.hidden = false; }); more.remove();
+      const h = extra[0].querySelector("h3"); h.tabIndex = -1; h.focus(); }; // keyboard users land on article 6
+    box.append(more);
   }
 }
 
