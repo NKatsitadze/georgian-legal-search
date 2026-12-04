@@ -1,0 +1,90 @@
+[
+ {
+  "number": 1,
+  "name": "Right document",
+  "passed": true,
+  "summary": "საქართველოს კანონი №2181, version 45 of 46 (17/12/2025)",
+  "details": [],
+  "flagged": []
+ },
+ {
+  "number": 2,
+  "name": "HTML and PDF copies agree",
+  "passed": true,
+  "summary": "235 articles in HTML, 235 in PDF; 0 with different text (PDF: 43 pages, 2 page-break repeats removed)",
+  "details": [],
+  "flagged": []
+ },
+ {
+  "number": 3,
+  "name": "No gaps in numbering",
+  "passed": true,
+  "summary": "articles 1–220, 15 inserted (superscript)",
+  "details": [
+   "flagged for the eye check: Art. 93: numbered parts look off (missing [2]): compare the parts with matsne",
+   "flagged for the eye check: Art. 165: numbered parts look off (missing [5]): compare the parts with matsne"
+  ],
+  "flagged": [
+   "93",
+   "165"
+  ]
+ },
+ {
+  "number": 4,
+  "name": "Nothing lost",
+  "passed": true,
+  "summary": "167,915 characters in the body; every line filed in one field; 0 anomalies",
+  "details": [],
+  "flagged": []
+ },
+ {
+  "number": 5,
+  "name": "Status markers",
+  "passed": true,
+  "summary": "185 in force, 50 repealed, 0 not yet in force; 10 removed parts; 0 pending blocks",
+  "details": [
+   "repealed: 39, 43, 45, 46, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 205, 206, 210, 211, 212, 213, 214, 215, 216, 217"
+  ],
+  "flagged": []
+ },
+ {
+  "number": 6,
+  "name": "Footnotes and removed items separated",
+  "passed": true,
+  "summary": "298 footnotes and 10 removed items moved out of the article text; 0 Constitutional Court notes kept apart",
+  "details": [],
+  "flagged": []
+ },
+ {
+  "number": 7,
+  "name": "Clean characters",
+  "passed": true,
+  "summary": "NFC, no control/zero-width characters, no mixed-script words, no stray brackets, only expected punctuation, no spaces next to punctuation (text, titles, pending text, removed parts); 0 known source typos",
+  "details": [],
+  "flagged": []
+ },
+ {
+  "number": 8,
+  "name": "Chunks fit the search model",
+  "passed": true,
+  "summary": "192 chunks; tokens median 159, max 504 (limit 512); 6 articles split into several chunks",
+  "details": [],
+  "flagged": []
+ },
+ {
+  "number": 9,
+  "name": "Changes since the previous version explained",
+  "passed": true,
+  "summary": "first version: nothing to compare",
+  "details": [],
+  "flagged": []
+ },
+ {
+  "number": 10,
+  "name": "Checked by eye (manual)",
+  "passed": null,
+  "summary": "10 sample articles listed in quality/eye-check/general-admin-code-v45.md; waiting for a person to check",
+  "details": [],
+  "flagged": []
+ }
+]

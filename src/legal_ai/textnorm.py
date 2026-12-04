@@ -76,7 +76,10 @@ HIERARCHY_HEAD = re.compile(r"^\[?\s*(" + "|".join(HIERARCHY_LEVELS) + r")\s+\S+
 # are signed by the Presidium of the Supreme Soviet (Admin Offences Code, 1984: "საქართველოს სსრ უმაღლესი საბჭოს
 # პრეზიდიუმის თავმჯდომარე პ. გილაშვილი"; found 2026-12-01 by the "ends without punctuation" flag).
 CLOSING_START = re.compile(r"^(საქართველოს\s+პრეზიდენტი|საქართველოს\s+პარლამენტის\s+თავმჯდომარე"
-                           r"|საქართველოს\s+სსრ\s+უმაღლესი\s+საბჭოს\s+პრეზიდიუმის\s+თავმჯდომარე)\b")
+                           r"|საქართველოს\s+სსრ\s+უმაღლესი\s+საბჭოს\s+პრეზიდიუმის\s+თავმჯდომარე)\b"
+                           # only a name may follow: "საქართველოს პრეზიდენტი და საქართველოს პრემიერ-მინისტრი
+                           # უფლებამოსილი არიან …" is law text (General Administrative Code Art. 160)
+                           r"(?=.{0,50}$)")
 
 # Amendment footnote, e.g.
 #   საქართველოს 2013 წლის 12 ივნისის ორგანული კანონი №729 – ვებგვერდი, 04.07.2013წ.

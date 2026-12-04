@@ -1,0 +1,42 @@
+{
+ "law_id": "general-admin-code",
+ "matsne_id": 16270,
+ "title": "საქართველოს ზოგადი ადმინისტრაციული კოდექსი",
+ "number": "2181",
+ "adopted": "25/06/1999",
+ "doc_type": "საქართველოს კანონი",
+ "registration_code": "020.000.000.05.001.000.616",
+ "version_label": "კონსოლიდირებული ვერსია (საბოლოო)",
+ "versions_count": 46,
+ "publication_date": "17/12/2025",
+ "publication_index": 45,
+ "pdf_path": "/ka/document/download/16270/45/ge/pdf",
+ "lost_force": false,
+ "unanchored_headings": [],
+ "doubtful_spaces": {
+  "dropped at edge": 1262,
+  "already spaced": 87,
+  "removed (no space in PDF)": 18,
+  "kept (space in PDF)": 44,
+  "kept (PDF can't tell)": 5,
+  "removed (next to punctuation)": 16
+ },
+ "pending_without_open_bracket": [],
+ "title_lines": [
+  "საქართველოს კანონი",
+  "საქართველოს ზოგადი ადმინისტრაციული კოდექსი"
+ ],
+ "closing_lines": [
+  "საქართველოს პრეზიდენტი ედუარდ შევარდნაძე.",
+  "თბილისი,",
+  "1999 წლის 25 ივნისი.",
+  "№2181–IIს"
+ ],
+ "raw_html": "20261204T140722Z_general-admin-code-16270_803607f3.html",
+ "raw_html_sha256": "803607f39feb816e4a3dbba17f6380cdbfcc1981c498594ae3508fc9ea32cf96",
+ "raw_pdf": "20261204T140734Z_general-admin-code-16270-v45_03194521.pdf",
+ "raw_pdf_sha256": "031945213611417d467c3099f2fc9a58be5581d9ec9015fb9a1746da2bb223d6",
+ "fetched_at": "2026-12-04T14:07:22.976841+00:00",
+ "parser_version": "0.1.6",
+ "embedding_model": "nkatsitadze/georgian-e5-small"
+}
