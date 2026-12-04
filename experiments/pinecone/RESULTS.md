@@ -282,3 +282,22 @@ dev (85 questions), cached rewrites
 |---|---|---|---|---|---|
 | pinecone original | 0.547 | 0.718 | 0.771 | 0.551 | 0.753 |
 | pinecone both_rw2x | 0.692 | 0.812 | 0.900 | 0.706 | 0.859 |
+
+## Pinecone search (2026-12-04 17:58), before the Civil Procedure Code (5,693 records)
+
+dev (85 questions), cached rewrites
+| search | nDCG@10 | hit@5 | recall@20 | nDCG@10 pooled | hit@5 pooled |
+|---|---|---|---|---|---|
+| pinecone original | 0.547 | 0.718 | 0.771 | 0.551 | 0.753 |
+| pinecone both_rw2x | 0.692 | 0.812 | 0.900 | 0.706 | 0.859 |
+
+## Pinecone search (2026-12-04 18:00), after the Civil Procedure Code and the parser 0.1.5 fixes (6,395 records)
+
+nDCG@10 0.692 -> 0.698, hit@5 0.812 -> 0.824, recall@20 unchanged; no dev question has a Civil Procedure article above its
+gold (the gain comes from the re-chunked Criminal Code/Criminal Procedure and the fixed texts)
+
+dev (85 questions), cached rewrites
+| search | nDCG@10 | hit@5 | recall@20 | nDCG@10 pooled | hit@5 pooled |
+|---|---|---|---|---|---|
+| pinecone original | 0.540 | 0.706 | 0.782 | 0.540 | 0.741 |
+| pinecone both_rw2x | 0.698 | 0.824 | 0.900 | 0.711 | 0.871 |

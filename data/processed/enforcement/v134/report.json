@@ -27,11 +27,9 @@
   "passed": true,
   "summary": "articles 1–114, 116 inserted (superscript)",
   "details": [
-   "flagged for the eye check: Art. 2¹: the text ends without punctuation: check the last sentence is complete and nothing (a note, a heading) is glued on",
    "flagged for the eye check: Art. 90¹: the text ends without punctuation: check the last sentence is complete and nothing (a note, a heading) is glued on"
   ],
   "flagged": [
-   "2¹",
    "90¹"
   ]
  },
@@ -39,7 +37,7 @@
   "number": 4,
   "name": "Nothing lost",
   "passed": true,
-  "summary": "341,802 characters in the body; every line filed in one field; 0 anomalies",
+  "summary": "341,808 characters in the body; every line filed in one field; 0 anomalies",
   "details": [],
   "flagged": []
  },
@@ -57,7 +55,7 @@
   "number": 6,
   "name": "Footnotes and removed items separated",
   "passed": true,
-  "summary": "885 footnotes and 47 removed items moved out of the article text; 4 Constitutional Court notes kept apart",
+  "summary": "886 footnotes and 47 removed items moved out of the article text; 4 Constitutional Court notes kept apart",
   "details": [],
   "flagged": []
  },

@@ -70,5 +70,14 @@
     "article": "38",
     "text": "თავისუფლდება :",
     "reason": "space before/after punctuation in matsne's own text (HTML and PDF); kept as published"
+  },
+  {
+    "law_id": "civil-procedure",
+    "versions": [
+      178
+    ],
+    "article": "153",
+    "text": "მოწმე უპასუხებს: “დიახ, ვადასტურებ”.",
+    "reason": "English quotes “…” instead of Georgian „…“ in matsne's text (HTML and PDF); kept as published"
   }
 ]

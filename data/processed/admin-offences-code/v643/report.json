@@ -46,7 +46,7 @@
   "number": 4,
   "name": "Nothing lost",
   "passed": true,
-  "summary": "1,287,873 characters in the body; every line filed in one field; 0 anomalies",
+  "summary": "1,288,350 characters in the body; every line filed in one field; 0 anomalies",
   "details": [],
   "flagged": []
  },
@@ -121,14 +121,13 @@
   "number": 7,
   "name": "Clean characters",
   "passed": true,
-  "summary": "NFC, no control/zero-width characters, no mixed-script words, no stray brackets, only expected punctuation, no spaces next to punctuation (text, titles, pending text, removed parts); 7 known source typos",
+  "summary": "NFC, no control/zero-width characters, no mixed-script words, no stray brackets, only expected punctuation, no spaces next to punctuation (text, titles, pending text, removed parts); 6 known source typos",
   "details": [
    "Art. 47: known source spacing kept as published: «( ამოღებულია )»",
    "Art. 47: known source spacing kept as published: «( ამოღებულია )»",
    "Art. 51²: known source typo kept as published: «მოხსნa» (Latin 'a' instead of Georgian 'ა' in matsne's text (HTML and PDF); kept as published, not corrected)",
    "Art. 125³: known source spacing kept as published: «შენიშვნა :»",
    "Art. 238: known source spacing kept as published: «ორგანო ( თანამდებობის»",
-   "Art. 239: known source spacing kept as published: «13² .»",
    "Art. 239: known source spacing kept as published: «პირები .»"
   ],
   "flagged": []

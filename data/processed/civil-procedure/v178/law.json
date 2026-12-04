@@ -1,0 +1,304 @@
+{
+ "law_id": "civil-procedure",
+ "matsne_id": 29962,
+ "title": "საქართველოს სამოქალაქო საპროცესო კოდექსი",
+ "number": "1106",
+ "adopted": "14/11/1997",
+ "doc_type": "საქართველოს კანონი",
+ "registration_code": "060.000.000.05.001.000.301",
+ "version_label": "კონსოლიდირებული ვერსია (საბოლოო)",
+ "versions_count": 179,
+ "publication_date": "24/06/2026",
+ "publication_index": 178,
+ "pdf_path": "/ka/document/download/29962/178/ge/pdf",
+ "lost_force": false,
+ "unanchored_headings": [
+  "მუხლი 289. ოქმის შედგენისა და გაფორმების წესი",
+  "სამოქალაქო საპროცესო კოდექსის გარდამავალი და დასკვნითი დებულებანი",
+  "მუხლი 434^1. ამ კოდექსიდან გამომდინარე მისაღები ნორმატიული აქტი"
+ ],
+ "chapter_annotations": [
+  {
+   "chapter": "თავი IV. სასამართლოს შემადგენლობა. აცილება",
+   "label": "იხ. კოდექსის მე-6 მუხლის კომენტარი. დამატებით იხ. ასევე ადამიანის უფლებათა ევროპული სასამართლოს გადაწყვეტილება საქმეზე: ხონიაკინა საქართველოს წინააღმდეგ, ნომ. 17767/08, 2012 წლის 19 ივნისი, §§ 48-55",
+   "url": "http://www.supremecourt.ge/files/upload-file/pdf/xoniakina.pdf"
+  },
+  {
+   "chapter": "თავი V. პროცესის ხარჯები",
+   "label": "საფეხბურთო კლუბი „მრეტები“ საქართველოს წინააღმდეგ, ნომ. 38736/04, 2007 წლის 31 ივლისი, §§ 35-50",
+   "url": "http://www.supremecourt.ge/files/upload-file/pdf/mretebi.pdf"
+  },
+  {
+   "chapter": "თავი V. პროცესის ხარჯები",
+   "label": "Zubac v. Croatia [GC], no. 40160/12, 05/04/2018, §§ 59-126",
+   "url": "http://hudoc.echr.coe.int/eng?i=001-181821"
+  },
+  {
+   "chapter": "თავი V. პროცესის ხარჯები",
+   "label": "Kreuz v. Poland, no. 28249/95, 19/06/2001, §§ 34-67",
+   "url": "http://hudoc.echr.coe.int/eng?i=001-59519"
+  },
+  {
+   "chapter": "თავი V. პროცესის ხარჯები",
+   "label": "Handbook on European law relating to access to justice, გვ. 118-119",
+   "url": "https://fra.europa.eu/sites/default/files/fra_uploads/fra-ecthr-2016-handbook-on-access-to-justice_en.pdf"
+  },
+  {
+   "chapter": "თავი VII. საპროცესო ვადები",
+   "label": "Guide on Article 6 of the European Convention on Human Rights, გვ. 24, § 97",
+   "url": "https://echr.coe.int/Documents/Guide_Art_6_ENG.pdf"
+  },
+  {
+   "chapter": "თავი VIII. სასამართლო შეტყობინება და დაბარება",
+   "label": "გახარია საქართველოს წინააღმდეგ, ნომ. 30459/13, 2017 წლის 17 იანვარი, §§ 39-46",
+   "url": "http://www.supremecourt.ge/files/upload-file/pdf/gakharia-saqartvelos-winaagmdeg.pdf"
+  },
+  {
+   "chapter": "თავი VIII. სასამართლო შეტყობინება და დაბარება",
+   "label": "Schmidt v. Latvia, no. 22493/05, 27/04/2017, §§ 39-48 და §§ 77-97",
+   "url": "https://hudoc.echr.coe.int/eng?i=001-173087"
+  },
+  {
+   "chapter": "თავი VIII. სასამართლო შეტყობინება და დაბარება",
+   "label": "Gankin and Others v. Russia, no. 2430/06, 31/05/2016, §§ 25-44",
+   "url": "http://hudoc.echr.coe.int/eng?i=001-163340"
+  },
+  {
+   "chapter": "თავი IX. მხარეთა საპროცესო უფლებაუნარიანობა და ქმედუნარიანობა",
+   "label": "ადამიანის უფლებათა ევროპული სასამართლოს გადაწყვეტილება საქმეზე: A.N. v. Lithuania, no. 17280/08, 31/05/2016",
+   "url": "http://hudoc.echr.coe.int/eng?i=001-163344"
+  },
+  {
+   "chapter": "თავი IX. მხარეთა საპროცესო უფლებაუნარიანობა და ქმედუნარიანობა",
+   "label": "ევროსაბჭო: Recommendation No. R(99)4 of the Committee of Ministers of the Council of Europe on principles concerning the legal protection of incapable adults, 23 February 1999",
+   "url": "https://www.coe.int/t/dg3/healthbioethic/texts_and_documents/Rec(99)4E.pdf"
+  },
+  {
+   "chapter": "თავი IX. მხარეთა საპროცესო უფლებაუნარიანობა და ქმედუნარიანობა",
+   "label": "ევროკავშირის და საეთაშორისო სამართლის სტანდარტები: Legal capacity of persons with intellectual disabilities and persons with mental health problems",
+   "url": "https://fra.europa.eu/sites/default/files/legal-capacity-intellectual-disabilities-mental-health-problems.pdf"
+  },
+  {
+   "chapter": "თავი IX. მხარეთა საპროცესო უფლებაუნარიანობა და ქმედუნარიანობა",
+   "label": "ევროკავშირის და საეთაშორისო სამართლის სტანდარტები: Children’s rights and justice Minimum age requirements in the EU, გვ. 5-16;",
+   "url": "https://fra.europa.eu/sites/default/files/fra_uploads/fra-2018-minimum-age-children-rights_en.pdf"
+  },
+  {
+   "chapter": "თავი IX. მხარეთა საპროცესო უფლებაუნარიანობა და ქმედუნარიანობა",
+   "label": "დამატებით იხ.: https://ec.europa.eu/info/policies/justice-and-fundamental-rights/rights-child/child-friendly-justice_en",
+   "url": "https://ec.europa.eu/info/policies/justice-and-fundamental-rights/rights-child/child-friendly-justice_en"
+  },
+  {
+   "chapter": "თავი IX. მხარეთა საპროცესო უფლებაუნარიანობა და ქმედუნარიანობა",
+   "label": "გაერო: შეზღუდული შესაძლებლობის მქონე პირთა უფლებების კონვენციის მე-12 მუხლი",
+   "url": "https://matsne.gov.ge/ka/document/view/2334289?publication=0"
+  },
+  {
+   "chapter": "თავი IX. მხარეთა საპროცესო უფლებაუნარიანობა და ქმედუნარიანობა",
+   "label": "UNICEF: Access to Justice for Children Gaps Analysis of the National Legislation of Georgia The Study Report, 2017",
+   "url": "https://www.unicef.org/georgia/media/1486/file/Legislative%20Analysis%20ENG.pdf"
+  },
+  {
+   "chapter": "თავი XI. მესამე პირები",
+   "label": "Scordino v. Italy (no. 1) [GC], no. 36813/97, 29/03/2006, § 220",
+   "url": "http://hudoc.echr.coe.int/eng?i=001-72925"
+  },
+  {
+   "chapter": "თავი XII. წარმომადგენლობა სასამართლოში",
+   "label": "ადამიანის უფლებათა ევროპული სასამართლო: Guide on Article 6 of the European Convention on Human Rights, გვ. 32",
+   "url": "https://echr.coe.int/Documents/Guide_Art_6_ENG.pdf"
+  },
+  {
+   "chapter": "თავი XII. წარმომადგენლობა სასამართლოში",
+   "label": "ადამიანის უფლებათა ევროპული სასამართლოს გადაწყვეტილება საქმეზე: Bartaia v. Georgia, no. 10978/06, 26 July 2018, §§ 26, 3",
+   "url": "http://hudoc.echr.coe.int/eng?i=001-184815"
+  },
+  {
+   "chapter": "თავი XII. წარმომადგენლობა სასამართლოში",
+   "label": "ადამიანის უფლებათა ევროპული სასამართლოს გადაწყვეტილება საქმეზე: Bartaia v. Georgia, no. 10978/06, 26 July 2018, §§ 26, 31 (ამონარიდები ქართულ ენაზე)",
+   "url": "https://www.supremecourt.ge/files/upload-file/pdf/bartaia-saqartvelos-winaagmdeg.pdf"
+  },
+  {
+   "chapter": "თავი XII. წარმომადგენლობა სასამართლოში",
+   "label": "ადამიანის უფლებათა ევროპული სასამართლოს გადაწყვეტილება საქმეზე: Zubac v. Croatia [GC], no. 40160/12, 05/04/2018, §§ 69, 93, 115 [Key Case]",
+   "url": "http://hudoc.echr.coe.int/eng?i=001-181821"
+  },
+  {
+   "chapter": "თავი XII. წარმომადგენლობა სასამართლოში",
+   "label": "დამატებით იხ.:",
+   "url": "https://e-justice.europa.eu/content_legal_aid-37141-en.do"
+  },
+  {
+   "chapter": "კარი მესამე. სასამართლო მტკიცებულებები",
+   "label": "ადამიანის უფლებათა ევროპული სასამართლო: Guide on Article 6 of the European Convention on Human Rights, გვ. 69-71",
+   "url": "https://echr.coe.int/Documents/Guide_Art_6_ENG.pdf"
+  },
+  {
+   "chapter": "კარი მესამე. სასამართლო მტკიცებულებები",
+   "label": "ევროსაბჭო:Electronic Evidence in Civil and Administrative Proceedings",
+   "url": "https://rm.coe.int/guidelines-on-electronic-evidence-and-explanatory-memorandum/1680968ab5"
+  },
+  {
+   "chapter": "კარი მესამე. სასამართლო მტკიცებულებები",
+   "label": "დამატებით იხ. :https://www.coe.int/en/web/cdcj/activities/digital-evidence)",
+   "url": "https://www.coe.int/en/web/cdcj/activities/digital-evidence"
+  },
+  {
+   "chapter": "კარი მესამე. სასამართლო მტკიცებულებები",
+   "label": "ევროკავშირი: დამატებითი ინფორმაციის, მათ შორის დირექტივებისა და რეგულაციების შესახებ იხ.: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=LEGISSUM%3Al33130",
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=LEGISSUM%3Al33130"
+  },
+  {
+   "chapter": "თავი XXI^1. სასამართლო მედიაცია",
+   "label": "იხ. კოდექსის მე-12 მუხლის კომენტარი. დამატებით იხ. ასევე: \n\nHandbook on European law relating to access to justice, გვ. 50-53",
+   "url": "https://fra.europa.eu/sites/default/files/fra_uploads/fra-ecthr-2016-handbook-on-access-to-justice_en.pdf"
+  },
+  {
+   "chapter": "თავი XXI^1. სასამართლო მედიაცია",
+   "label": "Directive 2008/52/EC of the European Parliament and of the Council of 21 May 2008 on certain aspects of mediation in civil and commercial matters",
+   "url": "https://eur-lex.europa.eu/legal-content/GA/TXT/?uri=CELEX:32008L0052"
+  },
+  {
+   "chapter": "თავი XXI^1. სასამართლო მედიაცია",
+   "label": "European Code of Conduct for Mediation Providers, CEPEJ(2018)24",
+   "url": "https://rm.coe.int/cepej-2018-24-en-mediation-development-toolkit-european-code-of-conduc/1680901dc6"
+  },
+  {
+   "chapter": "თავი XXI^1. სასამართლო მედიაცია",
+   "label": "European Handbook for Mediation Lawmaking, CEPEJ(2019)9",
+   "url": "https://rm.coe.int/cepej-2019-9-en-handbook/1680951928"
+  },
+  {
+   "chapter": "თავი XXIII. სარჩელის უზრუნველყოფა",
+   "label": "ადამიანის უფლებათა ევროპული სასამართლო:\n\nშპს „სამაუწყებლო კომპანია რუსთავი 2“ და სხვები საქართველოს წინააღმდეგ, ნომ. 16812/17, 2019 წლის 18 ივლისი, §§ 201-209 და §§ 261-269",
+   "url": "https://www.matsne.gov.ge/ka/document/view/4628665?publication=0"
+  },
+  {
+   "chapter": "თავი XXIII. სარჩელის უზრუნველყოფა",
+   "label": "Micallef v. Malta [GC], no. 17056/06, 15/10/2009, §§ 74-89",
+   "url": "http://hudoc.echr.coe.int/eng?i=001-95031"
+  },
+  {
+   "chapter": "თავი XXIII. სარჩელის უზრუნველყოფა",
+   "label": "Sharxhi and Others v. Albania, no. 10613/16, 11/01/2018, §§ 92-97",
+   "url": "http://hudoc.echr.coe.int/eng?i=001-179867"
+  },
+  {
+   "chapter": "თავი XXIV. საქმის მომზადება სასამართლოს მთავარ სხდომაზე განსახილველად",
+   "label": "ადამიანის უფლებათა ევროპული სასამართლო საქმის მომზადების ეტაპს განიხილავს სწრაფი მართლმსაჯულების პრინციპის კონტექსტში, სადაც პასუხისმგებლობა ეკისრება მოსამართლეს/ეროვნულ სასამართლოს. \nამ მხრივ იხ.: Sürmeli v. Germany [GC], no. 75529/01, 08/06/2006, § 129",
+   "url": "https://hudoc.echr.coe.int/eng#{\"itemid\":[\"001-75689\"]}"
+  },
+  {
+   "chapter": "თავი XXIV. საქმის მომზადება სასამართლოს მთავარ სხდომაზე განსახილველად",
+   "label": "Versini c. France, no. 40096/98, 10/07/2001, § 29",
+   "url": "https://hudoc.echr.coe.int/eng#{\"itemid\":[\"001-64139\"]}"
+  },
+  {
+   "chapter": "თავი XXIV. საქმის მომზადება სასამართლოს მთავარ სხდომაზე განსახილველად",
+   "label": "Capuano v. Italy, no. 9381/81, 25/06/1987, §§ 30-31",
+   "url": "https://hudoc.echr.coe.int/eng#{\"itemid\":[\"001-57458\"]}"
+  },
+  {
+   "chapter": "თავი XXVI. დაუსწრებელი გადაწყვეტილება",
+   "label": "ადამიანის უფლებათა ევროპული სასამართლოს გადაწყვეტილება საქმეზე: Bartaia v. Georgia, no. 10978/06, 26 July 2018, §§ 35-38",
+   "url": "http://hudoc.echr.coe.int/eng?i=001-184815"
+  },
+  {
+   "chapter": "თავი XXVI. დაუსწრებელი გადაწყვეტილება",
+   "label": "ადამიანის უფლებათა ევროპული სასამართლოს გადაწყვეტილება საქმეზე:\nBartaia v. Georgia, no. 10978/06, 26 July 2018, §§ 35-38 (ამონარიდები ქართულ ენაზე)",
+   "url": "http://www.supremecourt.ge/files/upload-file/pdf/bartaia-saqartvelos-winaagmdeg.pdf"
+  },
+  {
+   "chapter": "თავი XXVIII. სასამართლო გადაწყვეტილების კანონიერი ძალა. გადაწყვეტილების დაუყოვნებლივ აღსრულება",
+   "label": "იხ. კოდექსის მე-10 მუხლის კომენტარი.\n\nდამატებით:\n\nHandbook on European law relating to access to justice, გვ. 128-131",
+   "url": "https://fra.europa.eu/sites/default/files/fra_uploads/fra-ecthr-2016-handbook-on-access-to-justice_en.pdf"
+  },
+  {
+   "chapter": "თავი XXVIII. სასამართლო გადაწყვეტილების კანონიერი ძალა. გადაწყვეტილების დაუყოვნებლივ აღსრულება",
+   "label": "Guide to Article 13 of the European Convention on Human Rights, გვ. 43-44, § 168",
+   "url": "https://echr.coe.int/Documents/Guide_Art_13_ENG.pdf"
+  },
+  {
+   "chapter": "თავი XXVIII. სასამართლო გადაწყვეტილების კანონიერი ძალა. გადაწყვეტილების დაუყოვნებლივ აღსრულება",
+   "label": "Bezrukovy v. Russia, no. 34616/02, 10/05/2012, §§ 31-32, 34-37, 46-47",
+   "url": "http://hudoc.echr.coe.int/eng?i=001-110806"
+  },
+  {
+   "chapter": "თავი XLII. შვილად აყვანა",
+   "label": "European Convention on the Adoption of Children (Revised), Council of Europe Treaty Series - No. 202",
+   "url": "https://www.coe.int/en/web/conventions/full-list/-/conventions/rms/0900001680084823"
+  },
+  {
+   "chapter": "თავი XLII. შვილად აყვანა",
+   "label": "საქართველოს პარლამენტის კვლევა: შვილად აყვანა საზღვარგარეთის ქვეყნებში",
+   "url": "http://www.parliament.ge/ge/ajax/downloadFile/32431/Svilad_ayvana_sazRvargareTis_qveynebSi.inter_"
+  },
+  {
+   "chapter": "თავი XLII. შვილად აყვანა",
+   "label": "დამატებით: \nhttps://www.europarl.europa.eu/legislative-train/theme-area-of-justice-and-fundamental-rights/file-cross-border-aspects-of-adoptions",
+   "url": "https://www.europarl.europa.eu/legislative-train/theme-area-of-justice-and-fundamental-rights/file-cross-border-aspects-of-adoptions"
+  },
+  {
+   "chapter": "კარი მეშვიდე. არამართლზომიერად გადაადგილებული ან არამართლზომიერად დაკავებული ბავშვის დაბრუნების ან ბავშვთან ურთიერთობის უფლების გამოყენების, საოჯახო, ადმინისტრაციული, სახელმწიფო-სამართლებრივი ურთიერთობებიდან წარმოშობილი და რეკეტული ქონების, თანამდებობის პირის, „ქურდული სამყაროს“ წევრის, ადამიანით მოვაჭრის, ნარკოტიკული საშუალების გავრცელების ხელშემწყობის ან საქართველოს სისხლის სამართლის კოდექსის 194-ე ან/და 331^1 მუხლით გათვალისწინებული დანაშაულისათვის მსჯავრდებული პირის ქონების ჩამორთმევასა და სახელმწიფოსათვის გადაცემასთან დაკავშირებული საქმეების, აგრეთვე პირის ოკუპირებულ ტერიტორიებზე აკრძალული ეკონომიკური საქმიანობის განხორციელებისათვის მსჯავრდებულ პირთან დაკავშირებულ პირად ცნობის თაობაზე საქმეების განხილვის თავისებურებანი",
+   "label": "ადამიანის უფლებათა ევროპული სასამართლო:\nგ.ს. საქართველოს წინააღმდეგ, ნომ. 2361/13, 2015 წლის 21 ივლისი, §§ 29-67",
+   "url": "https://www.matsne.gov.ge/ka/document/view/3276261"
+  },
+  {
+   "chapter": "კარი მეშვიდე. არამართლზომიერად გადაადგილებული ან არამართლზომიერად დაკავებული ბავშვის დაბრუნების ან ბავშვთან ურთიერთობის უფლების გამოყენების, საოჯახო, ადმინისტრაციული, სახელმწიფო-სამართლებრივი ურთიერთობებიდან წარმოშობილი და რეკეტული ქონების, თანამდებობის პირის, „ქურდული სამყაროს“ წევრის, ადამიანით მოვაჭრის, ნარკოტიკული საშუალების გავრცელების ხელშემწყობის ან საქართველოს სისხლის სამართლის კოდექსის 194-ე ან/და 331^1 მუხლით გათვალისწინებული დანაშაულისათვის მსჯავრდებული პირის ქონების ჩამორთმევასა და სახელმწიფოსათვის გადაცემასთან დაკავშირებული საქმეების, აგრეთვე პირის ოკუპირებულ ტერიტორიებზე აკრძალული ეკონომიკური საქმიანობის განხორციელებისათვის მსჯავრდებულ პირთან დაკავშირებულ პირად ცნობის თაობაზე საქმეების განხილვის თავისებურებანი",
+   "label": "ჰააგის კონვენციის შესახებ დამატებითი მასალები იხ.: https://www.hcch.net/en/instruments/conventions/full-text/?cid=24",
+   "url": "https://www.hcch.net/en/instruments/conventions/full-text/?cid=24"
+  },
+  {
+   "chapter": "კარი მეშვიდე^5. ინტელექტუალური საკუთრების ობიექტზე განსაკუთრებული უფლების დარღვევის საქმეზე სამართალწარმოების თავისებურებანი",
+   "label": "Intellectual Property before the European Court of Human Rights, Center for International Intellectual Property Studies (CEIPI) Research Paper No. 2018-01",
+   "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3116752"
+  },
+  {
+   "chapter": "თავი XLV. აპელაციის დასაშვებობა",
+   "label": "Guide on Article 6 of the European Convention on Human Rights, გვ. 34-35, § 146",
+   "url": "https://echr.coe.int/Documents/Guide_Art_6_ENG.pdf"
+  },
+  {
+   "chapter": "თავი XLVIII. კასაციის დასაშვებობა",
+   "label": "ადამიანის უფლებათა ევროპული სასამართლო: Zubac v. Croatia [GC], no. 40160/12, 05/04/2018, §§ 80-99, 108-109 [Key Case]",
+   "url": "http://hudoc.echr.coe.int/eng?i=001-181821"
+  },
+  {
+   "chapter": "თავი XLVIII. კასაციის დასაშვებობა",
+   "label": "ადამიანის უფლებათა ევროპული სასამართლო: Hayati Çelebi and Others v. Turkey, no. 582/05, 02/09/2016, §§ 52-67",
+   "url": "http://hudoc.echr.coe.int/eng?i=001-160415"
+  },
+  {
+   "chapter": "კარი მეათე. კერძო საჩივარი",
+   "label": "ადამიანის უფლებათა ევროპული სასამართლოს გადაწყვეტილება საქმეზე: შპს „სამაუწყებლო კომპანია რუსთავი 2“ და სხვები საქართველოს წინააღმდეგ, ნომ. 16812/17, 2019 წლის 18 ივლისი, §§ 210-217, 262, 265-266",
+   "url": "https://www.matsne.gov.ge/ka/document/view/4628665?publication=0"
+  }
+ ],
+ "doubtful_spaces": {
+  "dropped at edge": 3024,
+  "kept (space in PDF)": 48,
+  "already spaced": 371,
+  "removed (no space in PDF)": 72,
+  "removed (next to punctuation)": 61,
+  "kept (PDF can't tell)": 8
+ },
+ "pending_without_open_bracket": [],
+ "title_lines": [
+  "საქართველოს სამოქალაქო საპროცესო კოდექსი",
+  "საქართველოს კანონი",
+  "საქართველოს სამოქალაქო საპროცესო კოდექსი"
+ ],
+ "closing_lines": [
+  "საქართველოს პრეზიდენტი ედუარდ შევარდნაძე.",
+  "თბილისი,",
+  "1997 წლის 14 ნოემბერი.",
+  "№1106 –Iს"
+ ],
+ "raw_html": "20261204T133932Z_civil-procedure-29962_c7e97d8f.html",
+ "raw_html_sha256": "c7e97d8ff629787051232ad0c3af9f16f17f20a9fadfa492b437828f085f9b9b",
+ "raw_pdf": "20261204T133939Z_civil-procedure-29962-v178_3819021f.pdf",
+ "raw_pdf_sha256": "3819021fe2b5fd60ddaeffe28160372343ccd3187c84b93349143baa61e740c9",
+ "fetched_at": "2026-12-04T13:39:32.989885+00:00",
+ "parser_version": "0.1.5",
+ "embedding_model": "nkatsitadze/georgian-e5-small"
+}

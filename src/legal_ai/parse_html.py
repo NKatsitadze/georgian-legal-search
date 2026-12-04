@@ -18,7 +18,7 @@ from collections import Counter
 
 from .spacing import MARK, PdfSpacing, resolve
 from .textnorm import (
-    ARTICLE_HEAD, CLOSING_START, COURT_NOTE, COURT_NOTE_VOID, FOOTNOTE_LIKE, compact_numbers, is_footnote, HIERARCHY_HEAD, HIERARCHY_LEVELS, PENDING_END,
+    ARTICLE_HEAD, CLOSING_START, COURT_NOTE, COURT_NOTE_VOID, COURT_WORDS, paren_balance, trailing_court_note, FOOTNOTE_LIKE, compact_numbers, is_footnote, HIERARCHY_HEAD, HIERARCHY_LEVELS, PENDING_END,
     REMOVED_PART, REPEALED_TITLE, REPEALED_WORDS, article_display, article_key, clean, parse_georgian_date,
 )
 
@@ -135,10 +135,15 @@ def _prepare(container) -> None:
             a.remove(ch)
         a.text = ""
     for sup in container.iter("sup"):
-        txt = "".join(sup.itertext()).strip().translate({0x200B: None})
+        # (a line break before the digits is not a space: "<sup>…\n1</sup>", Civil Procedure 81¹; one after them
+        # can be: "144<sup>3\n</sup>მუხლებით", Criminal Procedure 168¹, so it moves behind the superscript)
+        raw = "".join(sup.itertext()).translate({0x200B: None}).rstrip(" \t\r\n")
+        txt = raw.replace(MARK, "").strip()
         for ch in list(sup):
             sup.remove(ch)
         sup.text = f"^{txt}" if txt else ""
+        if txt and raw.endswith(MARK):
+            sup.tail = MARK + (sup.tail or "")
     for br in container.iter("br"):
         br.tail = "\n" + (br.tail or "")
 
@@ -338,6 +343,7 @@ def parse_old_style(raw_html: str, matsne_id: int, spacing: PdfSpacing | None = 
     in_closing = False
     yellow_outside: list[tuple[str, str]] = []
     unanchored_headings: list[str] = []
+    chapter_annotations: list[dict] = []
     awaiting_title = False
     unnamed_levels: set[float] = set()
     missing_open_bracket: list[str] = []
@@ -374,7 +380,10 @@ def parse_old_style(raw_html: str, matsne_id: int, spacing: PdfSpacing | None = 
             anchored = _is_heading(block) and part == 0  # the text after a heading link is never a heading
             # Some headings have no heading link (Labor Code Art. 75 and 76), so a short block that reads
             # exactly like an article or chapter heading counts as one too.
-            looks_like_heading = part == 0 and len(text) < 300 and bool(ARTICLE_HEAD.match(text) or HIERARCHY_HEAD.match(text))
+            # A "zogadinacilixml" paragraph is a section heading without a level word ("სამოქალაქო საპროცესო კოდექსის
+            # გარდამავალი და დასკვნითი დებულებანი", Civil Procedure, before Art. 433).
+            looks_like_heading = part == 0 and len(text) < 300 and bool(
+                ARTICLE_HEAD.match(text) or HIERARCHY_HEAD.match(text) or "zogadinacilixml" in (block.get("class") or ""))
             # Inside an open bracket only an article heading counts: one bracket can hold several new articles
             # ("[მუხლი 103³ … მუხლი 103⁴ … (ამოქმედდეს …)]", Admin Offences Code).
             # A footnote is never a heading, even inside a heading table (structured laws put the amendment
@@ -436,6 +445,18 @@ def parse_old_style(raw_html: str, matsne_id: int, spacing: PdfSpacing | None = 
                     # A chapter heading is part of the text between two article headings, so it goes into
                     # the previous article's span (the PDF reader cuts spans the same way).
                     to_tail(text)
+                    current = None
+                    continue
+                # A section of the whole code ("zogadinacilixml": "ზოგადი ნაწილი", "კერძო ნაწილი" in the Criminal and
+                # Criminal Procedure Codes, "… გარდამავალი და დასკვნითი დებულებანი" in Civil Procedure) sits above its
+                # books and chapters.
+                if "zogadinacilixml" in (block.get("class") or ""):
+                    if not seen_structure:
+                        preamble_span.append(text)
+                    else:
+                        to_tail(text)
+                    seen_structure = True
+                    hierarchy = [(-1, text)]
                     current = None
                     continue
                 if not seen_structure:
@@ -526,9 +547,10 @@ def parse_old_style(raw_html: str, matsne_id: int, spacing: PdfSpacing | None = 
                     current.has_table = True
                 # a court note and its citation on one line: "(ძალადაკარგულად იქნა ცნობილი …) - საქართველოს
                 # საკონსტიტუციო სასამართლოს 2021 წლის … ვებგვერდი, 19.07.2021წ." (Criminal Code 171)
-                both = re.match(r"^(\(.*\)\s*[-–])\s*(საქართველ.*)$", line)
+                both = re.match(r"^(.*\)\s*[-–])\s*(საქართველ.*)$", line)
                 if (both and is_footnote(both.group(2))
-                        and (COURT_NOTE.search(both.group(1)) or COURT_NOTE_VOID.search(both.group(1)))):
+                        and (COURT_NOTE.search(both.group(1)) or COURT_NOTE_VOID.search(both.group(1))
+                             or COURT_WORDS.search(both.group(1)))):
                     current.amendment_refs.append(compact_numbers(both.group(2)))
                     line = both.group(1)
                 if is_footnote(line):
@@ -542,6 +564,23 @@ def parse_old_style(raw_html: str, matsne_id: int, spacing: PdfSpacing | None = 
                     if note:
                         current.court_notes.append(note.group(1).strip())
                         line = line[:note.start()].rstrip()
+                    elif trailing := trailing_court_note(line):
+                        line, text_of_note = trailing
+                        current.court_notes.append(text_of_note)
+                    elif paren_balance(line) < 0 and re.search(r"\)\s*[-–]?\s*$", line):
+                        # the end of a note that opened paragraphs earlier ("(ძალადაკარგულად იქნა ცნობილი:" … ") -")
+                        depth = paren_balance(line)
+                        for j in range(len(current.paragraphs) - 1, max(-1, len(current.paragraphs) - 21), -1):
+                            depth += paren_balance(current.paragraphs[j])
+                            if depth == 0:
+                                parts = current.paragraphs[j:] + [line]
+                                if parts[0].startswith("(") and COURT_WORDS.search(" ".join(parts)):
+                                    text_of_note = "\n".join(parts)
+                                    text_of_note = re.sub(r"\)\s*[-–]?\s*$", "", text_of_note[1:]).strip()
+                                    current.court_notes.append(text_of_note)
+                                    del current.paragraphs[j:]
+                                    line = ""
+                                break
                     if line:
                         current.paragraphs.append(line)
 
@@ -549,6 +588,8 @@ def parse_old_style(raw_html: str, matsne_id: int, spacing: PdfSpacing | None = 
         # ("მუხლი 38. … #", Criminal Procedure Code) belongs to that new article, not to the one before it.
         if notes and current is not None:
             current.annotations.extend(notes)
+        elif notes and hierarchy:  # in a chapter's title ("თავი IV … #", Civil Procedure): the chapter's own links
+            chapter_annotations += [{"chapter": hierarchy[-1][1], **n} for n in notes]
         elif notes:
             anomalies.append(f"annotation link outside any article: {notes[0]['url']}")
 
@@ -556,6 +597,8 @@ def parse_old_style(raw_html: str, matsne_id: int, spacing: PdfSpacing | None = 
         anomalies.append(f"pending block never closed in {pending_target.key if pending_target else None}")
 
     meta["unanchored_headings"] = unanchored_headings
+    if chapter_annotations:
+        meta["chapter_annotations"] = chapter_annotations
     meta["doubtful_spaces"] = dict(space_stats)
     meta["pending_without_open_bracket"] = missing_open_bracket
     return ParsedDoc(meta, title_lines, articles, closing, anomalies, preamble_span, body_text, yellow_outside)
