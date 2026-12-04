@@ -260,6 +260,16 @@ HTML-vs-PDF comparison could never see them:
   Procedure) and "… გარდამავალი და დასკვნითი დებულებანი" (before Art. 433); now the top of an article's place.
 - matsne's own typo kept as published: English quotes “…” in Art. 153.
 
+## Learned from the General Administrative Code (batch 2; 2026-12-04)
+| law_id | matsne ID | number | adopted | type | versions | newest version |
+|---|---|---|---|---|---|---|
+| general-admin-code | 16270 | 2181 | 25/06/1999 | საქართველოს კანონი | 46 | 17/12/2025 |
+
+- **Law text can start like a signature**: Art. 160 begins "საქართველოს პრეზიდენტი და საქართველოს პრემიერ-მინისტრი
+  უფლებამოსილი არიან …" and was taken for the closing signature, cutting off Arts. 160–220 (the PDF cross-check caught
+  it: 175 articles in HTML, 235 in PDF). A signature line (`CLOSING_START`) must now be short: title and a name.
+- matsne's own numbering kept as published: "2 აცილების …" without a dot (Art. 93); parts 1–4, 6, 7 (Art. 165).
+
 ## Still to look at (when the parser meets them)
 - Tables (Tax Code has 406 table rows).
 - Repealed articles (ძალადაკარგულია) and removed parts (ამოღებულია): exact wording and layout.

@@ -301,3 +301,22 @@ dev (85 questions), cached rewrites
 |---|---|---|---|---|---|
 | pinecone original | 0.540 | 0.706 | 0.782 | 0.540 | 0.741 |
 | pinecone both_rw2x | 0.698 | 0.824 | 0.900 | 0.711 | 0.871 |
+
+## Pinecone search (2026-12-04 18:25), before the General Administrative Code (6,395 records)
+
+dev (85 questions), cached rewrites
+| search | nDCG@10 | hit@5 | recall@20 | nDCG@10 pooled | hit@5 pooled |
+|---|---|---|---|---|---|
+| pinecone original | 0.540 | 0.706 | 0.782 | 0.540 | 0.741 |
+| pinecone both_rw2x | 0.698 | 0.824 | 0.900 | 0.711 | 0.871 |
+
+## Pinecone search (2026-12-04 18:27), after the General Administrative Code (6,587 records)
+
+nDCG@10 0.698 -> 0.700, hit@5 0.824 -> 0.835, recall@20 0.900 -> 0.894; no dev question has a General Administrative
+Code article above its gold.
+
+dev (85 questions), cached rewrites
+| search | nDCG@10 | hit@5 | recall@20 | nDCG@10 pooled | hit@5 pooled |
+|---|---|---|---|---|---|
+| pinecone original | 0.537 | 0.706 | 0.782 | 0.536 | 0.741 |
+| pinecone both_rw2x | 0.700 | 0.835 | 0.894 | 0.713 | 0.882 |

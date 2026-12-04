@@ -4,8 +4,8 @@ Read [PLAN.md](PLAN.md) first: it holds the goal, every decision made so far and
 and the plan was reviewed (2026-11-24). Phase 1 (the dataset) is done
 (2026-11-25): all 7 laws pass all 10 checks; batch 1 (Constitution, State Pensions, Funded Pensions, Road Traffic,
 Aliens, Enforcement) was added 2026-12-01, the Criminal Code and Criminal Procedure Code on 2026-12-02 and the Civil
-Procedure Code on 2026-12-04 (batch 2), so the site and dataset have 16 laws (plan for 10 more laws, batch 2 = the 4
-big codes one at a time, last one next: General Administrative Code 16270: `~/.claude/plans/lazy-whistling-peacock.md`); the benchmark stays on the first 7; see [DATASHEET.md](DATASHEET.md),
+Procedure and General Administrative Codes on 2026-12-04 (batch 2), so the site and dataset have 17 laws (the plan
+for 10 more laws is done: `~/.claude/plans/lazy-whistling-peacock.md`); the benchmark stays on the first 7; see [DATASHEET.md](DATASHEET.md),
 [quality/REPORT.md](quality/REPORT.md) and [docs/matsne-structure.md](docs/matsne-structure.md). Phase 2: 298 verified test questions in `testset/questions.jsonl` (107 dev / 191 test); Phase 2 is done
 (Latin-script/typo subsets dropped: v1 expects Georgian script). Phase 3 (search) is done (2026-11-30): see
 `experiments/RESULTS-pooled.md`. Site: https://georgian-legal-search-web.vercel.app (Vercel, root `web`). Since
