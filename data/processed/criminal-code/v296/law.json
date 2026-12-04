@@ -16,19 +16,18 @@
   "მუხლი 330^2. წვრთნის ჩატარება და ინსტრუქტაჟის გაწევა ტერორისტულისაქმიანობის განხ"
  ],
  "doubtful_spaces": {
-  "dropped at edge": 4157,
+  "dropped at edge": 4156,
   "already spaced": 1352,
-  "removed (no space in PDF)": 120,
-  "kept (PDF can't tell)": 36,
+  "removed (no space in PDF)": 121,
   "removed (next to punctuation)": 47,
-  "kept (space in PDF)": 31
+  "kept (space in PDF)": 31,
+  "kept (PDF can't tell)": 33
  },
  "pending_without_open_bracket": [],
  "title_lines": [
   "საქართველოს სისხლის სამართლის კოდექსი",
   "საქართველოს კანონი",
-  "საქართველოს სისხლის სამართლის კოდექსი",
-  "ზოგადი ნაწილი"
+  "საქართველოს სისხლის სამართლის კოდექსი"
  ],
  "closing_lines": [
   "საქართველოს პრეზიდენტი ედუარდ შევარდნაძე",
@@ -41,6 +40,6 @@
  "raw_pdf": "20261201T203243Z_criminal-code-16426-v296_da55d49b.pdf",
  "raw_pdf_sha256": "da55d49befca22cb85596f21323299685ee2000fadc07b6825b5c22b799562a4",
  "fetched_at": "2026-12-01T20:32:32.586795+00:00",
- "parser_version": "0.1.3",
+ "parser_version": "0.1.5",
  "embedding_model": "nkatsitadze/georgian-e5-small"
 }

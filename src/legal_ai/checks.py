@@ -11,7 +11,8 @@ from dataclasses import dataclass, field
 from .laws import Law
 from .parse_html import Article, ParsedDoc
 from .parse_pdf import PdfDoc
-from .textnorm import FOOTNOTE_LIKE, HIERARCHY_HEAD, REMOVED_LIKE, article_display, display_text, letters_digits
+from .textnorm import (COURT_WORDS, FOOTNOTE_LIKE, HIERARCHY_HEAD, REMOVED_LIKE, article_display, display_text,
+                       letters_digits)
 
 
 # Punctuation that occurs in Georgian legal text. Anything else (e.g. "#" from matsne's annotation
@@ -256,6 +257,10 @@ def footnotes_separated(doc: ParsedDoc, articles: list[dict] | None = None) -> C
                  for where, s in places if FOOTNOTE_LIKE.search(s)]
     left += [f"Art. {article_display(a.key)}: removed item left in text: {p[:90]}"
              for a in doc.articles for p in a.paragraphs if REMOVED_LIKE.match(p)]
+    # The Court's wording ("… ძალადაკარგულად იქნა ცნობილი") belongs to a court note, never to the law text
+    # (Criminal Procedure 159, 191, 313 slipped through before 2026-12-04)
+    left += [f"Art. {article_display(a.key)}: Constitutional Court note left in text: {p[:90]}"
+             for a in doc.articles for p in a.paragraphs if COURT_WORDS.search(p)]
     left += headings_in_text(articles or [])
     return Check(6, "Footnotes and removed items separated", not left,
                  f"{sum(len(a.amendment_refs) for a in doc.articles)} footnotes and "

@@ -16,12 +16,12 @@
   "მუხლი 51^1. დაცული ტერიტორიებისა და მათი ტერიტორიულ-ფუნქციონალური ზონების მიწები"
  ],
  "doubtful_spaces": {
-  "dropped at edge": 9453,
-  "already spaced": 1201,
+  "dropped at edge": 9238,
+  "already spaced": 1166,
   "removed (no space in PDF)": 578,
-  "removed (next to punctuation)": 227,
-  "kept (PDF can't tell)": 14,
-  "kept (space in PDF)": 1
+  "removed (next to punctuation)": 228,
+  "kept (space in PDF)": 29,
+  "kept (PDF can't tell)": 20
  },
  "pending_without_open_bracket": [
   "მუხლი 165^12. საჯარო შესყიდვის „საჯარო შესყიდვების შესახებ“ საქართველოს კანონის "
@@ -53,6 +53,6 @@
  "raw_pdf": "20261130T135556Z_admin-offences-code-28216-v643_4298478c.pdf",
  "raw_pdf_sha256": "4298478c20686d8183f6c91484cea992bd346ba4281b1339b18af52a8aa2125e",
  "fetched_at": "2026-11-30T14:09:11.564536+00:00",
- "parser_version": "0.1.3",
+ "parser_version": "0.1.5",
  "embedding_model": "nkatsitadze/georgian-e5-small"
 }

@@ -13,13 +13,10 @@
   "passed": true,
   "summary": "580 articles in HTML, 580 in PDF; 0 with different text (PDF: 167 pages, 6 page-break repeats removed)",
   "details": [
-   "same letters and digits, superscript placement differs in the PDF (allowed, added to the eye check): ['5', '42', '73', '381¹']"
+   "same letters and digits, superscript placement differs in the PDF (allowed, added to the eye check): ['42']"
   ],
   "flagged": [
-   "5",
-   "42",
-   "73",
-   "381¹"
+   "42"
   ]
  },
  {
@@ -34,7 +31,7 @@
   "number": 4,
   "name": "Nothing lost",
   "passed": true,
-  "summary": "639,190 characters in the body; every line filed in one field; 0 anomalies",
+  "summary": "639,200 characters in the body; every line filed in one field; 0 anomalies",
   "details": [],
   "flagged": []
  },
@@ -70,7 +67,7 @@
   "number": 8,
   "name": "Chunks fit the search model",
   "passed": true,
-  "summary": "599 chunks; tokens median 242, max 508 (limit 512); 61 articles split into several chunks",
+  "summary": "603 chunks; tokens median 243, max 508 (limit 512); 65 articles split into several chunks",
   "details": [],
   "flagged": []
  },

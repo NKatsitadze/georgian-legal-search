@@ -112,8 +112,11 @@ FOOTNOTE_1991 = re.compile(
 #   "საქართველოს საკონსტიტუციო სასამართლოს პლენუმის 2016 წლის 22 დეკემბრის განჩინება №1/16/770 – ვებგვერდი, …"
 _ISSUER = (r"საქართველო?ს\s*(?:სსრ\s*|რესპუბლიკის\s*)?"
            r"(?:(?:უმაღლესი|უზენაესი)\s*საბჭოს\s*(?:პრეზიდიუმის\s*)?|სახელმწიფო\s*საბჭოს\s*|"
-           r"საკონსტიტუციო\s*სას?ამართლოს\s*(?:პლენუმის\s*)?)?")
-_ACT = r"(?:ორგანული\s*)?(?:კანონი|ბრძანებულება|დეკრეტი|დადგენილება|გადაწყვეტილება|განჩინება)"
+           r"საკონსტიტუციოს?\s*სას?ამართლოს\s*(?:პლენუმის\s*|(?:პირველი|მეორე)\s*კოლეგიის\s*|"
+           r"განმწესრიგებელი\s*სხდომის\s*)?)?")
+# (Civil Procedure: "… პირველი კოლეგიის 2004 წლის …" (97), "… განმწესრიგებელი სხდომის … საოქმო ჩანაწერი №1/7/681" (198),
+# matsne's misspelling "საკონსტიტუციოს სასამართლოს" (212))
+_ACT = r"(?:ორგანული\s*)?(?:კანონი|ბრძანებულება|დეკრეტი|დადგენილება|გადაწყვეტილება|განჩინება|საოქმო\s*ჩანაწერი)"
 _SOURCE = r"(?:უწყებ|კრებულ|ვებგვერდი|სსმ|მაცნე|გაზეთ|ბიულეტენ)"
 # (it must end the way citations end, with a year, a date or an article/page number, so a removed part that
 # quotes a decision inside brackets, "4. (ძალადაკარგულია - … ვებგვერდი, 09.01.2018წ.)", is not taken for one)
@@ -177,3 +180,30 @@ COURT_NOTE = re.compile(r"\s*\(((?:არაკონსტიტუციურ
 # in ") -": "(ძალადაკარგულია - 15.12.2022, №2400)" style markers are something else and must not match.
 COURT_NOTE_VOID = re.compile(
     r"\s*\((ძალადაკარგულ(?:ად\s+იქნა\s+ცნობილი|ია)\s+(?![-–])[^()]*(?:\([^()]*\)[^()]*)*)\)\s*[-–]\s*$")
+# The Court's wording inside any bracketed note: "(191-ე მუხლის მე-3 ნაწილი ძალადაკარგულად იქნა ცნობილი) -"
+# (Criminal Procedure 191), "(ძალადაკარგულად იქნა ცნობილი: ა) …" over several paragraphs (313; Civil Procedure 426).
+COURT_WORDS = re.compile(r"(?:ძალადაკარგულად|არაკონსტიტუციურად)\s+იქნა\s+ცნობილი")
+LIST_LABEL = re.compile(r"^[ა-ჰ](?:\.[ა-ჰ])*\)\s")  # "ა) ", "ა.ბ) ": their ")" opens nothing
+
+
+def paren_balance(line: str) -> int:
+    line = LIST_LABEL.sub("", line)
+    return line.count("(") - line.count(")")
+
+
+def trailing_court_note(line: str) -> tuple[str, str] | None:
+    """(text before, note) when the line ends with a bracketed court note that opens at the line start or after a
+    sentence ("… შესაბამისად. (ძალადაკარგულად იქნა ცნობილი …)", Civil Procedure 271); else None."""
+    m = re.search(r"\)\s*[-–]?\s*$", line)
+    if not m:
+        return None
+    depth = 0
+    for k in range(m.start(), -1, -1):  # walk back to the "(" matching the final ")"
+        depth += {")": 1, "(": -1}.get(line[k], 0)
+        if depth == 0:
+            before, note = line[:k].rstrip(), line[k + 1:m.start()].strip()
+            if COURT_WORDS.search(note) and (not before or re.search(r"[.;:]$", before)):
+                return before, note
+            return None
+    return None
+

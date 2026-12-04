@@ -1,0 +1,97 @@
+[
+ {
+  "number": 1,
+  "name": "Right document",
+  "passed": true,
+  "summary": "საქართველოს კანონი №1106, version 178 of 179 (24/06/2026)",
+  "details": [],
+  "flagged": []
+ },
+ {
+  "number": 2,
+  "name": "HTML and PDF copies agree",
+  "passed": true,
+  "summary": "644 articles in HTML, 644 in PDF; 0 with different text (PDF: 146 pages, 3 page-break repeats removed)",
+  "details": [
+   "same letters and digits, superscript placement differs in the PDF (allowed, added to the eye check): ['271']"
+  ],
+  "flagged": [
+   "271"
+  ]
+ },
+ {
+  "number": 3,
+  "name": "No gaps in numbering",
+  "passed": true,
+  "summary": "articles 1–452, 192 inserted (superscript)",
+  "details": [
+   "placed out of numeric order in the document (allowed): ['356¹']",
+   "flagged for the eye check: Art. 356⁶: the text ends without punctuation: check the last sentence is complete and nothing (a note, a heading) is glued on",
+   "flagged for the eye check: Art. 408: the text ends without punctuation: check the last sentence is complete and nothing (a note, a heading) is glued on"
+  ],
+  "flagged": [
+   "356⁶",
+   "408"
+  ]
+ },
+ {
+  "number": 4,
+  "name": "Nothing lost",
+  "passed": true,
+  "summary": "583,632 characters in the body; every line filed in one field; 0 anomalies",
+  "details": [],
+  "flagged": []
+ },
+ {
+  "number": 5,
+  "name": "Status markers",
+  "passed": true,
+  "summary": "586 in force, 58 repealed, 0 not yet in force; 47 removed parts; 0 pending blocks",
+  "details": [
+   "repealed: 43, 56, 179, 185, 187⁸, 187⁹, 202, 247, 255, 258, 302, 303, 304, 305, 306, 307, 308, 309, 309⁵, 313¹, 322, 323, 324, 325, 326, 327, 342, 343, 344, 345, 346, 347, 348, 357, 358, 359, 360, 361, 362, 363, 356²⁵, 356²⁶, 356²⁷, 356²⁸, 356²⁹, 356³⁰, 356³¹, 356³², 356³³, 356³⁴, 356³⁵, 356³⁶, 356³⁷, 395, 433¹, 437, 438, 452"
+  ],
+  "flagged": []
+ },
+ {
+  "number": 6,
+  "name": "Footnotes and removed items separated",
+  "passed": true,
+  "summary": "1064 footnotes and 47 removed items moved out of the article text; 15 Constitutional Court notes kept apart",
+  "details": [],
+  "flagged": []
+ },
+ {
+  "number": 7,
+  "name": "Clean characters",
+  "passed": true,
+  "summary": "NFC, no control/zero-width characters, no mixed-script words, no stray brackets, only expected punctuation, no spaces next to punctuation (text, titles, pending text, removed parts); 1 known source typos",
+  "details": [
+   "Art. 153: known source spacing kept as published: «მოწმე უპასუხებს: “დიახ, ვადასტურებ”.»"
+  ],
+  "flagged": []
+ },
+ {
+  "number": 8,
+  "name": "Chunks fit the search model",
+  "passed": true,
+  "summary": "697 chunks; tokens median 217, max 508 (limit 512); 66 articles split into several chunks",
+  "details": [],
+  "flagged": []
+ },
+ {
+  "number": 9,
+  "name": "Changes since the previous version explained",
+  "passed": true,
+  "summary": "first version: nothing to compare",
+  "details": [],
+  "flagged": []
+ },
+ {
+  "number": 10,
+  "name": "Checked by eye (manual)",
+  "passed": null,
+  "summary": "10 sample articles listed in quality/eye-check/civil-procedure-v178.md; waiting for a person to check",
+  "details": [],
+  "flagged": []
+ }
+]

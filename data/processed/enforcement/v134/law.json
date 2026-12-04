@@ -16,11 +16,12 @@
   "მუხლი 91^16. ფაქტების კონსტატაცია საჯარო ადგილებში"
  ],
  "doubtful_spaces": {
-  "dropped at edge": 1991,
-  "already spaced": 186,
+  "dropped at edge": 1988,
+  "already spaced": 177,
   "removed (no space in PDF)": 16,
   "removed (next to punctuation)": 50,
-  "kept (space in PDF)": 3
+  "kept (PDF can't tell)": 5,
+  "kept (space in PDF)": 7
  },
  "pending_without_open_bracket": [],
  "title_lines": [
@@ -39,6 +40,6 @@
  "raw_pdf": "20261201T194512Z_enforcement-18442-v134_025a312c.pdf",
  "raw_pdf_sha256": "025a312c75e5cda9632d98f73b59e3889ff09493b80c8e8218c43ab5c41342f5",
  "fetched_at": "2026-12-01T19:43:20.572564+00:00",
- "parser_version": "0.1.2",
+ "parser_version": "0.1.5",
  "embedding_model": "nkatsitadze/georgian-e5-small"
 }

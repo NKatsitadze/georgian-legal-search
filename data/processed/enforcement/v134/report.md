@@ -1,6 +1,6 @@
 # Quality report: სააღსრულებო წარმოებათა შესახებ
 
-- Source: matsne.gov.ge document 18442, version 134 (consolidated 10/11/2026), parser 0.1.2
+- Source: matsne.gov.ge document 18442, version 134 (consolidated 10/11/2026), parser 0.1.5
 - **Automatic checks: ALL PASSED**; eye check: passed
 
 | # | check | result | summary |
@@ -8,9 +8,9 @@
 | 1 | Right document | ✅ pass | საქართველოს კანონი №1908, version 134 of 135 (10/11/2026) |
 | 2 | HTML and PDF copies agree | ✅ pass | 230 articles in HTML, 230 in PDF; 0 with different text (PDF: 82 pages, 8 page-break repeats removed) |
 | 3 | No gaps in numbering | ✅ pass | articles 1–114, 116 inserted (superscript) |
-| 4 | Nothing lost | ✅ pass | 341,802 characters in the body; every line filed in one field; 0 anomalies |
+| 4 | Nothing lost | ✅ pass | 341,808 characters in the body; every line filed in one field; 0 anomalies |
 | 5 | Status markers | ✅ pass | 164 in force, 66 repealed, 0 not yet in force; 47 removed parts; 0 pending blocks |
-| 6 | Footnotes and removed items separated | ✅ pass | 885 footnotes and 47 removed items moved out of the article text; 4 Constitutional Court notes kept apart |
+| 6 | Footnotes and removed items separated | ✅ pass | 886 footnotes and 47 removed items moved out of the article text; 4 Constitutional Court notes kept apart |
 | 7 | Clean characters | ✅ pass | NFC, no control/zero-width characters, no mixed-script words, no stray brackets, only expected punctuation, no spaces next to punctuation (text, titles, pending text, removed parts); 1 known source typos |
 | 8 | Chunks fit the search model | ✅ pass | 243 chunks; tokens median 317, max 508 (limit 512); 48 articles split into several chunks |
 | 9 | Changes since the previous version explained | ✅ pass | first version: nothing to compare |
@@ -22,7 +22,6 @@
 
 ## 3. No gaps in numbering
 
-- flagged for the eye check: Art. 2¹: the text ends without punctuation: check the last sentence is complete and nothing (a note, a heading) is glued on
 - flagged for the eye check: Art. 90¹: the text ends without punctuation: check the last sentence is complete and nothing (a note, a heading) is glued on
 
 ## 5. Status markers
@@ -35,11 +34,12 @@
 
 ## Doubtful spaces (decided with the PDF)
 
-- dropped at edge: 1991
-- already spaced: 186
+- dropped at edge: 1988
+- already spaced: 177
 - removed (no space in PDF): 16
 - removed (next to punctuation): 50
-- kept (space in PDF): 3
+- kept (PDF can't tell): 5
+- kept (space in PDF): 7
 
 ## Notes
 
