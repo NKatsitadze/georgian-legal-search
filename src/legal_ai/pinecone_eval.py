@@ -108,11 +108,12 @@ def rerank_main(args, qs, pairs) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--split", default="dev")
+    ap.add_argument("--rewrites", default="haiku-nothink", help="cached rewrites: experiments/rewrite/<name>--<split>.json")
     ap.add_argument("--rerank", help="name of a stage-3 rerank run")
     ap.add_argument("--thinking", default="disabled", choices=["disabled", "adaptive"])
     args = ap.parse_args()
     qs = E.load_questions(args.split)
-    cache_path = ROOT / "experiments" / "rewrite" / f"haiku-nothink--{args.split}.json"
+    cache_path = ROOT / "experiments" / "rewrite" / f"{args.rewrites}--{args.split}.json"
     # Without cached rewrites (making them is a paid Claude call) only the original question is searched.
     cache = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path.exists() else None
     pairs = {q["question"]: cache[q["question"]] if cache else q["question"] for q in qs}
@@ -123,7 +124,7 @@ def main() -> None:
     if cache:
         variants["pinecone both_rw2x"] = pine["both_rw2x"]
     pooled = {r["id"]: r["extra_gold"] for r in map(json.loads, (ROOT / "testset" / "pooled.jsonl").read_text().splitlines())}
-    lines = [f"{args.split} ({len(qs)} questions), " + ("cached rewrites" if cache else "no rewrites (original question only)"),
+    lines = [f"{args.split} ({len(qs)} questions), " + (f"cached rewrites {args.rewrites}" if cache else "no rewrites (original question only)"),
              "| search | nDCG@10 | hit@5 | recall@20 | nDCG@10 pooled | hit@5 pooled |", "|---|---|---|---|---|---|"]
     per = {}
     for name, ranks in variants.items():
