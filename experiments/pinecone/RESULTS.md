@@ -320,3 +320,15 @@ dev (85 questions), cached rewrites
 |---|---|---|---|---|---|
 | pinecone original | 0.537 | 0.706 | 0.782 | 0.536 | 0.741 |
 | pinecone both_rw2x | 0.700 | 0.835 | 0.894 | 0.713 | 0.882 |
+
+## Pinecone search (2026-12-04 18:59), new-law questions (testset/new-laws.jsonl, 30 approved by Nika), original question only
+
+newlaws (30 questions), no rewrites (original question only)
+| search | nDCG@10 | hit@5 | recall@20 | nDCG@10 pooled | hit@5 pooled |
+|---|---|---|---|---|---|
+| pinecone original | 0.563 | 0.667 | 0.867 | 0.563 | 0.667 |
+
+Per question (original question only): the gold is in the top 5 for 20/30 and in the top 20 for 26/30. Misses are
+everyday wording the law doesn't use: "ქურდი შემოიჭრა … ჩავარტყი" (self-defence, Criminal Code 28: the search finds
+theft, 177), "13 წლის ბიჭმა … მოიპარა" (age of criminal responsibility, 33), the appeal deadline from a "district
+court" (Civil Procedure 369), expropriation of land (Constitution 19). The site's AI rewrite exists for exactly this.
