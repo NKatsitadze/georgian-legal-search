@@ -46,3 +46,22 @@ rewrite model claude-haiku-5-5, test (153 questions)
 rewrite − original nDCG@10: +0.138 (95% CI +0.066 … +0.210)
 both − original nDCG@10: +0.175 (95% CI +0.128 … +0.222)
 both_rw2x − original nDCG@10: +0.196 (95% CI +0.145 … +0.247)
+
+## Prompt v2: "name the legal question first, and general rules (age, defence, time limits)" (2026-12-04)
+
+Cost $0.024 (Haiku: old prompt on newlaws $0.0043; v2 on dev $0.0152 and newlaws $0.0049). Search: Pinecone,
+both_rw2x (the site's method), before the rerank step.
+
+| set | prompt | nDCG@10 | hit@5 | recall@20 |
+|---|---|---|---|---|
+| dev (85, original 7 laws) | live (haiku-nothink) | 0.700 | 0.835 | 0.894 |
+| dev | v2 | 0.693 | 0.847 | 0.900 |
+| newlaws (30) | live | 0.695 | 0.867 | 0.933 |
+| newlaws | v2 | 0.749 | 0.900 | 0.967 |
+
+Per question the churn is large: dev 20 better / 20 worse, newlaws 8 better / 7 worse, so the dev change is noise
+and the newlaws gain (n=30) is suggestive, not proven. The motivating question ("13 წლის ბიჭმა ტელეფონი
+მოიპარა", Criminal Code 33) is not in the top 20 with either prompt, although v2's rewrite leads with "სისხლის
+სამართლებრივი პასუხისმგებლობის მინიმალური ასაკი": Art. 33 says "შეურაცხაობა ასაკის გამო … არ შეერაცხება ბრალად
+… თოთხმეტი წელი", sharing almost no words with that. On the live site the reranker (top 50) lifts it to 5th.
+A vocabulary gap like this needs the law side changed (e.g. example questions per article), not the rewrite.
