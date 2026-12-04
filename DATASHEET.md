@@ -6,10 +6,10 @@ from, and a link to that exact version on matsne.
 
 **Status:** v0, built 2026-11-24/25, not yet published. Before publishing (Phase 7): confirm the
 license for our additions and ask the Legislative Herald for a written OK (see "Legal status").
-**Quality:** all 10 quality checks pass for all 15 laws; see [quality/REPORT.md](quality/REPORT.md). The first 7
+**Quality:** all 10 quality checks pass for all 16 laws; see [quality/REPORT.md](quality/REPORT.md). The first 7
 laws are v0 (2026-11-24/25); batch 1 (Constitution, State Pensions, Funded Pensions, Road Traffic, Aliens,
 Enforcement) was added on 2026-12-01; batch 2 (the big codes, one at a time) added the Criminal Code and the
-Criminal Procedure Code on 2026-12-02.
+Criminal Procedure Code on 2026-12-02 and the Civil Procedure Code on 2026-12-04.
 
 > **matsne.gov.ge is the authoritative source.** This dataset is a copy made for search and research.
 > It is not legal advice, and it can be behind the official text. For anything that matters, read the law
@@ -42,12 +42,13 @@ A non-commercial open project.
 | road-traffic | საგზაო მოძრაობის შესახებ | 2169396 | 36 | 25/06/2026 | 69 | 69 | 0 | 0 | 201 |
 | aliens | უცხოელთა და მოქალაქეობის არმქონე პირთა სამართლებრივი მდგომარეობის შესახებ | 2278806 | 23 | 25/06/2026 | 98 | 97 | 1 | 0 | 153 |
 | enforcement | სააღსრულებო წარმოებათა შესახებ | 18442 | 134 | 10/11/2026 | 230 | 164 | 66 | 0 | 243 |
-| criminal-code | საქართველოს სისხლის სამართლის კოდექსი | 16426 | 296 | 25/06/2026 | 580 | 528 | 52 | 0 | 599 |
-| criminal-procedure | საქართველოს სისხლის სამართლის საპროცესო კოდექსი | 90034 | 179 | 28/10/2026 | 382 | 358 | 24 | 0 | 507 |
-| **total** | | | | | **4,824** | **4,202** | **602** | **20** | **5,693** |
+| criminal-code | საქართველოს სისხლის სამართლის კოდექსი | 16426 | 296 | 25/06/2026 | 580 | 528 | 52 | 0 | 603 |
+| criminal-procedure | საქართველოს სისხლის სამართლის საპროცესო კოდექსი | 90034 | 179 | 28/10/2026 | 382 | 358 | 24 | 0 | 508 |
+| civil-procedure | საქართველოს სამოქალაქო საპროცესო კოდექსი | 29962 | 178 | 24/06/2026 | 644 | 586 | 58 | 0 | 697 |
+| **total** | | | | | **5,468** | **4,788** | **660** | **20** | **6,395** |
 
 - **Version** is matsne's number for the consolidated version (0 = oldest). Each law is the newest
-  consolidated version available when downloaded (2026-11-24 for the first 7, 2026-12-01 for batch 1, 2026-12-02 for the Criminal Code and Criminal Procedure Code); the daily
+  consolidated version available when downloaded (2026-11-24 for the first 7, 2026-12-01 for batch 1, 2026-12-02 for the Criminal Code and Criminal Procedure Code, 2026-12-04 for the Civil Procedure Code); the daily
   job keeps them current.
 - **Repealed** articles are kept, with an empty text and status `repealed`, so the numbering stays
   complete and a citation to a repealed article can be recognized.
@@ -146,7 +147,7 @@ Repealed articles have no chunks.
    | 7 | clean characters: NFC, no control characters, no mixed scripts, only expected punctuation, no stray spaces next to punctuation |
    | 8 | every chunk fits the search model's 512 tokens |
    | 9 | changes since the previous version listed (from the first update on) |
-   | 10 | a person compared sample articles with matsne: 80 articles over the first 7 laws, 60 over batch 1, 10 each for the Criminal Code and Criminal Procedure Code |
+   | 10 | a person compared sample articles with matsne: 80 articles over the first 7 laws, 60 over batch 1, 10 each for the Criminal Code, Criminal Procedure Code and Civil Procedure Code |
 
 Rebuild one law with `uv run python -m legal_ai.build <law_id>`, and the overall report with
 `uv run python -m legal_ai.quality_report`.
@@ -167,7 +168,7 @@ Rebuild one law with `uv run python -m legal_ai.build <law_id>`, and the overall
 - **Cross-references** between articles are not extracted yet.
 - **Inserted article numbers and vector search:** the search model's tokenizer reads "3¹" as "31".
   Use `article_id` (or keyword search) to look up an article by number.
-- Only 15 laws, no bylaws or court practice. Questions about anything else are out of scope.
+- Only 16 laws, no bylaws or court practice. Questions about anything else are out of scope.
 
 ## 6. Intended use
 
@@ -187,7 +188,7 @@ studying Georgian legal language; tracking how the laws change (from Phase 5 on)
   Art. 8(1)(a), excludes official documents such as laws.
 - **matsne holds a database right** (same law, Art. 54–56) against copying all or a substantial part of
   its database. A lawful user may extract and re-use insubstantial parts for any purpose (Art. 55(1)).
-  15 laws out of matsne's large collection, downloaded once at the requested crawl rate, is an
+  16 laws out of matsne's large collection, downloaded once at the requested crawl rate, is an
   insubstantial part in our reading. This is our reading, not legal advice. A written confirmation from
   the Legislative Herald will be requested before publishing.
 - **Our additions** (structure, IDs, metadata, chunks, vectors, quality reports): license to be decided

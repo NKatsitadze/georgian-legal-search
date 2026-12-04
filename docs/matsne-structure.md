@@ -240,6 +240,26 @@ HTML-vs-PDF comparison could never see them:
 - **A part number can lack the space after its dot**: "3.ოჯახის წევრი" (Art. 3), "3.(ამოღებულია …)" (Art. 53).
 - **Law numbers mix scripts by design**: "№76-Iს" (Roman numeral + Georgian suffix, Art. 332¹); check 7 accepts them.
 
+## Learned from the Civil Procedure Code (batch 2; 2026-12-04)
+| law_id | matsne ID | number | adopted | type | versions | newest version |
+|---|---|---|---|---|---|---|
+| civil-procedure | 29962 | 1106 | 14/11/1997 | საქართველოს კანონი | 179 | 24/06/2026 |
+
+- **Constitutional Court notes come in more wordings** than "(არაკონსტიტუციურად …)" / "(ძალადაკარგულად იქნა ცნობილი …) -":
+  the voided text first ("(191-ე მუხლის მე-3 ნაწილი ძალადაკარგულად იქნა ცნობილი) -", Criminal Procedure 191), no dash
+  (159), after a sentence on the same line (Civil Procedure 271), and **over several paragraphs** with lettered items
+  ("(ძალადაკარგულად იქნა ცნობილი:" … ") -", Criminal Procedure 313; Civil Procedure 426, whose last line also carries the
+  citation). Recognized by the Court's wording inside a balanced bracket; check 6 fails on that wording left in text.
+- **More court citations**: "… სასამართლოს პირველი კოლეგიის …" (also Enforcement 2¹), "… განმწესრიგებელი სხდომის … საოქმო
+  ჩანაწერი №1/7/681", and matsne's misspelling "საკონსტიტუციოს სასამართლოს" (212).
+- **A line break inside a superscript** ("<sup>…\n1</sup>", heading 81¹) is not a space; one after the digits can be
+  ("144<sup>3\n</sup>მუხლებით"). Fixing this also fixed "339 1", "3 1.", "175 2" in the Criminal Code.
+- **Annotation links in a chapter title** ("თავი IV" + "სასამართლოს შემადგენლობა. აცილება #") are the chapter's: kept in
+  law.json `chapter_annotations` (51).
+- **`zogadinacilixml` paragraphs are sections of the whole code**: "ზოგადი ნაწილი"/"კერძო ნაწილი" (Criminal Code, Criminal
+  Procedure) and "… გარდამავალი და დასკვნითი დებულებანი" (before Art. 433); now the top of an article's place.
+- matsne's own typo kept as published: English quotes “…” in Art. 153.
+
 ## Still to look at (when the parser meets them)
 - Tables (Tax Code has 406 table rows).
 - Repealed articles (ძალადაკარგულია) and removed parts (ამოღებულია): exact wording and layout.

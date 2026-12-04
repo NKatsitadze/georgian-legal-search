@@ -1,11 +1,11 @@
 # Quality report: Georgian laws dataset v0
 
-Generated 2026-12-02 by `uv run python -m legal_ai.quality_report` from the builds in
+Generated 2026-12-04 by `uv run python -m legal_ai.quality_report` from the builds in
 `data/processed/`. Each law also has its own detailed report (`data/processed/<law>/v<n>/report.md`).
 
 ## Result
 
-**All 10 checks pass for all 15 laws.** 4,824 articles (4,202 in force, 602 repealed, 20 that exist only as future text), 75 blocks of text not yet in force, 5,693 search chunks.
+**All 10 checks pass for all 16 laws.** 5,468 articles (4,788 in force, 660 repealed, 20 that exist only as future text), 75 blocks of text not yet in force, 6,395 search chunks.
 
 | law | matsne ID | version used | consolidated | articles | in force | repealed | future only | pending blocks | removed parts | footnotes | chunks | checks |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -20,11 +20,12 @@ Generated 2026-12-02 by `uv run python -m legal_ai.quality_report` from the buil
 | funded-pensions | 4280127 | 13 of 0–13 | 16/09/2026 | 60 | 50 | 9 | 1 | 1 | 21 | 112 | 111 | 10/10 |
 | road-traffic | 2169396 | 36 of 0–36 | 25/06/2026 | 69 | 69 | 0 | 0 | 0 | 2 | 88 | 201 | 10/10 |
 | aliens | 2278806 | 23 of 0–23 | 25/06/2026 | 98 | 97 | 1 | 0 | 0 | 9 | 159 | 153 | 10/10 |
-| enforcement | 18442 | 134 of 0–134 | 10/11/2026 | 230 | 164 | 66 | 0 | 0 | 47 | 885 | 243 | 10/10 |
+| enforcement | 18442 | 134 of 0–134 | 10/11/2026 | 230 | 164 | 66 | 0 | 0 | 47 | 886 | 243 | 10/10 |
 | constitution | 30346 | 36 of 0–36 | 29/06/2020 | 78 | 78 | 0 | 0 | 0 | 0 | 156 | 87 | 10/10 |
-| criminal-code | 16426 | 296 of 0–296 | 25/06/2026 | 580 | 528 | 52 | 0 | 2 | 27 | 1,590 | 599 | 10/10 |
-| criminal-procedure | 90034 | 179 of 0–179 | 28/10/2026 | 382 | 358 | 24 | 0 | 0 | 53 | 735 | 507 | 10/10 |
-| **total** | | | | **4,824** | **4,202** | **602** | **20** | **75** | **471** | **10,124** | **5,693** | |
+| criminal-code | 16426 | 296 of 0–296 | 25/06/2026 | 580 | 528 | 52 | 0 | 2 | 27 | 1,590 | 603 | 10/10 |
+| criminal-procedure | 90034 | 179 of 0–179 | 28/10/2026 | 382 | 358 | 24 | 0 | 0 | 53 | 735 | 508 | 10/10 |
+| civil-procedure | 29962 | 178 of 0–178 | 24/06/2026 | 644 | 586 | 58 | 0 | 0 | 47 | 1,064 | 697 | 10/10 |
+| **total** | | | | **5,468** | **4,788** | **660** | **20** | **75** | **518** | **11,189** | **6,395** | |
 
 All files were downloaded from matsne.gov.ge on 2026-11-24. "Future only" articles have no text in force yet; their future text is in `pending`. "Footnotes" are the notes naming the amending laws, kept out of the article text.
 
@@ -32,16 +33,16 @@ All files were downloaded from matsne.gov.ge on 2026-11-24. "Future only" articl
 
 | # | check | result per law |
 |---|---|---|
-| 1 | Right document | labor-code: ✅; tax-code: ✅; civil-code: ✅; admin-offences-code: ✅; consumer-rights: ✅; personal-data: ✅; entrepreneurs: ✅; state-pensions: ✅; funded-pensions: ✅; road-traffic: ✅; aliens: ✅; enforcement: ✅; constitution: ✅; criminal-code: ✅; criminal-procedure: ✅ |
-| 2 | HTML and PDF copies agree | labor-code: ✅; tax-code: ✅; civil-code: ✅; admin-offences-code: ✅; consumer-rights: ✅; personal-data: ✅; entrepreneurs: ✅; state-pensions: ✅; funded-pensions: ✅; road-traffic: ✅; aliens: ✅; enforcement: ✅; constitution: ✅; criminal-code: ✅; criminal-procedure: ✅ |
-| 3 | No gaps in numbering | labor-code: ✅; tax-code: ✅; civil-code: ✅; admin-offences-code: ✅; consumer-rights: ✅; personal-data: ✅; entrepreneurs: ✅; state-pensions: ✅; funded-pensions: ✅; road-traffic: ✅; aliens: ✅; enforcement: ✅; constitution: ✅; criminal-code: ✅; criminal-procedure: ✅ |
-| 4 | Nothing lost | labor-code: ✅; tax-code: ✅; civil-code: ✅; admin-offences-code: ✅; consumer-rights: ✅; personal-data: ✅; entrepreneurs: ✅; state-pensions: ✅; funded-pensions: ✅; road-traffic: ✅; aliens: ✅; enforcement: ✅; constitution: ✅; criminal-code: ✅; criminal-procedure: ✅ |
-| 5 | Status markers | labor-code: ✅; tax-code: ✅; civil-code: ✅; admin-offences-code: ✅; consumer-rights: ✅; personal-data: ✅; entrepreneurs: ✅; state-pensions: ✅; funded-pensions: ✅; road-traffic: ✅; aliens: ✅; enforcement: ✅; constitution: ✅; criminal-code: ✅; criminal-procedure: ✅ |
-| 6 | Footnotes and removed items separated | labor-code: ✅; tax-code: ✅; civil-code: ✅; admin-offences-code: ✅; consumer-rights: ✅; personal-data: ✅; entrepreneurs: ✅; state-pensions: ✅; funded-pensions: ✅; road-traffic: ✅; aliens: ✅; enforcement: ✅; constitution: ✅; criminal-code: ✅; criminal-procedure: ✅ |
-| 7 | Clean characters | labor-code: ✅; tax-code: ✅; civil-code: ✅; admin-offences-code: ✅; consumer-rights: ✅; personal-data: ✅; entrepreneurs: ✅; state-pensions: ✅; funded-pensions: ✅; road-traffic: ✅; aliens: ✅; enforcement: ✅; constitution: ✅; criminal-code: ✅; criminal-procedure: ✅ |
-| 8 | Chunks fit the search model | labor-code: ✅; tax-code: ✅; civil-code: ✅; admin-offences-code: ✅; consumer-rights: ✅; personal-data: ✅; entrepreneurs: ✅; state-pensions: ✅; funded-pensions: ✅; road-traffic: ✅; aliens: ✅; enforcement: ✅; constitution: ✅; criminal-code: ✅; criminal-procedure: ✅ |
-| 9 | Changes since the previous version explained | labor-code: ✅; tax-code: ✅; civil-code: ✅; admin-offences-code: ✅; consumer-rights: ✅; personal-data: ✅; entrepreneurs: ✅; state-pensions: ✅; funded-pensions: ✅; road-traffic: ✅; aliens: ✅; enforcement: ✅; constitution: ✅; criminal-code: ✅; criminal-procedure: ✅ |
-| 10 | Checked by eye (manual) | labor-code: ✅; tax-code: ✅; civil-code: ✅; admin-offences-code: ✅; consumer-rights: ✅; personal-data: ✅; entrepreneurs: ✅; state-pensions: ✅; funded-pensions: ✅; road-traffic: ✅; aliens: ✅; enforcement: ✅; constitution: ✅; criminal-code: ✅; criminal-procedure: ✅ |
+| 1 | Right document | labor-code: ✅; tax-code: ✅; civil-code: ✅; admin-offences-code: ✅; consumer-rights: ✅; personal-data: ✅; entrepreneurs: ✅; state-pensions: ✅; funded-pensions: ✅; road-traffic: ✅; aliens: ✅; enforcement: ✅; constitution: ✅; criminal-code: ✅; criminal-procedure: ✅; civil-procedure: ✅ |
+| 2 | HTML and PDF copies agree | labor-code: ✅; tax-code: ✅; civil-code: ✅; admin-offences-code: ✅; consumer-rights: ✅; personal-data: ✅; entrepreneurs: ✅; state-pensions: ✅; funded-pensions: ✅; road-traffic: ✅; aliens: ✅; enforcement: ✅; constitution: ✅; criminal-code: ✅; criminal-procedure: ✅; civil-procedure: ✅ |
+| 3 | No gaps in numbering | labor-code: ✅; tax-code: ✅; civil-code: ✅; admin-offences-code: ✅; consumer-rights: ✅; personal-data: ✅; entrepreneurs: ✅; state-pensions: ✅; funded-pensions: ✅; road-traffic: ✅; aliens: ✅; enforcement: ✅; constitution: ✅; criminal-code: ✅; criminal-procedure: ✅; civil-procedure: ✅ |
+| 4 | Nothing lost | labor-code: ✅; tax-code: ✅; civil-code: ✅; admin-offences-code: ✅; consumer-rights: ✅; personal-data: ✅; entrepreneurs: ✅; state-pensions: ✅; funded-pensions: ✅; road-traffic: ✅; aliens: ✅; enforcement: ✅; constitution: ✅; criminal-code: ✅; criminal-procedure: ✅; civil-procedure: ✅ |
+| 5 | Status markers | labor-code: ✅; tax-code: ✅; civil-code: ✅; admin-offences-code: ✅; consumer-rights: ✅; personal-data: ✅; entrepreneurs: ✅; state-pensions: ✅; funded-pensions: ✅; road-traffic: ✅; aliens: ✅; enforcement: ✅; constitution: ✅; criminal-code: ✅; criminal-procedure: ✅; civil-procedure: ✅ |
+| 6 | Footnotes and removed items separated | labor-code: ✅; tax-code: ✅; civil-code: ✅; admin-offences-code: ✅; consumer-rights: ✅; personal-data: ✅; entrepreneurs: ✅; state-pensions: ✅; funded-pensions: ✅; road-traffic: ✅; aliens: ✅; enforcement: ✅; constitution: ✅; criminal-code: ✅; criminal-procedure: ✅; civil-procedure: ✅ |
+| 7 | Clean characters | labor-code: ✅; tax-code: ✅; civil-code: ✅; admin-offences-code: ✅; consumer-rights: ✅; personal-data: ✅; entrepreneurs: ✅; state-pensions: ✅; funded-pensions: ✅; road-traffic: ✅; aliens: ✅; enforcement: ✅; constitution: ✅; criminal-code: ✅; criminal-procedure: ✅; civil-procedure: ✅ |
+| 8 | Chunks fit the search model | labor-code: ✅; tax-code: ✅; civil-code: ✅; admin-offences-code: ✅; consumer-rights: ✅; personal-data: ✅; entrepreneurs: ✅; state-pensions: ✅; funded-pensions: ✅; road-traffic: ✅; aliens: ✅; enforcement: ✅; constitution: ✅; criminal-code: ✅; criminal-procedure: ✅; civil-procedure: ✅ |
+| 9 | Changes since the previous version explained | labor-code: ✅; tax-code: ✅; civil-code: ✅; admin-offences-code: ✅; consumer-rights: ✅; personal-data: ✅; entrepreneurs: ✅; state-pensions: ✅; funded-pensions: ✅; road-traffic: ✅; aliens: ✅; enforcement: ✅; constitution: ✅; criminal-code: ✅; criminal-procedure: ✅; civil-procedure: ✅ |
+| 10 | Checked by eye (manual) | labor-code: ✅; tax-code: ✅; civil-code: ✅; admin-offences-code: ✅; consumer-rights: ✅; personal-data: ✅; entrepreneurs: ✅; state-pensions: ✅; funded-pensions: ✅; road-traffic: ✅; aliens: ✅; enforcement: ✅; constitution: ✅; criminal-code: ✅; criminal-procedure: ✅; civil-procedure: ✅ |
 
 What the main checks mean in practice:
 
@@ -61,14 +62,15 @@ What the main checks mean in practice:
   - constitution: 78 articles in HTML, 78 in PDF; 0 with different text (PDF: 23 pages, 0 page-break repeats removed)
   - criminal-code: 580 articles in HTML, 580 in PDF; 0 with different text (PDF: 167 pages, 6 page-break repeats removed)
   - criminal-procedure: 382 articles in HTML, 382 in PDF; 0 with different text (PDF: 134 pages, 4 page-break repeats removed)
-  - Articles matched only loosely (same letters and digit counts, but the PDF reader placed a raised digit or a table cell differently): tax-code 6, admin-offences-code 6, enforcement 3, criminal-code 4, criminal-procedure 2. All of them were put into the eye-check sample first.
+  - civil-procedure: 644 articles in HTML, 644 in PDF; 0 with different text (PDF: 146 pages, 3 page-break repeats removed)
+  - Articles matched only loosely (same letters and digit counts, but the PDF reader placed a raised digit or a table cell differently): tax-code 6, admin-offences-code 6, enforcement 3, criminal-code 1, criminal-procedure 2, civil-procedure 1. All of them were put into the eye-check sample first.
   - admin-offences-code has 7 fewer articles in the PDF count: new future articles that sit in one bracket with the article before them (e.g. 103³ and 103⁴) are read into that article's span by the PDF reader, and their text is compared there.
   - funded-pensions has 1 fewer articles in the PDF count: new future articles that sit in one bracket with the article before them (e.g. 103³ and 103⁴) are read into that article's span by the PDF reader, and their text is compared there.
 - **Nothing lost (4).** Every line of the document body ends up in exactly one field (article text, title, footnotes, removed parts, pending text, closing block):
   - labor-code: 120,187 characters in the body; every line filed in one field; 0 anomalies
   - tax-code: 873,087 characters in the body; every line filed in one field; 0 anomalies
   - civil-code: 726,768 characters in the body; every line filed in one field; 0 anomalies
-  - admin-offences-code: 1,287,873 characters in the body; every line filed in one field; 0 anomalies
+  - admin-offences-code: 1,288,350 characters in the body; every line filed in one field; 0 anomalies
   - consumer-rights: 76,613 characters in the body; every line filed in one field; 0 anomalies
   - personal-data: 173,556 characters in the body; every line filed in one field; 0 anomalies
   - entrepreneurs: 329,925 characters in the body; every line filed in one field; 0 anomalies
@@ -76,11 +78,12 @@ What the main checks mean in practice:
   - funded-pensions: 151,884 characters in the body; every line filed in one field; 0 anomalies
   - road-traffic: 251,890 characters in the body; every line filed in one field; 0 anomalies
   - aliens: 182,936 characters in the body; every line filed in one field; 0 anomalies
-  - enforcement: 341,802 characters in the body; every line filed in one field; 0 anomalies
+  - enforcement: 341,808 characters in the body; every line filed in one field; 0 anomalies
   - constitution: 101,275 characters in the body; every line filed in one field; 0 anomalies
-  - criminal-code: 639,190 characters in the body; every line filed in one field; 0 anomalies
-  - criminal-procedure: 571,871 characters in the body; every line filed in one field; 0 anomalies
-- **Chunks fit the search model (8).** georgian-e5-small reads at most 512 tokens and silently cuts the rest, so every chunk is counted with its own tokenizer, header included. Max per law: labor-code 505, tax-code 508, civil-code 508, admin-offences-code 508, consumer-rights 507, personal-data 507, entrepreneurs 508, state-pensions 485, funded-pensions 508, road-traffic 507, aliens 508, enforcement 508, constitution 505, criminal-code 508, criminal-procedure 508.
+  - criminal-code: 639,200 characters in the body; every line filed in one field; 0 anomalies
+  - criminal-procedure: 571,874 characters in the body; every line filed in one field; 0 anomalies
+  - civil-procedure: 583,632 characters in the body; every line filed in one field; 0 anomalies
+- **Chunks fit the search model (8).** georgian-e5-small reads at most 512 tokens and silently cuts the rest, so every chunk is counted with its own tokenizer, header included. Max per law: labor-code 505, tax-code 508, civil-code 508, admin-offences-code 508, consumer-rights 507, personal-data 507, entrepreneurs 508, state-pensions 485, funded-pensions 508, road-traffic 507, aliens 508, enforcement 508, constitution 505, criminal-code 508, criminal-procedure 507, civil-procedure 508.
 - **Changes explained (9)** compares with the previous build. This is the first build of every law, so there is nothing to compare yet; it starts working with the daily updates (Phase 5).
 
 ## Eye check (check 10)
@@ -104,8 +107,9 @@ Automatic checks compare our text with matsne's own HTML and PDF, so they cannot
 | constitution | 10/10 | PASS | Nika, 2026-12-01 (10/10 fine, on the review page; a quick look, about 9 s per article) |
 | criminal-code | 10/10 | PASS | Nika, 2026-12-01 (10/10 fine, on the review page; a quick look, about 5 s per article) |
 | criminal-procedure | 10/10 | PASS | Nika, 2026-12-01 (10/10 fine, on the review page; a quick look, about 8 s per article) |
+| civil-procedure | 10/10 | PASS | Nika, 2026-12-04 (10/10 fine, on the review page; about 10 s per article, ~20 s on the flagged ones) |
 
-160 articles in total. The Labor Code (the first law built) had 20 articles, half of them random; the others had 10 each, reviewed on a side-by-side page (matsne's rendering next to ours).
+170 articles in total. The Labor Code (the first law built) had 20 articles, half of them random; the others had 10 each, reviewed on a side-by-side page (matsne's rendering next to ours).
 
 **How thorough:** the review page recorded the time of each verdict. Administrative Offences, Tax and Civil Code got about 5–17 seconds per article; Personal Data about 3 s, Entrepreneurs and Consumer Rights about 1–2 s, which is too fast to compare long articles in full. For those three laws the eye check is a quick look; the automatic HTML-vs-PDF comparison (check 2) is the main evidence.
 
@@ -127,6 +131,7 @@ Kept exactly as published, not corrected (listed in `quality/source-typos.json`)
 - admin-offences-code version 642, Art. 239: "პირები .": space before/after punctuation in matsne's own text (HTML and PDF); kept as published
 - road-traffic version 36, Art. 19: "მX0,115": Latin capital 'X' used as the multiplication sign in matsne's text (HTML and PDF: '0,175 მX0,115 მ'); kept as published
 - enforcement version 134, Art. 38: "თავისუფლდება :": space before/after punctuation in matsne's own text (HTML and PDF); kept as published
+- civil-procedure version 178, Art. 153: "მოწმე უპასუხებს: “დიახ, ვადასტურებ”.": English quotes “…” instead of Georgian „…“ in matsne's text (HTML and PDF); kept as published
 
 ## Problems found and fixed while building
 
@@ -144,7 +149,7 @@ Most checks failed at first on some law. The main problems, and what each would 
 
 ## Known limitations
 
-- Only these 15 laws; no subordinate acts (their consolidated versions are a paid matsne service), no court practice, no Constitutional Court decisions (only the notes matsne attaches to articles, kept in `court_notes`).
+- Only these 16 laws; no subordinate acts (their consolidated versions are a paid matsne service), no court practice, no Constitutional Court decisions (only the notes matsne attaches to articles, kept in `court_notes`).
 - Dates are per **consolidated version of the whole law**, not per article: matsne does not give an effective date for each article. Future dates are stored where matsne states them.
 - A consolidated version can lag behind the official publication of an amendment.
 - Spacing follows the PDF where it can be decided; elsewhere it follows what a browser shows. Tables are flattened to text, one row per line.

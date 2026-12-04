@@ -26,11 +26,10 @@ here it's written ¹.
 Tick a box as `[x]` when the article is fine; otherwise write what's wrong under "Notes". At the end set
 the result line to `Result: PASS` (all fine) or `Result: FAIL` (anything wrong).
 
-Result: (not checked yet)
+Result: PASS
 
-Checked by:
-
-## [ ] Art. 2. უფლების სასამართლო წესით დაცვა  (in_force)
+Checked by: Nika, 2026-12-04 (10/10 fine, on the review page; about 10 s per article, ~20 s on the flagged ones)
+## [x] Art. 2. უფლების სასამართლო წესით დაცვა  (in_force)
 
 - Look at: had matsne "#" link marks: check no "#" or link text is left in the text
 - Ours has: 2 numbered parts, 0 lettered items
@@ -44,7 +43,7 @@ Checked by:
 
 Notes:
 
-## [ ] Art. 5¹. არასრულწლოვნის უფლებების დაცვასთან დაკავშირებულ პროცესში მონაწილე პირთა სპეციალიზაცია  (in_force)
+## [x] Art. 5¹. არასრულწლოვნის უფლებების დაცვასთან დაკავშირებულ პროცესში მონაწილე პირთა სპეციალიზაცია  (in_force)
 
 - Look at: inserted article (superscript number): check it is a separate article, not merged with its neighbor
 - Ours has: 2 numbered parts, 0 lettered items
@@ -58,7 +57,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 11. სამოქალაქო საქმეების უწყებრივი დაქვემდებარება სასამართლოებისადმი  (in_force)
+## [x] Art. 11. სამოქალაქო საქმეების უწყებრივი დაქვემდებარება სასამართლოებისადმი  (in_force)
 
 - Look at: has removed parts: check the list matches matsne's "(ამოღებულია …)" lines
 - Ours has: 5 numbered parts, 7 lettered items
@@ -84,7 +83,7 @@ Removed parts: ბ) (ამოღებულია);; გ) (ამოღებ�
 
 Notes:
 
-## [ ] Art. 43. (ამოღებულია)  (repealed)
+## [x] Art. 43. (ამოღებულია)  (repealed)
 
 - Look at: repealed: matsne should show only the heading with "(ამოღებულია)", no text
 - Ours has: no text
@@ -97,7 +96,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 119. მტკიცებულებათა უზრუნველყოფის შესახებ გამოტანილი განჩინების გასაჩივრება  (in_force)
+## [x] Art. 119. მტკიცებულებათა უზრუნველყოფის შესახებ გამოტანილი განჩინების გასაჩივრება  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 0 numbered parts, 0 lettered items
@@ -110,7 +109,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 187⁵. სასამართლო მედიაციის ვადა  (in_force)
+## [x] Art. 187⁵. სასამართლო მედიაციის ვადა  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 2 numbered parts, 0 lettered items
@@ -124,7 +123,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 212. სასამართლოში წესრიგის დარღვევისათვის პასუხისმგებლობა  (in_force)
+## [x] Art. 212. სასამართლოში წესრიგის დარღვევისათვის პასუხისმგებლობა  (in_force)
 
 - Look at: one of the longest articles: count the numbered parts and lettered items, check the last sentence
 - Ours has: 11 numbered parts, 2 lettered items
@@ -151,7 +150,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 271. გადაწყვეტილების აღსრულების უზრუნველყოფა  (in_force)
+## [x] Art. 271. გადაწყვეტილების აღსრულების უზრუნველყოფა  (in_force)
 
 - Look at: the PDF cross-check only matched it loosely (a table, or superscript digits in a different order): compare the numbers carefully, e.g. 125² vs 125
 - Ours has: 0 numbered parts, 0 lettered items
@@ -164,7 +163,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 356⁶. დაუსწრებელი გადაწყვეტილება  (in_force)
+## [x] Art. 356⁶. დაუსწრებელი გადაწყვეტილება  (in_force)
 
 - Look at: the text ends without punctuation: check the last sentence is complete and nothing (a note, a heading) is glued on
 - Ours has: 3 numbered parts, 0 lettered items
@@ -179,7 +178,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 408. საქმის ზეპირი განხილვა  (in_force)
+## [x] Art. 408. საქმის ზეპირი განხილვა  (in_force)
 
 - Look at: the text ends without punctuation: check the last sentence is complete and nothing (a note, a heading) is glued on
 - Ours has: 3 numbered parts, 0 lettered items

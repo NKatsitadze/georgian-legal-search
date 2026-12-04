@@ -15,7 +15,7 @@
   "records": 1467
  },
  "admin-offences-code": {
-  "sync_id": "b6de4657a920f9b8",
+  "sync_id": "870fa7211b131003",
   "version": 643,
   "records": 1031
  },
@@ -55,7 +55,7 @@
   "records": 153
  },
  "enforcement": {
-  "sync_id": "dd05c787fca5e7f5",
+  "sync_id": "7b95a35dd7a5d51a",
   "version": 134,
   "records": 243
  },
@@ -65,13 +65,18 @@
   "records": 87
  },
  "criminal-code": {
-  "sync_id": "5d75b60336a77d8b",
+  "sync_id": "872ace72893e4721",
   "version": 296,
-  "records": 599
+  "records": 603
  },
  "criminal-procedure": {
-  "sync_id": "41d364c48df9a562",
+  "sync_id": "fb6467303b021b0f",
   "version": 179,
-  "records": 507
+  "records": 508
+ },
+ "civil-procedure": {
+  "sync_id": "10a2a5739716d65a",
+  "version": 178,
+  "records": 697
  }
 }
