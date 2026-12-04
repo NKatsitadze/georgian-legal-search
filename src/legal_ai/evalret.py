@@ -25,6 +25,8 @@ from .build import ROOT
 from . import retrieval as R
 
 QUESTIONS = ROOT / "testset" / "questions.jsonl"
+# 30 questions for the 10 laws added after the benchmark (2026-12-04): not part of the frozen benchmark
+NEW_LAWS_QUESTIONS = QUESTIONS.parent / "new-laws.jsonl"
 EXP = ROOT / "experiments"
 RUNS, LOG, TABLE = EXP / "runs", EXP / "results.jsonl", EXP / "RESULTS.md"
 METRICS = ["hit@5", "recall@5", "recall@20", "ndcg@10", "mrr@10"]
@@ -51,7 +53,9 @@ def systems() -> dict:
 
 
 def load_questions(split: str) -> list[dict]:
-    qs = [json.loads(x) for x in QUESTIONS.read_text(encoding="utf-8").splitlines()]
+    """split: dev, test, all (the frozen benchmark) or newlaws (testset/new-laws.jsonl)."""
+    path = NEW_LAWS_QUESTIONS if split == "newlaws" else QUESTIONS
+    qs = [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines()]
     return [q for q in qs if q["gold"] and (split == "all" or q["split"] == split)]
 
 
