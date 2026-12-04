@@ -9,7 +9,8 @@ for Georgian legal search, both published here.
 **Laws (official consolidated texts from [matsne.gov.ge](https://matsne.gov.ge)):** Constitution of Georgia,
 Labor Code, Tax Code, Civil Code, Code of Administrative Offences, Law on Consumer Rights Protection, Law on
 Personal Data Protection, Law on Entrepreneurs, Law on State Pensions, Law on Funded Pensions, Law on Road
-Traffic, Law on the Legal Status of Aliens and Stateless Persons, Law on Enforcement Proceedings. (The benchmark
+Traffic, Law on the Legal Status of Aliens and Stateless Persons, Law on Enforcement Proceedings, Criminal Code,
+Criminal Procedure Code, Civil Procedure Code, General Administrative Code. (The benchmark
 stays on the first 7, so its scores stay comparable.)
 
 ## What is here
