@@ -3,7 +3,7 @@
 Search Georgian law by asking in everyday Georgian, and get the answer as word-for-word quotes from the law,
 each one checked against the article text in code
 ([georgian-legal-search-web.vercel.app](https://georgian-legal-search-web.vercel.app)). It shows what the law texts say
-and is not legal advice. The site is built on an open, checked dataset of 16 Georgian laws and a public benchmark
+and is not legal advice. The site is built on an open, checked dataset of 17 Georgian laws and a public benchmark
 for Georgian legal search, both published here.
 
 **Laws (official consolidated texts from [matsne.gov.ge](https://matsne.gov.ge)):** Constitution of Georgia,
@@ -16,7 +16,7 @@ stays on the first 7, so its scores stay comparable.)
 
 | part | where | what |
 |---|---|---|
-| Dataset | `src/legal_ai/` (build), [DATASHEET.md](DATASHEET.md), [quality/REPORT.md](quality/REPORT.md) | 5,468 articles split by article with version dates, repealed and future versions kept and marked, 10 quality checks per law (HTML vs PDF cross-check, numbering, nothing lost, pattern checks for mistakes both copies share, …) |
+| Dataset | `src/legal_ai/` (build), [DATASHEET.md](DATASHEET.md), [quality/REPORT.md](quality/REPORT.md) | 5,703 articles split by article with version dates, repealed and future versions kept and marked, 10 quality checks per law (HTML vs PDF cross-check, numbering, nothing lost, pattern checks for mistakes both copies share, …) |
 | Benchmark | `testset/`, `benchmark/` | 298 questions in everyday Georgian (drafted by Claude, every one reviewed by a person), 85 dev / 153 test with answers, frozen corpus snapshot, pooled labels, MTEB/BEIR export in `benchmark/mteb/` |
 | Experiments | `experiments/`, [experiments/RESULTS-pooled.md](experiments/RESULTS-pooled.md) | every search method measured one change at a time, with 95% confidence intervals |
 | Search site | `web/` | page + Vercel functions (`web/api/`): the question is embedded in the browser; Claude Haiku rewrites it into legal terms; Pinecone search (e5 vectors + our BM25 as sparse vectors, fused); Haiku reranks the top 50; the answer box shows exact quotes from the top articles, each checked word for word in code |
@@ -62,11 +62,11 @@ Building the laws (`uv run python -m legal_ai.build <law_id>`) downloads from ma
   "Georgian Legal Search (github.com/NKatsitadze/georgian-legal-search)".
 - **The law texts** are not protected by copyright in Georgia (Law on Copyright and Neighbouring Rights,
   Art. 8(1)(a)). Source: Legislative Herald of Georgia, [matsne.gov.ge](https://matsne.gov.ge), which holds a
-  database right (Art. 54); this project uses 16 laws, an insubstantial part (Art. 55(1)). If the Legislative
+  database right (Art. 54); this project uses 17 laws, an insubstantial part (Art. 55(1)). If the Legislative
   Herald objects to any part, it will be removed.
 - Models used: georgian-e5-small (MIT), bge-m3 (MIT), bge-reranker-v2-m3 (Apache-2.0); the site calls Claude Haiku (Anthropic API) and Pinecone.
 
 ## Datasets
 
-- [nkatsitadze/georgian-laws](https://huggingface.co/datasets/nkatsitadze/georgian-laws): the 16 laws by article, kept up to date.
+- [nkatsitadze/georgian-laws](https://huggingface.co/datasets/nkatsitadze/georgian-laws): the 17 laws by article, kept up to date.
 - [nkatsitadze/georgian-legal-retrieval](https://huggingface.co/datasets/nkatsitadze/georgian-legal-retrieval): the benchmark (MTEB format).

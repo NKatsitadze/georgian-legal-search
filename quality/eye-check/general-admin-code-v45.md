@@ -26,11 +26,10 @@ here it's written ¹.
 Tick a box as `[x]` when the article is fine; otherwise write what's wrong under "Notes". At the end set
 the result line to `Result: PASS` (all fine) or `Result: FAIL` (anything wrong).
 
-Result: (not checked yet)
+Result: PASS
 
-Checked by:
-
-## [ ] Art. 2. ტერმინთა განმარტება  (in_force)
+Checked by: Nika, 2026-12-04 (10/10 fine, on the review page; a quick look, about 5 s per article)
+## [x] Art. 2. ტერმინთა განმარტება  (in_force)
 
 - Look at: one of the longest articles: count the numbered parts and lettered items, check the last sentence
 - Ours has: 2 numbered parts, 14 lettered items
@@ -58,7 +57,7 @@ Checked by:
 
 Notes:
 
-## [ ] Art. 3. კოდექსის მოქმედების სფერო  (in_force)
+## [x] Art. 3. კოდექსის მოქმედების სფერო  (in_force)
 
 - Look at: has removed parts: check the list matches matsne's "(ამოღებულია …)" lines
 - Ours has: 5 numbered parts, 13 lettered items
@@ -90,7 +89,7 @@ Removed parts: ვ) (ამოღებულია - 24.06.2025, №700);; ვ�
 
 Notes:
 
-## [ ] Art. 27¹. პერსონალური მონაცემები  (in_force)
+## [x] Art. 27¹. პერსონალური მონაცემები  (in_force)
 
 - Look at: inserted article (superscript number): check it is a separate article, not merged with its neighbor
 - Ours has: 0 numbered parts, 0 lettered items
@@ -103,7 +102,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 33. საიდუმლო ინფორმაციის გამოქვეყნების წესი  (in_force)
+## [x] Art. 33. საიდუმლო ინფორმაციის გამოქვეყნების წესი  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 0 numbered parts, 0 lettered items
@@ -116,7 +115,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 39. (ამოღებულია)  (repealed)
+## [x] Art. 39. (ამოღებულია)  (repealed)
 
 - Look at: repealed: matsne should show only the heading with "(ამოღებულია)", no text
 - Ours has: no text
@@ -129,7 +128,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 66. სპეციალური მოთხოვნები, რომლებსაც უნდა უპასუხებდეს ადმინისტრაციული ხელშეკრულება  (in_force)
+## [x] Art. 66. სპეციალური მოთხოვნები, რომლებსაც უნდა უპასუხებდეს ადმინისტრაციული ხელშეკრულება  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 3 numbered parts, 0 lettered items
@@ -144,7 +143,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 93. აცილების განცხადება  (in_force)
+## [x] Art. 93. აცილების განცხადება  (in_force)
 
 - Look at: numbered parts look off (missing [2]): compare the parts with matsne
 - Ours has: 5 numbered parts, 0 lettered items
@@ -162,7 +161,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 165. გადაწყვეტილება აღსრულების უზრუნველყოფის შესახებ  (in_force)
+## [x] Art. 165. გადაწყვეტილება აღსრულების უზრუნველყოფის შესახებ  (in_force)
 
 - Look at: numbered parts look off (missing [5]): compare the parts with matsne
 - Ours has: 6 numbered parts, 0 lettered items
@@ -180,7 +179,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 171. აღსრულების უზრუნველყოფა ჯარიმით  (in_force)
+## [x] Art. 171. აღსრულების უზრუნველყოფა ჯარიმით  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 7 numbered parts, 0 lettered items
@@ -199,7 +198,7 @@ Notes:
 
 Notes:
 
-## [ ] Art. 204. ადმინისტრაციული საჩივრის განხილვასთან დაკავშირებული ადმინისტრაციული წარმოების ხარჯები  (in_force)
+## [x] Art. 204. ადმინისტრაციული საჩივრის განხილვასთან დაკავშირებული ადმინისტრაციული წარმოების ხარჯები  (in_force)
 
 - Look at: random pick: general check
 - Ours has: 3 numbered parts, 0 lettered items
