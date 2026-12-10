@@ -3,7 +3,7 @@
   "number": 1,
   "name": "Right document",
   "passed": true,
-  "summary": "საქართველოს კანონი №2287, version 296 of 297 (25/06/2026)",
+  "summary": "საქართველოს კანონი №2287, version 297 of 298 (10/12/2026)",
   "details": [],
   "flagged": []
  },
@@ -11,7 +11,7 @@
   "number": 2,
   "name": "HTML and PDF copies agree",
   "passed": true,
-  "summary": "580 articles in HTML, 580 in PDF; 0 with different text (PDF: 167 pages, 6 page-break repeats removed)",
+  "summary": "581 articles in HTML, 581 in PDF; 0 with different text (PDF: 167 pages, 6 page-break repeats removed)",
   "details": [
    "same letters and digits, superscript placement differs in the PDF (allowed, added to the eye check): ['42']"
   ],
@@ -23,7 +23,7 @@
   "number": 3,
   "name": "No gaps in numbering",
   "passed": true,
-  "summary": "articles 1–415, 165 inserted (superscript)",
+  "summary": "articles 1–415, 166 inserted (superscript)",
   "details": [],
   "flagged": []
  },
@@ -31,7 +31,7 @@
   "number": 4,
   "name": "Nothing lost",
   "passed": true,
-  "summary": "639,200 characters in the body; every line filed in one field; 0 anomalies",
+  "summary": "640,377 characters in the body; every line filed in one field; 0 anomalies",
   "details": [],
   "flagged": []
  },
@@ -39,7 +39,7 @@
   "number": 5,
   "name": "Status markers",
   "passed": true,
-  "summary": "528 in force, 52 repealed, 0 not yet in force; 27 removed parts; 2 pending blocks",
+  "summary": "529 in force, 52 repealed, 0 not yet in force; 27 removed parts; 2 pending blocks",
   "details": [
    "repealed: 47, 48, 49, 60, 69, 80, 81, 82, 83, 84, 85, 86, 86¹, 87, 88, 89, 89¹, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 119, 125, 148, 182¹, 184, 195, 200³, 200⁴, 204, 209, 219¹, 265, 273¹, 274, 307, 336, 371¹",
    "pending: Art. 195¹ from 2030-01-01",
@@ -51,7 +51,7 @@
   "number": 6,
   "name": "Footnotes and removed items separated",
   "passed": true,
-  "summary": "1590 footnotes and 27 removed items moved out of the article text; 5 Constitutional Court notes kept apart",
+  "summary": "1591 footnotes and 27 removed items moved out of the article text; 5 Constitutional Court notes kept apart",
   "details": [],
   "flagged": []
  },
@@ -67,7 +67,7 @@
   "number": 8,
   "name": "Chunks fit the search model",
   "passed": true,
-  "summary": "603 chunks; tokens median 243, max 508 (limit 512); 65 articles split into several chunks",
+  "summary": "604 chunks; tokens median 245, max 508 (limit 512); 65 articles split into several chunks",
   "details": [],
   "flagged": []
  },
@@ -75,15 +75,18 @@
   "number": 9,
   "name": "Changes since the previous version explained",
   "passed": true,
-  "summary": "first version: nothing to compare",
-  "details": [],
+  "summary": "1 added, 0 changed, 0 removed",
+  "details": [
+   "added: ['criminal-code:143.4']",
+   "changed: []"
+  ],
   "flagged": []
  },
  {
   "number": 10,
   "name": "Checked by eye (manual)",
-  "passed": true,
-  "summary": "10 sample articles listed in quality/eye-check/criminal-code-v296.md; done",
+  "passed": null,
+  "summary": "10 sample articles listed in quality/eye-check/criminal-code-v297.md; waiting for a person to check",
   "details": [],
   "flagged": []
  }

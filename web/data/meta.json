@@ -1,6 +1,6 @@
 {
- "built": "2026-12-09",
- "checked": "2026-12-09",
+ "built": "2026-12-10",
+ "checked": "2026-12-10",
  "model": "nkatsitadze/georgian-e5-small-lite",
  "dims": 384,
  "laws": [
@@ -152,11 +152,11 @@
    "title": "საქართველოს სისხლის სამართლის კოდექსი",
    "short": "სისხლის სამართლის კოდექსი",
    "matsne_id": 16426,
-   "version": 296,
-   "date": "25/06/2026",
-   "url": "https://matsne.gov.ge/ka/document/view/16426?publication=296",
-   "articles": 580,
-   "in_force": 528
+   "version": 297,
+   "date": "10/12/2026",
+   "url": "https://matsne.gov.ge/ka/document/view/16426?publication=297",
+   "articles": 581,
+   "in_force": 529
   },
   {
    "id": "criminal-procedure",
