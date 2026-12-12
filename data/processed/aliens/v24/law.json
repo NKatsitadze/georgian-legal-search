@@ -7,14 +7,14 @@
  "doc_type": "საქართველოს კანონი",
  "registration_code": "010120000.05.001.017356",
  "version_label": "კონსოლიდირებული ვერსია (საბოლოო)",
- "versions_count": 24,
- "publication_date": "25/06/2026",
- "publication_index": 23,
- "pdf_path": "/ka/document/download/2278806/23/ge/pdf",
+ "versions_count": 25,
+ "publication_date": "10/12/2026",
+ "publication_index": 24,
+ "pdf_path": "/ka/document/download/2278806/24/ge/pdf",
  "lost_force": false,
  "unanchored_headings": [],
  "doubtful_spaces": {
-  "dropped at edge": 366,
+  "dropped at edge": 367,
   "removed (no space in PDF)": 1
  },
  "pending_without_open_bracket": [],
@@ -28,11 +28,11 @@
   "5 მარტი 2014 წ.",
   "N2045-IIს"
  ],
- "raw_html": "20261201T194308Z_aliens-2278806_9337ba05.html",
- "raw_html_sha256": "9337ba0547d0d186ca8a63dc38bd4b84fc987303e23e99f16d1fe3b93ae0a4af",
- "raw_pdf": "20261201T194500Z_aliens-2278806-v23_6a9fe557.pdf",
- "raw_pdf_sha256": "6a9fe5577524b4df30f724ec3f587472df55ffc00ecab6fa3ddcfbf62eaa82d8",
- "fetched_at": "2026-12-01T19:43:08.517857+00:00",
- "parser_version": "0.1.2",
+ "raw_html": "20261212T183309Z_aliens-2278806_0a2d3464.html",
+ "raw_html_sha256": "0a2d34649a63b635da03f4ce725bea1d926b31188937b829d1c6b90c2d5c6b8d",
+ "raw_pdf": "20261212T183320Z_aliens-2278806-v24_e48aafef.pdf",
+ "raw_pdf_sha256": "e48aafef0126e0ce709b75bb060d5969e605e7823f5515480e3837171020007b",
+ "fetched_at": "2026-12-12T18:33:09.846045+00:00",
+ "parser_version": "0.1.6",
  "embedding_model": "nkatsitadze/georgian-e5-small"
 }

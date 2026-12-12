@@ -1,6 +1,6 @@
 {
- "built": "2026-12-11",
- "checked": "2026-12-10",
+ "built": "2026-12-12",
+ "checked": "2026-12-12",
  "model": "nkatsitadze/georgian-e5-small-lite",
  "dims": 384,
  "laws": [
@@ -130,11 +130,11 @@
    "title": "უცხოელთა და მოქალაქეობის არმქონე პირთა სამართლებრივი მდგომარეობის შესახებ",
    "short": "უცხოელთა სამართლებრივი მდგომარეობის შესახებ",
    "matsne_id": 2278806,
-   "version": 23,
-   "date": "25/06/2026",
-   "url": "https://matsne.gov.ge/ka/document/view/2278806?publication=23",
+   "version": 24,
+   "date": "10/12/2026",
+   "url": "https://matsne.gov.ge/ka/document/view/2278806?publication=24",
    "articles": 98,
-   "in_force": 97
+   "in_force": 96
   },
   {
    "id": "enforcement",
