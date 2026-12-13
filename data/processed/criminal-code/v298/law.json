@@ -7,19 +7,19 @@
  "doc_type": "საქართველოს კანონი",
  "registration_code": "080.000.000.05.001.000.648",
  "version_label": "კონსოლიდირებული ვერსია (საბოლოო)",
- "versions_count": 298,
+ "versions_count": 299,
  "publication_date": "10/12/2026",
- "publication_index": 297,
- "pdf_path": "/ka/document/download/16426/297/ge/pdf",
+ "publication_index": 298,
+ "pdf_path": "/ka/document/download/16426/298/ge/pdf",
  "lost_force": false,
  "unanchored_headings": [
   "მუხლი 330^2. წვრთნის ჩატარება და ინსტრუქტაჟის გაწევა ტერორისტულისაქმიანობის განხ"
  ],
  "doubtful_spaces": {
-  "dropped at edge": 4151,
-  "already spaced": 1339,
-  "removed (no space in PDF)": 121,
-  "removed (next to punctuation)": 47,
+  "dropped at edge": 4160,
+  "already spaced": 1338,
+  "removed (no space in PDF)": 123,
+  "removed (next to punctuation)": 49,
   "kept (space in PDF)": 31,
   "kept (PDF can't tell)": 33
  },
@@ -35,11 +35,11 @@
   "1999 წლის 22 ივლისი.",
   "№2287-რს"
  ],
- "raw_html": "20261210T183441Z_criminal-code-16426_0a33bb65.html",
- "raw_html_sha256": "0a33bb657bbf7a2e0e0b585b095ead94dfff0e00df8bb80ebaabddeb0314f3fc",
- "raw_pdf": "20261210T183450Z_criminal-code-16426-v297_74d6f1f5.pdf",
- "raw_pdf_sha256": "74d6f1f504af6022f94993582a5d2f861cf8e02a2e125e5c7ea64ec23d86682a",
- "fetched_at": "2026-12-10T18:34:41.218003+00:00",
+ "raw_html": "20261213T180332Z_criminal-code-16426_b94a978f.html",
+ "raw_html_sha256": "b94a978f8a7fb743c74ae1becf208a71162583a619a31df3db84d09656a8557d",
+ "raw_pdf": "20261213T180342Z_criminal-code-16426-v298_86c68c94.pdf",
+ "raw_pdf_sha256": "86c68c940554e24143656360c59ec09caef934ecea3434f6b5c19117897a7dcc",
+ "fetched_at": "2026-12-13T18:03:32.800573+00:00",
  "parser_version": "0.1.6",
  "embedding_model": "nkatsitadze/georgian-e5-small"
 }

@@ -3,7 +3,7 @@
   "number": 1,
   "name": "Right document",
   "passed": true,
-  "summary": "საქართველოს კანონი №1908, version 134 of 135 (10/11/2026)",
+  "summary": "საქართველოს კანონი №1908, version 135 of 136 (10/12/2026)",
   "details": [],
   "flagged": []
  },
@@ -11,7 +11,7 @@
   "number": 2,
   "name": "HTML and PDF copies agree",
   "passed": true,
-  "summary": "230 articles in HTML, 230 in PDF; 0 with different text (PDF: 82 pages, 8 page-break repeats removed)",
+  "summary": "230 articles in HTML, 230 in PDF; 0 with different text (PDF: 82 pages, 5 page-break repeats removed)",
   "details": [
    "same letters and digits, superscript placement differs in the PDF (allowed, added to the eye check): ['14⁹', '14¹⁵', '25']"
   ],
@@ -37,7 +37,7 @@
   "number": 4,
   "name": "Nothing lost",
   "passed": true,
-  "summary": "341,808 characters in the body; every line filed in one field; 0 anomalies",
+  "summary": "342,368 characters in the body; every line filed in one field; 0 anomalies",
   "details": [],
   "flagged": []
  },
@@ -55,7 +55,7 @@
   "number": 6,
   "name": "Footnotes and removed items separated",
   "passed": true,
-  "summary": "886 footnotes and 47 removed items moved out of the article text; 4 Constitutional Court notes kept apart",
+  "summary": "887 footnotes and 47 removed items moved out of the article text; 4 Constitutional Court notes kept apart",
   "details": [],
   "flagged": []
  },
@@ -73,7 +73,7 @@
   "number": 8,
   "name": "Chunks fit the search model",
   "passed": true,
-  "summary": "243 chunks; tokens median 317, max 508 (limit 512); 48 articles split into several chunks",
+  "summary": "244 chunks; tokens median 317, max 508 (limit 512); 48 articles split into several chunks",
   "details": [],
   "flagged": []
  },
@@ -81,15 +81,18 @@
   "number": 9,
   "name": "Changes since the previous version explained",
   "passed": true,
-  "summary": "first version: nothing to compare",
-  "details": [],
+  "summary": "0 added, 1 changed, 0 removed",
+  "details": [
+   "added: []",
+   "changed: ['enforcement:2']"
+  ],
   "flagged": []
  },
  {
   "number": 10,
   "name": "Checked by eye (manual)",
-  "passed": true,
-  "summary": "10 sample articles listed in quality/eye-check/enforcement-v134.md; done",
+  "passed": null,
+  "summary": "10 sample articles listed in quality/eye-check/enforcement-v135.md; waiting for a person to check",
   "details": [],
   "flagged": []
  }

@@ -1,20 +1,20 @@
 # Quality report: სააღსრულებო წარმოებათა შესახებ
 
-- Source: matsne.gov.ge document 18442, version 134 (consolidated 10/11/2026), parser 0.1.5
-- **Automatic checks: ALL PASSED**; eye check: passed
+- Source: matsne.gov.ge document 18442, version 135 (consolidated 10/12/2026), parser 0.1.6
+- **Automatic checks: ALL PASSED**; eye check: not done yet
 
 | # | check | result | summary |
 |---|---|---|---|
-| 1 | Right document | ✅ pass | საქართველოს კანონი №1908, version 134 of 135 (10/11/2026) |
-| 2 | HTML and PDF copies agree | ✅ pass | 230 articles in HTML, 230 in PDF; 0 with different text (PDF: 82 pages, 8 page-break repeats removed) |
+| 1 | Right document | ✅ pass | საქართველოს კანონი №1908, version 135 of 136 (10/12/2026) |
+| 2 | HTML and PDF copies agree | ✅ pass | 230 articles in HTML, 230 in PDF; 0 with different text (PDF: 82 pages, 5 page-break repeats removed) |
 | 3 | No gaps in numbering | ✅ pass | articles 1–114, 116 inserted (superscript) |
-| 4 | Nothing lost | ✅ pass | 341,808 characters in the body; every line filed in one field; 0 anomalies |
+| 4 | Nothing lost | ✅ pass | 342,368 characters in the body; every line filed in one field; 0 anomalies |
 | 5 | Status markers | ✅ pass | 164 in force, 66 repealed, 0 not yet in force; 47 removed parts; 0 pending blocks |
-| 6 | Footnotes and removed items separated | ✅ pass | 886 footnotes and 47 removed items moved out of the article text; 4 Constitutional Court notes kept apart |
+| 6 | Footnotes and removed items separated | ✅ pass | 887 footnotes and 47 removed items moved out of the article text; 4 Constitutional Court notes kept apart |
 | 7 | Clean characters | ✅ pass | NFC, no control/zero-width characters, no mixed-script words, no stray brackets, only expected punctuation, no spaces next to punctuation (text, titles, pending text, removed parts); 1 known source typos |
-| 8 | Chunks fit the search model | ✅ pass | 243 chunks; tokens median 317, max 508 (limit 512); 48 articles split into several chunks |
-| 9 | Changes since the previous version explained | ✅ pass | first version: nothing to compare |
-| 10 | Checked by eye (manual) | ✅ pass | 10 sample articles listed in quality/eye-check/enforcement-v134.md; done |
+| 8 | Chunks fit the search model | ✅ pass | 244 chunks; tokens median 317, max 508 (limit 512); 48 articles split into several chunks |
+| 9 | Changes since the previous version explained | ✅ pass | 0 added, 1 changed, 0 removed |
+| 10 | Checked by eye (manual) | ⏳ waiting | 10 sample articles listed in quality/eye-check/enforcement-v135.md; waiting for a person to check |
 
 ## 2. HTML and PDF copies agree
 
@@ -32,9 +32,14 @@
 
 - Art. 38: known source spacing kept as published: «თავისუფლდება :»
 
+## 9. Changes since the previous version explained
+
+- added: []
+- changed: ['enforcement:2']
+
 ## Doubtful spaces (decided with the PDF)
 
-- dropped at edge: 1988
+- dropped at edge: 1989
 - already spaced: 177
 - removed (no space in PDF): 16
 - removed (next to punctuation): 50

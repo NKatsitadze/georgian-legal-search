@@ -55,9 +55,9 @@
   "records": 152
  },
  "enforcement": {
-  "sync_id": "7b95a35dd7a5d51a",
-  "version": 134,
-  "records": 243
+  "sync_id": "b654daad3697cafc",
+  "version": 135,
+  "records": 244
  },
  "constitution": {
   "sync_id": "fdbfa81d874ecc28",
@@ -65,9 +65,9 @@
   "records": 87
  },
  "criminal-code": {
-  "sync_id": "ae579d52c79c3f9e",
-  "version": 297,
-  "records": 604
+  "sync_id": "13a67f64934ff26d",
+  "version": 298,
+  "records": 606
  },
  "criminal-procedure": {
   "sync_id": "fb6467303b021b0f",
