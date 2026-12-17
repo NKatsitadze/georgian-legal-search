@@ -5,9 +5,9 @@
   "records": 111
  },
  "tax-code": {
-  "sync_id": "01e0b4cd6b3fc137",
-  "version": 248,
-  "records": 637
+  "sync_id": "d8e349411cb3c683",
+  "version": 249,
+  "records": 641
  },
  "civil-code": {
   "sync_id": "3dfd2fa24d4df1ed",
@@ -15,9 +15,9 @@
   "records": 1467
  },
  "admin-offences-code": {
-  "sync_id": "870fa7211b131003",
-  "version": 643,
-  "records": 1031
+  "sync_id": "5ff0ec76681b8ab2",
+  "version": 646,
+  "records": 1037
  },
  "consumer-rights": {
   "sync_id": "2bc334eeeeb22492",

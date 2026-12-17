@@ -1,24 +1,24 @@
 # Quality report: საქართველოს ადმინისტრაციულ სამართალდარღვევათა კოდექსი
 
-- Source: matsne.gov.ge document 28216, version 643 (consolidated 25/11/2026), parser 0.1.5
-- **Automatic checks: ALL PASSED**; eye check: passed
+- Source: matsne.gov.ge document 28216, version 646 (consolidated 10/12/2026), parser 0.1.6
+- **Automatic checks: ALL PASSED**; eye check: not done yet
 
 | # | check | result | summary |
 |---|---|---|---|
-| 1 | Right document | ✅ pass | საქართველოს კანონი №161, version 643 of 644 (25/11/2026) |
-| 2 | HTML and PDF copies agree | ✅ pass | 853 articles in HTML, 846 in PDF; 0 with different text (PDF: 305 pages, 18 page-break repeats removed) |
-| 3 | No gaps in numbering | ✅ pass | articles 1–314, 539 inserted (superscript) |
-| 4 | Nothing lost | ✅ pass | 1,288,350 characters in the body; every line filed in one field; 0 anomalies |
-| 5 | Status markers | ✅ pass | 653 in force, 181 repealed, 19 not yet in force; 117 removed parts; 49 pending blocks |
-| 6 | Footnotes and removed items separated | ✅ pass | 3835 footnotes and 117 removed items moved out of the article text; 0 Constitutional Court notes kept apart |
+| 1 | Right document | ✅ pass | საქართველოს კანონი №161, version 646 of 647 (10/12/2026) |
+| 2 | HTML and PDF copies agree | ✅ pass | 855 articles in HTML, 847 in PDF; 0 with different text (PDF: 305 pages, 12 page-break repeats removed) |
+| 3 | No gaps in numbering | ✅ pass | articles 1–314, 541 inserted (superscript) |
+| 4 | Nothing lost | ✅ pass | 1,291,978 characters in the body; every line filed in one field; 0 anomalies |
+| 5 | Status markers | ✅ pass | 654 in force, 181 repealed, 20 not yet in force; 117 removed parts; 53 pending blocks |
+| 6 | Footnotes and removed items separated | ✅ pass | 3842 footnotes and 117 removed items moved out of the article text; 0 Constitutional Court notes kept apart |
 | 7 | Clean characters | ✅ pass | NFC, no control/zero-width characters, no mixed-script words, no stray brackets, only expected punctuation, no spaces next to punctuation (text, titles, pending text, removed parts); 6 known source typos |
-| 8 | Chunks fit the search model | ✅ pass | 1031 chunks; tokens median 315, max 508 (limit 512); 160 articles split into several chunks |
-| 9 | Changes since the previous version explained | ✅ pass | first version: nothing to compare |
-| 10 | Checked by eye (manual) | ✅ pass | 10 sample articles listed in quality/eye-check/admin-offences-code-v643.md; done |
+| 8 | Chunks fit the search model | ✅ pass | 1037 chunks; tokens median 313, max 508 (limit 512); 160 articles split into several chunks |
+| 9 | Changes since the previous version explained | ✅ pass | 2 added, 6 changed, 0 removed |
+| 10 | Checked by eye (manual) | ⏳ waiting | 10 sample articles listed in quality/eye-check/admin-offences-code-v646.md; waiting for a person to check |
 
 ## 2. HTML and PDF copies agree
 
-- same letters and digits, superscript placement differs in the PDF (allowed, added to the eye check): ['125', '125⁴', '208', '220', '239', '261']
+- same letters and digits, superscript placement differs in the PDF (allowed, added to the eye check): ['127¹', '239', '242', '261']
 
 ## 3. No gaps in numbering
 
@@ -40,6 +40,9 @@
 - pending: Art. 82⁸ from 2028-04-01
 - pending: Art. 87¹ from 2027-03-31
 - pending: Art. 103 from 2027-01-01
+- pending: Art. 103 from 2027-01-02
+- pending: Art. 103 from 2027-01-01
+- pending: Art. 103 from 2027-01-02
 - pending: Art. 103³ from 2027-01-01
 - pending: Art. 103⁴ from 2027-01-01
 - pending: Art. 159⁵ from 2030-01-01
@@ -66,6 +69,7 @@
 - pending: Art. 208 from 2030-01-01
 - pending: Art. 223 from 2027-06-01
 - pending: Art. 229⁴ from 2027-06-01
+- pending: Art. 229¹⁰ from 2027-01-02
 - pending: Art. 239 from 2028-04-01
 - pending: Art. 239 from 2027-01-01
 - pending: Art. 239 from 2027-01-02
@@ -89,14 +93,19 @@
 - Art. 238: known source spacing kept as published: «ორგანო ( თანამდებობის»
 - Art. 239: known source spacing kept as published: «პირები .»
 
+## 9. Changes since the previous version explained
+
+- added: ['admin-offences-code:159.12', 'admin-offences-code:229.10']
+- changed: ['admin-offences-code:105.2', 'admin-offences-code:128.2', 'admin-offences-code:179.5', 'admin-offences-code:219', 'admin-offences-code:239', 'admin-offences-code:240']
+
 ## Doubtful spaces (decided with the PDF)
 
-- dropped at edge: 9238
-- already spaced: 1166
-- removed (no space in PDF): 578
-- removed (next to punctuation): 228
+- dropped at edge: 9197
+- already spaced: 1118
+- removed (no space in PDF): 574
+- removed (next to punctuation): 226
 - kept (space in PDF): 29
-- kept (PDF can't tell): 20
+- kept (PDF can't tell): 21
 
 ## Notes
 

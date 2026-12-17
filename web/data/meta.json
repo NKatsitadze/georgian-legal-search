@@ -1,6 +1,6 @@
 {
- "built": "2026-12-16",
- "checked": "2026-12-16",
+ "built": "2026-12-17",
+ "checked": "2026-12-17",
  "model": "nkatsitadze/georgian-e5-small-lite",
  "dims": 384,
  "laws": [
@@ -31,10 +31,10 @@
    "title": "საქართველოს საგადასახადო კოდექსი",
    "short": "საგადასახადო კოდექსი",
    "matsne_id": 1043717,
-   "version": 248,
-   "date": "28/10/2026",
-   "url": "https://matsne.gov.ge/ka/document/view/1043717?publication=248",
-   "articles": 368,
+   "version": 249,
+   "date": "10/12/2026",
+   "url": "https://matsne.gov.ge/ka/document/view/1043717?publication=249",
+   "articles": 369,
    "in_force": 305
   },
   {
@@ -53,11 +53,11 @@
    "title": "საქართველოს ადმინისტრაციულ სამართალდარღვევათა კოდექსი",
    "short": "ადმინისტრაციულ სამართალდარღვევათა კოდექსი",
    "matsne_id": 28216,
-   "version": 643,
-   "date": "25/11/2026",
-   "url": "https://matsne.gov.ge/ka/document/view/28216?publication=643",
-   "articles": 853,
-   "in_force": 653
+   "version": 646,
+   "date": "10/12/2026",
+   "url": "https://matsne.gov.ge/ka/document/view/28216?publication=646",
+   "articles": 855,
+   "in_force": 654
   },
   {
    "id": "consumer-rights",

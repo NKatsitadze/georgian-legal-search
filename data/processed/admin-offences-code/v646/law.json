@@ -7,21 +7,21 @@
  "doc_type": "საქართველოს კანონი",
  "registration_code": "020.000.000.05.001.000.010",
  "version_label": "კონსოლიდირებული ვერსია (საბოლოო)",
- "versions_count": 644,
- "publication_date": "25/11/2026",
- "publication_index": 643,
- "pdf_path": "/ka/document/download/28216/643/ge/pdf",
+ "versions_count": 647,
+ "publication_date": "10/12/2026",
+ "publication_index": 646,
+ "pdf_path": "/ka/document/download/28216/646/ge/pdf",
  "lost_force": false,
  "unanchored_headings": [
   "მუხლი 51^1. დაცული ტერიტორიებისა და მათი ტერიტორიულ-ფუნქციონალური ზონების მიწები"
  ],
  "doubtful_spaces": {
-  "dropped at edge": 9238,
-  "already spaced": 1166,
-  "removed (no space in PDF)": 578,
-  "removed (next to punctuation)": 228,
+  "dropped at edge": 9197,
+  "already spaced": 1118,
+  "removed (no space in PDF)": 574,
+  "removed (next to punctuation)": 226,
   "kept (space in PDF)": 29,
-  "kept (PDF can't tell)": 20
+  "kept (PDF can't tell)": 21
  },
  "pending_without_open_bracket": [
   "მუხლი 165^12. საჯარო შესყიდვის „საჯარო შესყიდვების შესახებ“ საქართველოს კანონის "
@@ -48,11 +48,11 @@
   "1984 წლის 15 დეკემბერი.",
   "№161"
  ],
- "raw_html": "20261130T140911Z_admin-offences-code-28216_6aa67d10.html",
- "raw_html_sha256": "6aa67d10ff032a0ce464dc8bb6620f451215b05c4e42d266f24be9286fb83642",
- "raw_pdf": "20261130T135556Z_admin-offences-code-28216-v643_4298478c.pdf",
- "raw_pdf_sha256": "4298478c20686d8183f6c91484cea992bd346ba4281b1339b18af52a8aa2125e",
- "fetched_at": "2026-11-30T14:09:11.564536+00:00",
- "parser_version": "0.1.5",
+ "raw_html": "20261217T100532Z_admin-offences-code-28216_303223e7.html",
+ "raw_html_sha256": "303223e7353b3a90ddee5cc608b6657d4df52c166b94905797f776ae80a1eb15",
+ "raw_pdf": "20261217T100542Z_admin-offences-code-28216-v646_4b8cab01.pdf",
+ "raw_pdf_sha256": "4b8cab01dcc9705c5f3903176e67d4405d8e01ed19a7a0e8db75ef524338b693",
+ "fetched_at": "2026-12-17T10:05:32.864050+00:00",
+ "parser_version": "0.1.6",
  "embedding_model": "nkatsitadze/georgian-e5-small"
 }
